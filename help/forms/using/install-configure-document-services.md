@@ -219,13 +219,13 @@ Wenn Sie den PDF Generator-Dienst verwenden, um native Dateiformate wie Microsof
 >* Adobe Acrobat, Microsoft® Word, Excel und PowerPoint sind nur für Microsoft® Windows verfügbar. Wenn Sie das UNIX-basierte Betriebssystem verwenden, installieren Sie OpenOffice, um Rich-Text-Dateien und unterstützte Microsoft® Office-Dateien in PDF-Dokumente zu konvertieren.
 >* Schließen Sie alle Dialogfelder, die nach der Installation von Adobe Acrobat und Drittanbieter-Software für alle Benutzenden angezeigt werden, die für die Verwendung des PDF Generator-Service konfiguriert wurden.
 >* Starten Sie die installierte Software mindestens einmal. Schließen Sie alle Dialogfelder für alle Benutzer, die für die Verwendung des PDF Generator-Dienstes konfiguriert wurden.
->* [Überprüfen Sie das Ablaufdatum der Adobe Acrobat-Seriennummern](https://helpx.adobe.com/de/enterprise/kb/volume-license-expiration-check.html) und legen Sie ein Datum für das Aktualisieren der Lizenz fest oder [migrieren Sie die Seriennummer](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) auf der Grundlage des Ablaufdatums.
+>* [Überprüfen Sie das Ablaufdatum der Adobe Acrobat-Seriennummern](https://helpx.adobe.com/de/enterprise/kb/volume-license-expiration-check.html) und legen Sie ein Datum für das Aktualisieren der Lizenz fest oder [migrieren Sie die Seriennummer](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) auf der Grundlage des Ablaufdatums.
 
 Öffnen Sie Microsoft® Word, nachdem Sie Acrobat installiert haben. Klicken Sie auf der Registerkarte **Acrobat** auf **PDF erstellen** und konvertieren Sie eine auf dem Computer verfügbare .doc- oder .docx-Datei in ein PDF-Dokument. Wenn die Konvertierung erfolgreich war, ist AEM Forms für die Verwendung von Acrobat mit dem PDF Generator-Service bereit.
 
 ### Installieren Sie Adobe Acrobat Pro DC
 
-Die Verfahren in diesem Abschnitt beschreiben die eingeschränkte Lizenzierung (Feature Restricted Licensing, FRL) für **Adobe Acrobat Pro DC**. Weitere Informationen zu FRL finden Sie im Offline-Bereitstellungshandbuch für [FRL](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
+Die Verfahren in diesem Abschnitt beschreiben die eingeschränkte Lizenzierung (Feature Restricted Licensing, FRL) für **Adobe Acrobat Pro DC**. Weitere Informationen zu FRL finden Sie im Offline-Bereitstellungshandbuch für [FRL](https://helpx.adobe.com/de/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
 
 #### Voraussetzungen
 
@@ -1512,9 +1512,9 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
 
 +++Die Lizenz für auf dem AEM Forms-Server installierte Adobe Acrobat läuft ab
 
-* Wenn Sie bereits über eine Adobe-Acrobat-Lizenz verfügen und diese abgelaufen ist, [laden Sie die neueste Version von Adobe Application Manager herunter](https://helpx.adobe.com/de/creative-suite/kb/aam-troubleshoot-download-install.html) und migrieren Sie Ihre Seriennummer. Bevor Sie [Ihre Seriennummer migrieren](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number).
+* Wenn Sie bereits über eine Adobe-Acrobat-Lizenz verfügen und diese abgelaufen ist, [laden Sie die neueste Version von Adobe Application Manager herunter](https://helpx.adobe.com/de/creative-suite/kb/aam-troubleshoot-download-install.html) und migrieren Sie Ihre Seriennummer. Bevor Sie [Ihre Seriennummer migrieren](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number).
 
-  * Verwenden Sie die folgenden Befehle, um die Datei „prov.xml“ zu generieren und die vorhandene Installation mit deren Hilfe erneut zu serialisieren, anstatt der im Artikel [Seriennummer migrieren](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) vorgeschlagenen Befehle.
+  * Verwenden Sie die folgenden Befehle, um die Datei „prov.xml“ zu generieren und die vorhandene Installation mit deren Hilfe erneut zu serialisieren, anstatt der im Artikel [Seriennummer migrieren](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) vorgeschlagenen Befehle.
 
         ```
         
@@ -1530,7 +1530,7 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
         
         ```
 
-    * Verwenden Sie für Großinstallationen den [Acrobat Customization Wizard](https://www.adobe.com/devnet-docs/acrobatetk/tools/Wizard/index.html), um frühere Versionen von Reader und Acrobat zu entfernen. Passen Sie das Installationsprogramm an und stellen Sie es auf allen Computern in Ihrem Unternehmen bereit.
+    * Verwenden Sie für Großinstallationen den [Acrobat Customization Wizard](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/Wizard/index.html), um frühere Versionen von Reader und Acrobat zu entfernen. Passen Sie das Installationsprogramm an und stellen Sie es auf allen Computern in Ihrem Unternehmen bereit.
 
 +++
 
@@ -1584,7 +1584,7 @@ Um dieses Problem zu beheben, überprüfen Sie den Lizenzstatus und aktivieren S
 1. Starten Sie den AEM Forms-Server neu, um alle ausgeführten Acrobat PDFMaker-Prozesse zu stoppen.
 1. Konvertieren Sie ein Microsoft® Office-Dokument in PDF, um zu überprüfen, ob PDF Generator Acrobat für die Konvertierung verwendet.
 
-Weitere Informationen zu FRL-Paketen und zum Adobe-Lizenzierungs-Toolkit finden Sie im Handbuch zur Offline-Bereitstellung von [FRL](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
+Weitere Informationen zu FRL-Paketen und zum Adobe-Lizenzierungs-Toolkit finden Sie im Handbuch zur Offline-Bereitstellung von [FRL](https://helpx.adobe.com/de/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
 
 +++
 
