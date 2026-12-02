@@ -1,6 +1,6 @@
 ---
-title: Installieren und Konfiguration von Dokumentendiensten
-description: Installieren Sie AEM Forms-Dokumentendienste, um PDF-Dokumente zu erstellen, zusammenzustellen, zu verteilen, zu archivieren, digitale Signaturen zur Einschränkung des Zugriffs auf Dokumente hinzuzufügen und Formulare mit Barcode zu entschlüsseln..
+title: Installieren und Konfigurieren von Dokumentendiensten
+description: Installieren Sie AEM Forms-Dokumentendienste, um PDF-Dokumente zu erstellen, zusammenzustellen, zu verteilen und zu archivieren, digitale Signaturen hinzuzufügen, den Zugriff auf Dokumente einzuschränken und Barcode-Formulare zu decodieren.
 topic-tags: installing
 role: Admin, User, Developer
 solution: Experience Manager, Experience Manager Forms
@@ -24,14 +24,14 @@ role_v2:
     internal-label: User
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 1b62d0d980c9916d03ed6a14d7e42a4923967243
+source-git-commit: c86e7e4775aa1172534730228f065db573e40e10
 workflow-type: tm+mt
-source-wordcount: '10979'
-ht-degree: 96%
+source-wordcount: '11577'
+ht-degree: 91%
 ---
-# Installieren und Konfiguration von Dokumentendiensten {#installing-and-configuring-document-services}
+# Installieren und Konfigurieren von Dokumentendiensten {#installing-and-configuring-document-services}
 
-AEM Forms bietet eine Reihe von OSGi-Diensten für verschiedene Vorgänge auf Dokumentebene, z. B. Services zum Erstellen, Zusammenstellen, Verteilen und Archivieren von PDF-Dokumenten, Hinzufügen digitaler Signaturen zur Einschränkung des Zugriffs auf Dokumente und Decodieren von Barcode-Formularen. Diese Dienste sind im Add-On-Paket zu AEM Forms enthalten. Die Gesamtheit dieser Dienste wird als Dokumentendienste bezeichnet. Die Liste der verfügbaren Dokumentendienste und ihrer wichtigsten Funktionen ist nachstehend aufgeführt:
+AEM Forms bietet eine Reihe von OSGi-Diensten für verschiedene Vorgänge auf Dokumentebene, z. B. Services zum Erstellen, Zusammenstellen, Verteilen und Archivieren von PDF-Dokumenten, Hinzufügen digitaler Signaturen zur Einschränkung des Zugriffs auf Dokumente und Decodieren von Barcode-Formularen. Diese Dienste sind im AEM Forms-Add-on-Paket enthalten. Die Gesamtheit dieser Dienste wird als Dokumentendienste bezeichnet. Die Liste der verfügbaren Dokumentendienste und ihrer wichtigsten Funktionen ist nachstehend aufgeführt:
 
 * **Assembler-Dienst:** Damit können Sie PDF- und XDP-Dokumente kombinieren, neu anordnen und erweitern sowie Informationen zu PDF-Dokumenten abrufen. Außerdem können Sie damit PDF-Dokumente in PDF/A-Standard konvertieren und validieren sowie PDF-Formulare, XML-Formulare und PDF-Formulare in PDF/A-1b, PDF/A-2b und PDFA/A-3b umwandeln. Weitere Informationen finden Sie unter [Assembler-Dienst](/help/forms/using/assembler-service.md).
 
@@ -39,9 +39,9 @@ AEM Forms bietet eine Reihe von OSGi-Diensten für verschiedene Vorgänge auf Do
 
 * **Barcoded Forms-Service:** Ermöglicht das Extrahieren von Daten aus elektronischen Bildern von Barcodes. Der Dienst akzeptiert TIFF- und PDF-Dateien mit einem oder mehreren Strichcodes als Eingabe und extrahiert die Strichcodedaten. Weitere Informationen finden Sie unter [Barcoded Forms-Service](/help/forms/using/using-barcoded-forms-service.md).
 
-* **DocAssurance-Servcice:** Damit können Sie Dokumente ver- und entschlüsseln, Funktionen von Adobe Reader mit zusätzlichen Nutzungsrechten erweitern sowie digitale Signaturen zu Ihren Dokumenten hinzufügen. Der DocAssurance-Dienst umfasst drei Dienste: Signature, Encryption und Reader Extension. Weitere Informationen finden Sie unter [DocAssurance-Service](/help/forms/using/overview-aem-document-services.md).
+* **DocAssurance-Servcice:** Damit können Sie Dokumente ver- und entschlüsseln, Funktionen von Adobe Reader mit zusätzlichen Nutzungsrechten erweitern sowie digitale Signaturen zu Ihren Dokumenten hinzufügen. Der Doc Assurance-Service umfasst drei Dienste: Signatur, Verschlüsselung und Reader-Erweiterung. Weitere Informationen finden Sie unter [DocAssurance-Service](/help/forms/using/overview-aem-document-services.md).
 
-* **Encryption-Service:** Ermöglicht das Ver- und Entschlüsseln von Dokumenten. Wenn ein Dokument verschlüsselt wird, ist sein Inhalt unlesbar. Eine autorisierte Person kann das Dokument entschlüsseln, um Zugriff auf seinen Inhalt zu erhalten. Weitere Informationen finden Sie unter [Encryption-Service](/help/forms/using/overview-aem-document-services.md#encryption-service).
+* **Encryption-Service:** Ermöglicht das Ver- und Entschlüsseln von Dokumenten. Wenn ein Dokument verschlüsselt wird, ist sein Inhalt unlesbar. Autorisierte Benutzende können das Dokument entschlüsseln, um auf dessen Inhalt zuzugreifen. Weitere Informationen finden Sie unter [Encryption-Service](/help/forms/using/overview-aem-document-services.md#encryption-service).
 
 * **Forms-Service:** Ermöglicht das Erstellen interaktiver Client-Anwendungen zur Datenerfassung, die in Forms Designer erstellte Formulare überprüfen, verarbeiten, transformieren und übermitteln. Mit dem Forms-Service können Sie beliebige von Ihnen entwickelte Formular-Designs als PDF-Dokumente rendern. Weitere Informationen finden Sie unter [Forms-Service](/help/forms/using/forms-service.md).
 
@@ -53,17 +53,17 @@ AEM Forms bietet eine Reihe von OSGi-Diensten für verschiedene Vorgänge auf Do
 
 * **Signature-Service:** Ermöglicht das Arbeiten mit digitalen Signaturen und Dokumenten auf dem AEM-Server. Der Signatur-Dienst wird beispielsweise in der Regel in folgenden Situationen verwendet:
 
-  * Der AEM-Server zertifiziert ein Formular, bevor es an eine Person zum Öffnen mithilfe von Acrobat oder Adobe Reader gesendet wird.
+  * Der AEM-Server zertifiziert ein Formular, bevor es an Benutzende gesendet wird, die es mit Acrobat oder Adobe Reader öffnen können.
   * Der AEM-Server überprüft eine Signatur, die einem Formular mithilfe von Acrobat oder Adobe Reader hinzugefügt wurde.
-  * Der AEM-Server signiert ein Formular im Namen einer öffentlichen beglaubigenden Person.
+  * Der AEM-Server signiert ein Formular im Namen eines Notars.
 
-  Der Signature-Dienst greift auf Zertifikate und Berechtigungen zu, die im Trust Store gespeichert sind. Weitere Informationen finden Sie unter [Signature-Service](/help/forms/using/aem-document-services-programmatically.md).
+  Der Signature-Service greift auf Zertifikate und Anmeldedaten zu, die im Trust Store gespeichert sind. Weitere Informationen finden Sie unter [Signature-Service](/help/forms/using/aem-document-services-programmatically.md).
 
 AEM Forms ist eine leistungsfähige Plattform der Enterprise-Klasse und die Document-Services gehören zu den Funktionen von AEM Forms. Eine vollständige Liste der Funktionen finden Sie unter [Einführung in AEM Forms](/help/forms/using/introduction-aem-forms.md).
 
 ## Bereitstellungstopologie {#deployment-topology}
 
-Das AEM Forms Add-On-Paket ist eine Anwendung, die auf AEM bereitgestellt wird. Im Allgemeinen benötigen Sie nur eine AEM-Instanz (Autor oder Veröffentlichung), um AEM Forms-Dokumentendienste auszuführen. Die folgende Topologie wird für die Ausführung von AEM Forms-Dokumentendiensten empfohlen. Detaillierte Informationen zu Topologien finden Sie unter [Architektur und Bereitstellungstopologien für AEM Forms](/help/forms/using/aem-forms-architecture-deployment.md).
+Das AEM Forms-Add-on-Paket ist eine in AEM bereitgestellte Anwendung. Im Allgemeinen benötigen Sie nur eine AEM-Instanz (Autor oder Veröffentlichung), um AEM Forms-Dokumentendienste auszuführen. Die folgende Topologie wird für die Ausführung von AEM Forms-Dokumentendiensten empfohlen. Detaillierte Informationen zu Topologien finden Sie unter [Architektur und Bereitstellungstopologien für AEM Forms](/help/forms/using/aem-forms-architecture-deployment.md).
 
 ![Architektur und Bereitstellungstopologien für AEM Forms](do-not-localize/document-services.png)
 
@@ -78,7 +78,7 @@ Bevor Sie mit der Installation und Konfiguration der AEM Forms-Dokumentendienste
 * Hardware- und Software-Infrastruktur ist eingerichtet. Eine detaillierte Liste der unterstützten Hardware und Software finden Sie unter [Technische Anforderungen](/help/sites-deploying/technical-requirements.md).
 
 * Der Installationspfad der AEM-Instanz enthält keine Leerzeichen.
-* Eine AEM Instanz läuft. In der AEM-Terminologie bezeichnet eine „Instanz“ eine Kopie von AEM, die auf einem Server im Autor- oder Veröffentlichungsmodus ausgeführt wird. In der Regel benötigen Sie nur eine AEM-Instanz (Autor oder Veröffentlichung), um AEM Forms-Dokumentendienste auszuführen:
+* Eine AEM-Instanz läuft. In der AEM-Terminologie bezeichnet eine „Instanz“ eine Kopie von AEM, die auf einem Server im Autor- oder Veröffentlichungsmodus ausgeführt wird. In der Regel benötigen Sie nur eine AEM-Instanz (Autor oder Veröffentlichung), um AEM Forms-Dokumentendienste auszuführen:
 
   * **Autor**: Eine zum Erstellen, Hochladen und Bearbeiten von Inhalten sowie zum Verwalten der Website verwendete AEM-Instanz. Sobald der Inhalt für die Veröffentlichung bereit ist, wird er an die Veröffentlichungsinstanz repliziert.
   * **Veröffentlichung**: Eine AEM-Instanz, die die veröffentlichten Inhalte über das Internet oder ein internes Netzwerk öffentlich zugänglich macht.
@@ -201,7 +201,7 @@ Wenn Sie ein UNIX-basiertes Betriebssystem verwenden, installieren Sie die folge
   * ld-linux.so.2
   * libexpat.so.1
 
-* Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn OpenOffice fehlt, beginnt es nicht mit dem `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory`, und die Konvertierung von OpenOffice in PDF schlägt fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit-Version), um die Bibliothek bereitzustellen:
+* Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit-OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn er fehlt, kann OpenOffice nicht mit dem Fehler `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory` beginnen, und die Konvertierungen von OpenOffice in PDF schlagen fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit), um die Bibliothek bereitzustellen:
 
   `sudo dnf install -y libxcrypt-compat.i686`
 
@@ -209,21 +209,23 @@ Wenn Sie ein UNIX-basiertes Betriebssystem verwenden, installieren Sie die folge
 
 Konfigurationen, die im Abschnitt „Vorinstallationskonfigurationen“ aufgeführt sind, gelten nur für den PDF Generator-Dienst. Wenn Sie den PDF Generator-Dienst nicht konfigurieren, können Sie den Abschnitt „Vorinstallationskonfigurationen“ überspringen.
 
-### Installieren von Adobe Acrobat und Anwendungen von Drittanbietern {#install-adobe-acrobat-and-third-party-applications}
+### Installieren von Adobe Acrobat und Drittanbieter-Anwendungen {#install-adobe-acrobat-and-third-party-applications}
 
-Wenn Sie den PDF Generator-Service verwenden, um native Dateiformate wie Microsoft® Word, Microsoft® Excel, Microsoft® PowerPoint, OpenOffice, WordPerfect X7 und Adobe Acrobat in PDF-Dokumente zu konvertieren, stellen Sie sicher, dass diese Programme auf dem AEM Forms-Server installiert sind.
+Wenn Sie den PDF Generator-Dienst verwenden, um native Dateiformate wie Microsoft® Word, Microsoft® Excel, Microsoft® PowerPoint, OpenOffice, WordPerfect X7 und Adobe Acrobat in PDF-Dokumente zu konvertieren, stellen Sie sicher, dass diese Anwendungen auf dem AEM Formular-Server installiert sind.
 
 >[!NOTE]
 >
 >* Wenn sich Ihr AEM Forms-Server in einer Offline- oder sicheren Umgebung befindet und das Internet nicht für die Aktivierung von Adobe Acrobat verfügbar ist, befolgen Sie die Anweisungen zum Aktivieren solcher Instanzen von Adobe Acrobat unter [Offline-Aktivierung](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=de).
 >* Adobe Acrobat, Microsoft® Word, Excel und PowerPoint sind nur für Microsoft® Windows verfügbar. Wenn Sie das UNIX-basierte Betriebssystem verwenden, installieren Sie OpenOffice, um Rich-Text-Dateien und unterstützte Microsoft® Office-Dateien in PDF-Dokumente zu konvertieren.
->* Schließen Sie alle Dialogfelder, die nach der Installation von Adobe Acrobat und Software von Drittanbietern für alle diejenigen Benutzer angezeigt werden, die für die Verwendung des PDF Generator-Dienstes konfiguriert wurden.
+>* Schließen Sie alle Dialogfelder, die nach der Installation von Adobe Acrobat und Drittanbieter-Software für alle Benutzenden angezeigt werden, die für die Verwendung des PDF Generator-Service konfiguriert wurden.
 >* Starten Sie die installierte Software mindestens einmal. Schließen Sie alle Dialogfelder für alle Benutzer, die für die Verwendung des PDF Generator-Dienstes konfiguriert wurden.
->* [Überprüfen Sie das Ablaufdatum der Adobe Acrobat-Seriennummern](https://helpx.adobe.com/de/enterprise/kb/volume-license-expiration-check.html) und legen Sie ein Datum für das Aktualisieren der Lizenz fest oder [migrieren Sie die Seriennummer](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) auf der Grundlage des Ablaufdatums.
+>* [Überprüfen Sie das Ablaufdatum der Adobe Acrobat-Seriennummern](https://helpx.adobe.com/de/enterprise/kb/volume-license-expiration-check.html) und legen Sie ein Datum für das Aktualisieren der Lizenz fest oder [migrieren Sie die Seriennummer](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) auf der Grundlage des Ablaufdatums.
 
-Öffnen Sie Microsoft® Word, nachdem Sie Acrobat installiert haben. Klicken Sie auf der Registerkarte **Acrobat** auf **PDF erstellen** und konvertieren Sie eine auf dem Computer verfügbare .doc- oder .docx-Datei in ein PDF-Dokument. Wenn die Konvertierung erfolgreich war, ist AEM Forms für die Verwendung von Acrobat mit PDF Generator-Dienst bereit.
+Öffnen Sie Microsoft® Word, nachdem Sie Acrobat installiert haben. Klicken Sie auf der Registerkarte **Acrobat** auf **PDF erstellen** und konvertieren Sie eine auf dem Computer verfügbare .doc- oder .docx-Datei in ein PDF-Dokument. Wenn die Konvertierung erfolgreich war, ist AEM Forms für die Verwendung von Acrobat mit dem PDF Generator-Service bereit.
 
-### Installieren von Adobe Acrobat Pro DC
+### Installieren Sie Adobe Acrobat Pro DC
+
+Die Verfahren in diesem Abschnitt beschreiben die eingeschränkte Lizenzierung (Feature Restricted Licensing, FRL) für **Adobe Acrobat Pro DC**. Weitere Informationen zu FRL finden Sie im Offline-Bereitstellungshandbuch für [FRL](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
 
 #### Voraussetzungen
 
@@ -231,12 +233,12 @@ Wenn Sie den PDF Generator-Service verwenden, um native Dateiformate wie Microso
 
 * Vertrautheit mit [Adobe Admin Console](https://helpx.adobe.com/de/enterprise/admin-guide.html)
 * Verständnis der [Bereitstellungsarchitektur von AEM Forms](/help/forms/using/aem-forms-architecture-deployment.md)
-* Administratorrechte für sowohl die Adobe Admin Console als auch den Server, auf dem AEM Forms ausgeführt wird.
-* Eine Person mit [Administratorzugriff](https://helpx.adobe.com/de/enterprise/using/admin-roles.html) auf die Adobe [Admin Console](https://adminconsole.adobe.com). Im Allgemeinen sollte die bzw. der Admin Ihres Unternehmens bereits über eine Person mit Administratorzugriff verfügen. Anweisungen zum Hinzufügen von Admins finden Sie in diesem [Anleitungsvideo](https://www.youtube.com/watch?v=xO2T0I6SvsU&list=PLHRegP5ZOj7CpijZyD8pB9rIMJkvO6FnI&t=81s).
+* Administratorrechte sowohl in der Adobe Admin Console als auch auf dem Server, auf dem AEM Forms ausgeführt wird.
+* Eine Person mit [Administratorzugriff](https://helpx.adobe.com/de/enterprise/using/admin-roles.html) auf die Adobe [Admin Console](https://adminconsole.adobe.com). Im Allgemeinen verfügt der Admin Ihrer Organisation bereits über einen Benutzenden mit Administratorzugriff. Anweisungen zum Hinzufügen von Admins finden Sie in diesem [Anleitungsvideo](https://www.youtube.com/watch?v=xO2T0I6SvsU&list=PLHRegP5ZOj7CpijZyD8pB9rIMJkvO6FnI&t=81s).
 * Ein Benutzerkonto mit der Rolle [Bereitstellungsadministrator](https://helpx.adobe.com/de/enterprise/global-admin-console/manage-administrators.html) in der Adobe Admin Console. Das gleiche [Anleitungsvideo](https://www.youtube.com/watch?v=xO2T0I6SvsU&list=PLHRegP5ZOj7CpijZyD8pB9rIMJkvO6FnI&t=81s) zeigt, wie Sie einen oder eine Admin für die Bereitstellung hinzufügen.
 * Lokale Administratorrechte auf dem Computer, auf dem AEM Forms ausgeführt wird
 * Windows 64-Bit-Betriebssystem
-* Stabile Internet-Verbindung für Lizenzaktivierung
+* Stabile Internetverbindung für die Lizenzaktivierung
 <!--
 Backup solution for existing Acrobat settings
  Supported version of Adobe Acrobat (see [Adobe documentation](https://helpx.adobe.com/acrobat/kb/acrobat-dc-compatibility-with-windows-macos.html) for details)
@@ -269,7 +271,7 @@ Der Installationsprozess für die Installation von Adobe Acrobat Pro DC für Mic
 
 >[!NOTE]
 >
->Das Video veranschaulicht den Installationsprozess für eine Einzelhandelslizenz (Konfiguration für einen User). Für andere Bereitstellungsszenarien (Einzelhandel – mehrere User, Volumenlizenz – ein User oder Volumenlizenz – mehrere User) verwenden Sie die spezifischen Anweisungen von Schritt 9 auf den entsprechenden Registerkarten unten, um für einen ordnungsgemäßen Server-Start und eine ordnungsgemäße Lizenzaktivierung für Ihren Bereitstellungstyp zu sorgen.
+>Das Video veranschaulicht den Installationsprozess für eine Retail-Lizenz mit Einzelbenutzerkonfiguration. Für andere Bereitstellungsszenarien (Retail – Mehrfachnutzung, Volumenlizenz – Einzelnutzung oder Volumenlizenz – Mehrfachnutzung) finden Sie in den entsprechenden Registerkarten unten die spezifischen Anweisungen für Schritt 9, um den ordnungsgemäßen Serverstart und die ordnungsgemäße Lizenzaktivierung für Ihren Bereitstellungstyp sicherzustellen.
 
 Jede Registerkarte enthält individuelle Anweisungen, die für Ihr spezifisches Setup optimiert sind. So vermeiden Sie Konfigurationsprobleme und stellen eine ordnungsgemäße Lizenzierung sicher.
 
@@ -285,16 +287,20 @@ Bei diesen Schritten wird davon ausgegangen, dass Sie sowohl für die Adobe Admi
 
 Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Console auszuführen.
 
+>[!NOTE]
+>
+>FRL-Pakete laufen normalerweise über einen jährlichen (1-Jahres) Abonnementverlängerungszyklus. Wenn die Verlängerung fällig ist, erstellen Sie ein neues FRL-Paket, entfernen Sie die abgelaufene Lizenz vom AEM Forms-Server und stellen Sie dann das neue Paket bereit und aktivieren Sie es. Detaillierte Informationen finden Sie unter [Adobe Acrobat-Lizenz auf AEM Forms-Server abgelaufen oder deaktiviert](#troubleshooting).
+
 ###### Schritt 1: Bei der Adobe Admin Console anmelden
 
 1. Öffnen Sie einen Webbrowser und navigieren Sie zur [Adobe Admin Console](https://adminconsole.adobe.com/).
 1. Melden Sie sich mit einem Konto an, das über *Systemadministrator*-Berechtigungen verfügt.
-1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien wäre dies bereits auf die Standardeinstellungen Ihrer Organisation festgelegt, da User in der Regel nur Zugriff auf ihre eigene Organisation haben.
+1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien ist dies bereits auf den Standardwert Ihrer Organisation festgelegt, da Benutzende in der Regel nur Zugriff auf ihre eigene Organisation haben.
 
 ###### Schritt 2: FRL-Paket erstellen
 
 1. In der Admin Console wechseln Sie zur Registerkarte „Pakete“. Dies ist ein Adobe Admin Console-Paket, kein AEM-Paket.
-1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp wählen.
+1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp auswählen.
 1. Konfigurieren Sie auf dem Bildschirm **Paket erstellen** die Paketeinstellungen:
 
    | Einstellung | Empfohlener Wert | Anmerkungen |
@@ -304,15 +310,15 @@ Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Consol
    | Plattform konfigurieren | Windows 64-Bit | Apple macOS wird zurzeit nicht unterstützt |
    | Lokal aktivieren | Sprache des Betriebssystems verwenden | Standardeinstellung |
    | Sprache | Ihre bevorzugte Sprache | Für die Benutzeroberfläche von Acrobat |
-   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat &#x200B;](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
-   | Applikationen auswählen – Ausgewählte Programme | Nur Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
+   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat ](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
+   | Applikationen auswählen – Ausgewählte Programme | Nur die Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
    | Plug-ins | Keine Änderungen auf diesem Bildschirm vornehmen | |
    | Optionen | Keine Änderungen auf diesem Bildschirm vornehmen | |
-   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Beschreibenden Namen verwenden |
+   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Verwenden Sie einen beschreibenden Namen |
 
 1. Klicken Sie auf **Erstellen**, um das Paket zu erstellen.
 
-###### Schritt 3: Einem User Download-Berechtigungen erteilen
+###### Schritt 3: Erteilen Sie Benutzenden Berechtigungen zum Herunterladen
 
 Es wird empfohlen, für die Verwaltung von FRL-Paketen ein dediziertes Service-Konto zu erstellen. Wenn Sie noch kein dediziertes Konto haben, können Sie sich [dieses Anleitungsvideo](https://www.youtube.com/watch?v=w8b36YX2TEM&t=59s) ansehen um zu erfahren, wie Sie eine neue Benutzerin bzw. einen neuen Benutzer zu Ihrer Adobe-Organisation hinzufügen.
 
@@ -329,7 +335,7 @@ Sobald Sie über das entsprechende Konto verfügen, führen Sie folgende Schritt
 
 Die folgenden Schritte werden mit *lokalen Administratorrechten* über den Computer auf dem AEM Forms-Server ausgeführt.
 
-###### Schritt 4: Bei dem Server anmelden, auf dem AEM Forms mit Administratorrechten ausgeführt wird
+###### Schritt 4: Melden Sie sich als Administrator beim Server an, auf dem AEM Forms ausgeführt wird.
 
 Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM Forms ausgeführt wird. Stellen Sie sicher, dass Sie ein Konto mit lokalen Administratorrechten für den Zugriff auf den Server verwenden.
 
@@ -340,7 +346,7 @@ Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM F
 1. Öffnen Sie die Windows-Systemsteuerung.
 2. Navigieren Sie zu **Einstellungen** und öffnen Sie **Programme und Features**.
 3. Suchen Sie in der Liste der installierten Programme nach **Adobe Acrobat**.
-4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie bei Aufforderung den Server neu.
+4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie den Server bei Aufforderung neu.
 5. Stellen Sie sicher, dass alle Classic-Versionen des Programms deinstalliert sind. Verwenden Sie bei Bedarf das Tool [Adobe Acrobat Cleaner](https://helpx.adobe.com/de/acrobat/kb/remove-reader-dc-acrobat-dc.html), um eine vollständige Entfernung vorzunehmen.
 
 ###### Schritt 6: Adobe Acrobat Pro herunterladen und installieren
@@ -351,7 +357,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 2. Navigieren Sie zum Abschnitt **Installationsprogramm für Acrobat Pro**.
 3. Laden Sie zur Verwendung mit AEM Forms PDF Generator das Installationsprogramm „Für Windows (32 Bit)“ herunter, da dies die von AEM Forms PDF Generator unterstützte Version ist.
 4. Folgen Sie anschließend den Installationsanweisungen auf der Seite:
-   * Extrahieren Sie die heruntergeladene ZIP-Datei in ein Verzeichnis auf Ihrem lokalen Computer.
+   * Extrahieren Sie die heruntergeladene ZIP-Datei in einen Ordner auf Ihrem lokalen Computer.
    * Navigieren Sie zur Datei „Setup.exe“ (führen Sie die Datei „Setup.exe“ nicht aus der ZIP-Datei aus).
    * Doppelklicken Sie auf „Setup.exe“, um die Installation zu starten
    * Folgen Sie den Anweisungen auf dem Bildschirm, um die Installation abzuschließen
@@ -367,7 +373,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 8: Paket bereitstellen
 
-1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Sorgen Sie dafür, dass der Zugriff auf das Extraktionsverzeichnis einfach ist.
+1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Stellen Sie sicher, dass das Extraktionsverzeichnis leicht zugänglich ist.
 
 2. **Eingabeaufforderung als Administrator öffnen (Windows):** Klicken Sie mit der rechten Maustaste auf die Schaltfläche „Start“ und wählen Sie „Eingabeaufforderung (Admin)“ oder „Windows PowerShell (Admin)“.
 
@@ -411,10 +417,10 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 9: PDF Generator-Service testen
 
-Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
+Führen Sie nach Abschluss aller Prozesse einen kurzen Aktionstest durch, um zu bestätigen, dass die Installation gültig ist:
 
 1. Öffnen Sie die Admin-Benutzeroberfläche von AEM Forms.
-2. Navigieren Sie zum PDF Generator-Service
+2. Navigieren Sie zum PDF Generator-Service.
 3. Konvertieren Sie ein einfaches Microsoft Office-Dokument in eine PDF-Datei.
 4. Überprüfen Sie, ob die Konvertierung erfolgreich abgeschlossen wurde.
 
@@ -435,16 +441,20 @@ Bei diesen Schritten wird davon ausgegangen, dass Sie sowohl für die Adobe Admi
 
 Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Console auszuführen.
 
+>[!NOTE]
+>
+>FRL-Pakete laufen normalerweise über einen jährlichen (1-Jahres) Abonnementverlängerungszyklus. Wenn die Verlängerung fällig ist, erstellen Sie ein neues FRL-Paket, entfernen Sie die abgelaufene Lizenz vom AEM Forms-Server und stellen Sie dann das neue Paket bereit und aktivieren Sie es. Detaillierte Informationen finden Sie unter [Adobe Acrobat-Lizenz auf AEM Forms-Server abgelaufen oder deaktiviert](#troubleshooting).
+
 ###### Schritt 1: Bei der Adobe Admin Console anmelden
 
 1. Öffnen Sie einen Webbrowser und navigieren Sie zur [Adobe Admin Console](https://adminconsole.adobe.com/).
 1. Melden Sie sich mit einem Konto an, das über *Systemadministrator*-Berechtigungen verfügt.
-1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien wäre dies bereits auf die Standardeinstellungen Ihrer Organisation festgelegt, da User in der Regel nur Zugriff auf ihre eigene Organisation haben.
+1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien ist dies bereits auf den Standardwert Ihrer Organisation festgelegt, da Benutzende in der Regel nur Zugriff auf ihre eigene Organisation haben.
 
 ###### Schritt 2: FRL-Paket erstellen
 
 1. In der Admin Console wechseln Sie zur Registerkarte „Pakete“. Dies ist ein Adobe Admin Console-Paket, kein AEM-Paket.
-1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp wählen.
+1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp auswählen.
 1. Konfigurieren Sie auf dem Bildschirm **Paket erstellen** die Paketeinstellungen:
 
    | Einstellung | Empfohlener Wert | Anmerkungen |
@@ -454,15 +464,15 @@ Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Consol
    | Plattform konfigurieren | Windows 64-Bit | Apple macOS wird zurzeit nicht unterstützt |
    | Lokal aktivieren | Sprache des Betriebssystems verwenden | Standardeinstellung |
    | Sprache | Ihre bevorzugte Sprache | Für die Benutzeroberfläche von Acrobat |
-   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat &#x200B;](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
-   | Applikationen auswählen – Ausgewählte Programme | Nur Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
+   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat ](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
+   | Applikationen auswählen – Ausgewählte Programme | Nur die Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
    | Plug-ins | Keine Änderungen auf diesem Bildschirm vornehmen | |
    | Optionen | Keine Änderungen auf diesem Bildschirm vornehmen | |
-   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Beschreibenden Namen verwenden |
+   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Verwenden Sie einen beschreibenden Namen |
 
 1. Klicken Sie auf **Erstellen**, um das Paket zu erstellen.
 
-###### Schritt 3: Einem User Download-Berechtigungen erteilen
+###### Schritt 3: Erteilen Sie Benutzenden Berechtigungen zum Herunterladen
 
 Es wird empfohlen, für die Verwaltung von FRL-Paketen ein dediziertes Service-Konto zu erstellen. Wenn Sie noch kein dediziertes Konto haben, können Sie sich [dieses Anleitungsvideo](https://www.youtube.com/watch?v=w8b36YX2TEM&t=59s) ansehen um zu erfahren, wie Sie eine neue Benutzerin bzw. einen neuen Benutzer zu Ihrer Adobe-Organisation hinzufügen.
 
@@ -479,7 +489,7 @@ Sobald Sie über das entsprechende Konto verfügen, führen Sie folgende Schritt
 
 Die folgenden Schritte werden mit *lokalen Administratorrechten* über den Computer auf dem AEM Forms-Server ausgeführt.
 
-###### Schritt 4: Bei dem Server anmelden, auf dem AEM Forms mit Administratorrechten ausgeführt wird
+###### Schritt 4: Melden Sie sich als Administrator beim Server an, auf dem AEM Forms ausgeführt wird.
 
 Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM Forms ausgeführt wird. Stellen Sie sicher, dass Sie ein Konto mit lokalen Administratorrechten für den Zugriff auf den Server verwenden.
 
@@ -490,7 +500,7 @@ Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM F
 1. Öffnen Sie die Windows-Systemsteuerung.
 2. Navigieren Sie zu **Einstellungen** und öffnen Sie **Programme und Features**.
 3. Suchen Sie in der Liste der installierten Programme nach **Adobe Acrobat**.
-4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie bei Aufforderung den Server neu.
+4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie den Server bei Aufforderung neu.
 5. Stellen Sie sicher, dass alle Classic-Versionen des Programms deinstalliert sind. Verwenden Sie bei Bedarf das Tool [Adobe Acrobat Cleaner](https://helpx.adobe.com/de/acrobat/kb/remove-reader-dc-acrobat-dc.html), um eine vollständige Entfernung vorzunehmen.
 
 ###### Schritt 6: Adobe Acrobat Pro herunterladen und installieren
@@ -501,7 +511,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 2. Navigieren Sie zum Abschnitt **Installationsprogramm für Acrobat Pro**.
 3. Laden Sie zur Verwendung mit AEM Forms PDF Generator das Installationsprogramm „Für Windows (32 Bit)“ herunter, da dies die von AEM Forms PDF Generator unterstützte Version ist.
 4. Folgen Sie anschließend den Installationsanweisungen auf der Seite:
-   * Extrahieren Sie die heruntergeladene ZIP-Datei in ein Verzeichnis auf Ihrem lokalen Computer.
+   * Extrahieren Sie die heruntergeladene ZIP-Datei in einen Ordner auf Ihrem lokalen Computer.
    * Navigieren Sie zur Datei „Setup.exe“ (führen Sie die Datei „Setup.exe“ nicht aus der ZIP-Datei aus).
    * Doppelklicken Sie auf „Setup.exe“, um die Installation zu starten
    * Folgen Sie den Anweisungen auf dem Bildschirm, um die Installation abzuschließen
@@ -517,7 +527,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 8: Paket bereitstellen
 
-1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Sorgen Sie dafür, dass der Zugriff auf das Extraktionsverzeichnis einfach ist.
+1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Stellen Sie sicher, dass das Extraktionsverzeichnis leicht zugänglich ist.
 
 2. **Eingabeaufforderung als Administrator öffnen (Windows):** Klicken Sie mit der rechten Maustaste auf die Schaltfläche „Start“ und wählen Sie „Eingabeaufforderung (Admin)“ oder „Windows PowerShell (Admin)“.
 
@@ -564,13 +574,13 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
 
 1. Starten Sie den AEM Forms-Server von einer Befehlszeilenkonsole aus in einer interaktiven Benutzersitzung. (Melden Sie sich beim Server an und starten Sie AEM Forms manuell über die Befehlszeile.)
-2. Lassen Sie die Benutzersitzung nach dem Starten des Servers aktiv. Melden Sie sich nicht vom Computer ab, da dadurch der Serverprozess beendet wird. Sie können das Fenster „Remote Desktop (RDP)“ sicher schließen, ohne sich abzumelden. Der Server läuft weiter, solange die Sitzung aktiv bleibt.
+2. Halten Sie die Benutzersitzung nach dem Starten des Servers aktiv. Melden Sie sich nicht vom Computer ab, da dadurch der Serverprozess beendet wird. Sie können das Fenster „Remote Desktop (RDP)“ sicher schließen, ohne sich abzumelden. Der Server läuft weiter, solange die Sitzung aktiv bleibt.
 3. Konfigurieren Sie für mehr Zuverlässigkeit eine Startaufgabe oder eine geplante Aufgabe, um den AEM Forms-Server automatisch zu starten, wenn sich die Benutzerin bzw. der Benutzer anmeldet.
 
 ###### Schritt 10: PDF Generator-Service testen
 
-1. Öffnen Sie die Admin-Benutzeroberfläche von AEM Forms.
-2. Navigieren Sie zum PDF Generator-Service
+1. Admin-Oberfläche von AEM Forms öffnen
+2. Navigieren Sie zum PDF Generator-Service.
 3. Konvertieren Sie ein einfaches Microsoft Office-Dokument in eine PDF-Datei.
 4. Überprüfen Sie, ob die Konvertierung erfolgreich abgeschlossen wurde.
 
@@ -591,16 +601,20 @@ Bei diesen Schritten wird davon ausgegangen, dass Sie sowohl für die Adobe Admi
 
 Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Console auszuführen.
 
+>[!NOTE]
+>
+>FRL-Pakete laufen normalerweise über einen jährlichen (1-Jahres) Abonnementverlängerungszyklus. Wenn die Verlängerung fällig ist, erstellen Sie ein neues FRL-Paket, entfernen Sie die abgelaufene Lizenz vom AEM Forms-Server und stellen Sie dann das neue Paket bereit und aktivieren Sie es. Detaillierte Informationen finden Sie unter [Adobe Acrobat-Lizenz auf AEM Forms-Server abgelaufen oder deaktiviert](#troubleshooting).
+
 ###### Schritt 1: Bei der Adobe Admin Console anmelden
 
 1. Öffnen Sie einen Webbrowser und navigieren Sie zur [Adobe Admin Console](https://adminconsole.adobe.com/).
 1. Melden Sie sich mit einem Konto an, das über *Systemadministrator*-Berechtigungen verfügt.
-1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien wäre dies bereits auf die Standardeinstellungen Ihrer Organisation festgelegt, da User in der Regel nur Zugriff auf ihre eigene Organisation haben.
+1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien ist dies bereits auf den Standardwert Ihrer Organisation festgelegt, da Benutzende in der Regel nur Zugriff auf ihre eigene Organisation haben.
 
 ###### Schritt 2: FRL-Paket erstellen
 
 1. In der Admin Console wechseln Sie zur Registerkarte „Pakete“. Dies ist ein Adobe Admin Console-Paket, kein AEM-Paket.
-1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp wählen.
+1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp auswählen.
 1. Konfigurieren Sie auf dem Bildschirm **Paket erstellen** die Paketeinstellungen:
 
    | Einstellung | Empfohlener Wert | Anmerkungen |
@@ -610,15 +624,15 @@ Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Consol
    | Plattform konfigurieren | Windows 64-Bit | Apple macOS wird zurzeit nicht unterstützt |
    | Lokal aktivieren | Sprache des Betriebssystems verwenden | Standardeinstellung |
    | Sprache | Ihre bevorzugte Sprache | Für die Benutzeroberfläche von Acrobat |
-   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat &#x200B;](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
-   | Applikationen auswählen – Ausgewählte Programme | Nur Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
+   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat ](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
+   | Applikationen auswählen – Ausgewählte Programme | Nur die Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
    | Plug-ins | Keine Änderungen auf diesem Bildschirm vornehmen | |
    | Optionen | Keine Änderungen auf diesem Bildschirm vornehmen | |
-   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Beschreibenden Namen verwenden |
+   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Verwenden Sie einen beschreibenden Namen |
 
 1. Klicken Sie auf **Erstellen**, um das Paket zu erstellen.
 
-###### Schritt 3: Einem User Download-Berechtigungen erteilen
+###### Schritt 3: Erteilen Sie Benutzenden Berechtigungen zum Herunterladen
 
 Es wird empfohlen, für die Verwaltung von FRL-Paketen ein dediziertes Service-Konto zu erstellen. Wenn Sie noch kein dediziertes Konto haben, können Sie sich [dieses Anleitungsvideo](https://www.youtube.com/watch?v=w8b36YX2TEM&t=59s) ansehen um zu erfahren, wie Sie eine neue Benutzerin bzw. einen neuen Benutzer zu Ihrer Adobe-Organisation hinzufügen.
 
@@ -635,7 +649,7 @@ Sobald Sie über das entsprechende Konto verfügen, führen Sie folgende Schritt
 
 Die folgenden Schritte werden mit *lokalen Administratorrechten* über den Computer auf dem AEM Forms-Server ausgeführt.
 
-###### Schritt 4: Bei dem Server anmelden, auf dem AEM Forms mit Administratorrechten ausgeführt wird
+###### Schritt 4: Melden Sie sich als Administrator beim Server an, auf dem AEM Forms ausgeführt wird.
 
 Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM Forms ausgeführt wird. Stellen Sie sicher, dass Sie ein Konto mit lokalen Administratorrechten für den Zugriff auf den Server verwenden.
 
@@ -646,7 +660,7 @@ Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM F
 1. Öffnen Sie die Windows-Systemsteuerung.
 2. Navigieren Sie zu **Einstellungen** und öffnen Sie **Programme und Features**.
 3. Suchen Sie in der Liste der installierten Programme nach **Adobe Acrobat**.
-4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie bei Aufforderung den Server neu.
+4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie den Server bei Aufforderung neu.
 5. Stellen Sie sicher, dass alle Classic-Versionen des Programms deinstalliert sind. Verwenden Sie bei Bedarf das Tool [Adobe Acrobat Cleaner](https://helpx.adobe.com/de/acrobat/kb/remove-reader-dc-acrobat-dc.html), um eine vollständige Entfernung vorzunehmen.
 
 ###### Schritt 6: Adobe Acrobat Pro herunterladen und installieren
@@ -657,7 +671,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 2. Navigieren Sie zum Abschnitt **Installationsprogramm für Acrobat Pro**.
 3. Laden Sie zur Verwendung mit AEM Forms PDF Generator das Installationsprogramm „Für Windows (32 Bit)“ herunter, da dies die von AEM Forms PDF Generator unterstützte Version ist.
 4. Folgen Sie anschließend den Installationsanweisungen auf der Seite:
-   * Extrahieren Sie die heruntergeladene ZIP-Datei in ein Verzeichnis auf Ihrem lokalen Computer.
+   * Extrahieren Sie die heruntergeladene ZIP-Datei in einen Ordner auf Ihrem lokalen Computer.
    * Navigieren Sie zur Datei „Setup.exe“ (führen Sie die Datei „Setup.exe“ nicht aus der ZIP-Datei aus).
    * Doppelklicken Sie auf „Setup.exe“, um die Installation zu starten
    * Folgen Sie den Anweisungen auf dem Bildschirm, um die Installation abzuschließen
@@ -673,7 +687,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 8: Paket bereitstellen
 
-1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Sorgen Sie dafür, dass der Zugriff auf das Extraktionsverzeichnis einfach ist.
+1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Stellen Sie sicher, dass das Extraktionsverzeichnis leicht zugänglich ist.
 
 2. **Eingabeaufforderung als Administrator öffnen (Windows):** Klicken Sie mit der rechten Maustaste auf die Schaltfläche „Start“ und wählen Sie „Eingabeaufforderung (Admin)“ oder „Windows PowerShell (Admin)“.
 
@@ -717,7 +731,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 9: AEM Forms-Server starten
 
-Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
+Führen Sie nach Abschluss aller Prozesse einen kurzen Aktionstest durch, um zu bestätigen, dass die Installation gültig ist:
 
 1. Verwenden Sie Remote Desktop (RDP), um sich beim Server anzumelden und den AEM Forms-Server mithilfe von Services zu starten.
 2. Sobald der Server ausgeführt wird, schließen Sie das RDP-Fenster nicht einfach. Melden Sie sich stattdessen ordnungsgemäß ab, indem Sie die Benutzerin bzw. den Benutzer abmelden. Dadurch wird sichergestellt, dass die Sitzung sauber endet, während der Service im Hintergrund weiter ausgeführt wird.
@@ -727,7 +741,7 @@ Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu 
 Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
 
 1. Öffnen Sie die Admin-Benutzeroberfläche von AEM Forms.
-2. Navigieren Sie zum PDF Generator-Service
+2. Navigieren Sie zum PDF Generator-Service.
 3. Konvertieren Sie ein einfaches Microsoft Office-Dokument in eine PDF-Datei.
 4. Überprüfen Sie, ob die Konvertierung erfolgreich abgeschlossen wurde.
 
@@ -748,16 +762,20 @@ Bei diesen Schritten wird davon ausgegangen, dass Sie sowohl für die Adobe Admi
 
 Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Console auszuführen.
 
+>[!NOTE]
+>
+>FRL-Pakete laufen normalerweise über einen jährlichen (1-Jahres) Abonnementverlängerungszyklus. Wenn die Verlängerung fällig ist, erstellen Sie ein neues FRL-Paket, entfernen Sie die abgelaufene Lizenz vom AEM Forms-Server und stellen Sie dann das neue Paket bereit und aktivieren Sie es. Detaillierte Informationen finden Sie unter [Adobe Acrobat-Lizenz auf AEM Forms-Server abgelaufen oder deaktiviert](#troubleshooting).
+
 ###### Schritt 1: Bei der Adobe Admin Console anmelden
 
 1. Öffnen Sie einen Webbrowser und navigieren Sie zur [Adobe Admin Console](https://adminconsole.adobe.com/).
 1. Melden Sie sich mit einem Konto an, das über *Systemadministrator*-Berechtigungen verfügt.
-1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien wäre dies bereits auf die Standardeinstellungen Ihrer Organisation festgelegt, da User in der Regel nur Zugriff auf ihre eigene Organisation haben.
+1. (Optional) Wenn Ihr Unternehmen Zugriff auf verschiedene IMS-Organisationen hat, wählen Sie über die Option Organisationsauswahl oben rechts in der Admin Console die richtige Organisation aus. In den meisten Kundenszenarien ist dies bereits auf den Standardwert Ihrer Organisation festgelegt, da Benutzende in der Regel nur Zugriff auf ihre eigene Organisation haben.
 
 ###### Schritt 2: FRL-Paket erstellen
 
 1. In der Admin Console wechseln Sie zur Registerkarte „Pakete“. Dies ist ein Adobe Admin Console-Paket, kein AEM-Paket.
-1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp wählen.
+1. Wählen Sie die Karte **Lizenzierung mit Funktionseinschränkungen** und klicken Sie auf die Schaltfläche **Erste Schritte**. Stellen Sie sicher, dass Sie den richtigen Lizenztyp auswählen.
 1. Konfigurieren Sie auf dem Bildschirm **Paket erstellen** die Paketeinstellungen:
 
    | Einstellung | Empfohlener Wert | Anmerkungen |
@@ -767,15 +785,15 @@ Diese Schritte sind mit *Systemadministrator*-Zugriff auf die Adobe Admin Consol
    | Plattform konfigurieren | Windows 64-Bit | Apple macOS wird zurzeit nicht unterstützt |
    | Lokal aktivieren | Sprache des Betriebssystems verwenden | Standardeinstellung |
    | Sprache | Ihre bevorzugte Sprache | Für die Benutzeroberfläche von Acrobat |
-   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat &#x200B;](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
-   | Applikationen auswählen – Ausgewählte Programme | Nur Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
+   | Applikationen auswählen – Verfügbare Programme | Belassen Sie Adobe Acrobat in verfügbaren Programmen. Nicht zum ausgewählten Programm verschieben | In Schritt 6 würden Sie [Adobe Acrobat ](#step-6-download-and-install-adobe-acrobat-pro) von der Adobe Experience League-Seite herunterladen. |
+   | Applikationen auswählen – Ausgewählte Programme | Nur die Lizenzdatei in ausgewählten Programmen beibehalten | Standardeinstellung für die FRL-Bereitstellung |
    | Plug-ins | Keine Änderungen auf diesem Bildschirm vornehmen | |
    | Optionen | Keine Änderungen auf diesem Bildschirm vornehmen | |
-   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Beschreibenden Namen verwenden |
+   | Abschließen | Paketname: „Acrobat FRL AEM Forms“ | Verwenden Sie einen beschreibenden Namen |
 
 1. Klicken Sie auf **Erstellen**, um das Paket zu erstellen.
 
-###### Schritt 3: Einem User Download-Berechtigungen erteilen
+###### Schritt 3: Erteilen Sie Benutzenden Berechtigungen zum Herunterladen
 
 Es wird empfohlen, für die Verwaltung von FRL-Paketen ein dediziertes Service-Konto zu erstellen. Wenn Sie noch kein dediziertes Konto haben, können Sie sich [dieses Anleitungsvideo](https://www.youtube.com/watch?v=w8b36YX2TEM&t=59s) ansehen um zu erfahren, wie Sie eine neue Benutzerin bzw. einen neuen Benutzer zu Ihrer Adobe-Organisation hinzufügen.
 
@@ -792,7 +810,7 @@ Sobald Sie über das entsprechende Konto verfügen, führen Sie folgende Schritt
 
 Die folgenden Schritte werden mit *lokalen Administratorrechten* über den Computer auf dem AEM Forms-Server ausgeführt.
 
-###### Schritt 4: Bei dem Server anmelden, auf dem AEM Forms mit Administratorrechten ausgeführt wird
+###### Schritt 4: Melden Sie sich als Administrator beim Server an, auf dem AEM Forms ausgeführt wird.
 
 Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM Forms ausgeführt wird. Stellen Sie sicher, dass Sie ein Konto mit lokalen Administratorrechten für den Zugriff auf den Server verwenden.
 
@@ -803,7 +821,7 @@ Greifen Sie mithilfe der entsprechenden Methode auf den Server zu, auf dem AEM F
 1. Öffnen Sie die Windows-Systemsteuerung.
 2. Navigieren Sie zu **Einstellungen** und öffnen Sie **Programme und Features**.
 3. Suchen Sie in der Liste der installierten Programme nach **Adobe Acrobat**.
-4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie bei Aufforderung den Server neu.
+4. Wählen Sie **Deinstallieren** und befolgen Sie die Anweisungen, um das Programm zu entfernen. Starten Sie den Server bei Aufforderung neu.
 5. Stellen Sie sicher, dass alle Classic-Versionen des Programms deinstalliert sind. Verwenden Sie bei Bedarf das Tool [Adobe Acrobat Cleaner](https://helpx.adobe.com/de/acrobat/kb/remove-reader-dc-acrobat-dc.html), um eine vollständige Entfernung vorzunehmen.
 
 ###### Schritt 6: Adobe Acrobat Pro herunterladen und installieren
@@ -814,7 +832,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 2. Navigieren Sie zum Abschnitt **Installationsprogramm für Acrobat Pro**.
 3. Laden Sie zur Verwendung mit AEM Forms PDF Generator das Installationsprogramm „Für Windows (32 Bit)“ herunter, da dies die von AEM Forms PDF Generator unterstützte Version ist.
 4. Folgen Sie anschließend den Installationsanweisungen auf der Seite:
-   * Extrahieren Sie die heruntergeladene ZIP-Datei in ein Verzeichnis auf Ihrem lokalen Computer.
+   * Extrahieren Sie die heruntergeladene ZIP-Datei in einen Ordner auf Ihrem lokalen Computer.
    * Navigieren Sie zur Datei „Setup.exe“ (führen Sie die Datei „Setup.exe“ nicht aus der ZIP-Datei aus).
    * Doppelklicken Sie auf „Setup.exe“, um die Installation zu starten
    * Folgen Sie den Anweisungen auf dem Bildschirm, um die Installation abzuschließen
@@ -830,7 +848,7 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 
 ###### Schritt 8: Paket bereitstellen
 
-1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Sorgen Sie dafür, dass der Zugriff auf das Extraktionsverzeichnis einfach ist.
+1. **Paket extrahieren:** Extrahieren Sie den Inhalt der heruntergeladenen ZIP-Datei in ein Verzeichnis auf dem Server (z. B. `C:\AcrobatFRL`). Stellen Sie sicher, dass das Extraktionsverzeichnis leicht zugänglich ist.
 
 2. **Eingabeaufforderung als Administrator öffnen (Windows):** Klicken Sie mit der rechten Maustaste auf die Schaltfläche „Start“ und wählen Sie „Eingabeaufforderung (Admin)“ oder „Windows PowerShell (Admin)“.
 
@@ -877,15 +895,15 @@ Nachdem Sie die vorherige Version deinstalliert haben, müssen Sie eine kompatib
 Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
 
 1. Starten Sie den AEM Forms-Server von einer Befehlszeilenkonsole aus in einer interaktiven Benutzersitzung. (Melden Sie sich beim Server an und starten Sie AEM Forms manuell über die Befehlszeile.)
-2. Lassen Sie die Benutzersitzung nach dem Starten des Servers aktiv. Melden Sie sich nicht vom Computer ab, da dadurch der Serverprozess beendet wird. Sie können das Fenster „Remote Desktop (RDP)“ sicher schließen, ohne sich abzumelden. Der Server läuft weiter, solange die Sitzung aktiv bleibt.
+2. Halten Sie die Benutzersitzung nach dem Starten des Servers aktiv. Melden Sie sich nicht vom Computer ab, da dadurch der Serverprozess beendet wird. Sie können das Fenster „Remote Desktop (RDP)“ sicher schließen, ohne sich abzumelden. Der Server läuft weiter, solange die Sitzung aktiv bleibt.
 3. Konfigurieren Sie für mehr Zuverlässigkeit eine Startaufgabe oder eine geplante Aufgabe, um den AEM Forms-Server automatisch zu starten, wenn sich die Benutzerin bzw. der Benutzer anmeldet.
 
-###### Schritt 10: PDF Generator-Service testen
+###### Schritt 10: Testen des PDF Generator-Service
 
 Führen Sie nach Abschluss aller Prozesse einen Schnellaktionstest durch, um zu prüfen, ob die Installation gültig ist:
 
 1. Öffnen Sie die Admin-Benutzeroberfläche von AEM Forms.
-2. Navigieren Sie zum PDF Generator-Service
+2. Navigieren Sie zum PDF Generator-Service.
 3. Konvertieren Sie ein einfaches Microsoft Office-Dokument in eine PDF-Datei.
 4. Überprüfen Sie, ob die Konvertierung erfolgreich abgeschlossen wurde.
 
@@ -918,7 +936,7 @@ Legen Sie Umgebungsvariablen für das 64-Bit-Java Development Kit, Anwendungen v
   <tr>
    <td><p><strong>Adobe Acrobat</strong></p> </td>
    <td><p>Acrobat_PATH</p> </td>
-   <td><p>C:\Programme (x86)\Adobe\Acrobat 2015\Acrobat\Acrobat.ex</p> </td>
+   <td><p>C:\Program Files (x86)\Adobe\Acrobat 2015\Acrobat\Acrobat.exe</p> </td>
   </tr>
   <tr>
    <td><p><strong>Editor</strong></p> </td>
@@ -979,7 +997,7 @@ Führen Sie die folgenden Schritte aus, um den IBM® SSL-Socket-Anbieter zu konf
 
 ### (Nur Windows) Konfigurieren der Dateiblockeinstellungen für Microsoft® Office {#configure-the-file-block-settings-for-microsoft-office}
 
-Ändern Sie die Einstellungen für das Sicherheitscenter von Microsoft® Office, um den PDF Generator-Service für die Konvertierung von Dateien zu aktivieren, die mit älteren Versionen von Microsoft® Office erstellt wurden.
+Ändern Sie die Einstellungen für das Sicherheitscenter von Microsoft® Office, damit der PDF Generator-Service Dateien konvertieren kann, die mit älteren Versionen von Microsoft® Office erstellt wurden.
 
 1. Öffnen Sie eine Microsoft® Office-Anwendung. Beispiel: Microsoft® Word. Navigieren Sie zu **[!UICONTROL Datei]** > **[!UICONTROL Optionen]**. Das Dialogfeld „Optionen“ wird angezeigt.
 
@@ -989,17 +1007,17 @@ Führen Sie die folgenden Schritte aus, um den IBM® SSL-Socket-Anbieter zu konf
 
 ### (Nur Windows) Gewähren der Berechtigung zum Ersetzen von Token auf Prozessebene {#grant-the-replace-a-process-level-token-privilege}
 
-Das Benutzerkonto, das zum Starten des Anwendungsservers verwendet wird, muss die Berechtigung **Ersetzen eines Tokens auf Prozessebene** haben. Das lokale Systemkonto hat standardmäßig die Berechtigung **Ersetzen eines Tokens auf Prozessebene**. Für den Server, die mit einem Benutzer der lokalen Administratorgruppe ausgeführt werden, muss die Berechtigung explizit gewährt werden. Führen Sie die folgenden Schritte durch, um die Berechtigung zu gewähren:
+Das Benutzerkonto, das zum Starten des Anwendungsservers verwendet wird, muss die Berechtigung **Ersetzen eines Tokens auf Prozessebene** haben. Das lokale Systemkonto hat standardmäßig die Berechtigung **Ersetzen eines Tokens auf Prozessebene**. Für Server, die unter einem Benutzerkonto der lokalen Administratorgruppe ausgeführt werden, muss die Berechtigung explizit gewährt werden. Führen Sie die folgenden Schritte durch, um die Berechtigung zu gewähren:
 
 1. Öffnen Sie den Gruppenrichtlinien-Editor für Microsoft® Windows. Klicken Sie zum Öffnen des Gruppenrichtlinien-Editors auf **[!UICONTROL Start]**, geben Sie im Suchfeld **gpedit.msc** ein und klicken Sie auf **[!UICONTROL Gruppenrichtlinien-Editor]**.
 1. Navigieren Sie zu **[!UICONTROL Lokale Computerrichtlinie]** > **[!UICONTROL Computer-Konfiguration]** > **[!UICONTROL Windows-Einstellungen]** > **[!UICONTROL Sicherheitseinstellungen]** > **[!UICONTROL Lokale Richtlinien]** > **[!UICONTROL Zuweisung von Benutzerrechten]** und bearbeiten Sie die Richtlinie **[!UICONTROL Token auf Prozessebene ersetzen]**, damit diese in der Gruppe „Admins“ übernommen wird.
-1. Fügen Sie dem Eintrag „Token auf Prozessebene ersetzen“ Benutzende hinzu.
+1. Fügen Sie den Benutzenden dem Eintrag „Token auf Prozessebene ersetzen“ hinzu.
 
 >[!NOTE]
 >
 > Wenn der AEM-Server wie oben beschrieben als Dienst unter dem LocalSystem-Konto (LSA) ausgeführt wird, ist es nicht erforderlich, diese Berechtigung explizit einer Benutzerin oder einem Benutzer zuzuweisen.
 
-### (Nur Windows) Aktivieren des PDF Generator-Services für Benutzer, die keine Administratoren sind {#enable-the-pdf-generator-service-for-non-administrators}
+### (Nur Windows) Aktivieren des PDF Generator-Service für Nicht-Administratoren {#enable-the-pdf-generator-service-for-non-administrators}
 
 Sie können Benutzern, die keine Administratoren sind, die Verwendung des PDF Generator-Dienstes erlauben. Normalerweise können nur Benutzer mit Administratorrechten den Dienst verwenden:
 
@@ -1033,7 +1051,7 @@ Um diese Fehlermeldung zu vermeiden, können Sie die Windows-Fehlerberichterstat
 
 ### (Nur Windows) Konfigurieren der Konvertierung von HTML zu PDF {#configure-html-to-pdf-conversion}
 
-Der PDF Generator-Dienst bietet WebKit-, WebCapture- und Web-in-PDF-Routen oder -Methoden zum Konvertieren von HTML-Dateien in PDF-Dokumente. Um unter Windows die Konvertierung für WebKit- und Acrobat WebCapture-Routen zu aktivieren, kopieren Sie die Unicode-Schriftart in den Ordner %windir%\fonts.
+Der PDF Generator-Service bietet WebKit-, WebCapture- und WebToPDF-Routen bzw. -Methoden zum Konvertieren von HTML-Dateien in PDF-Dokumente. Um unter Windows die Konvertierung für WebKit- und Acrobat WebCapture-Routen zu aktivieren, kopieren Sie die Unicode-Schriftart in den Ordner %windir%\fonts.
 
 >[!NOTE]
 >
@@ -1041,7 +1059,7 @@ Der PDF Generator-Dienst bietet WebKit-, WebCapture- und Web-in-PDF-Routen oder 
 
 ### (Nur UNIX-basierte Plattformen) Zusätzliche Konfigurationen für die Konvertierung von HTML zu PDF  {#extra-configurations-for-html-to-pdf-conversion}
 
-Auf UNIX-basierten Plattformen unterstützt der PDF Generator-Dienst WebKit- und Web-in-PDF-Routen zum Konvertieren von HTML-Dateien in PDF-Dokumente. Um die Konvertierung von HTML zu PDF zu aktivieren, führen Sie entsprechend Ihrer bevorzugten Konvertierungsroute die folgenden Konfigurationen durch:
+Auf UNIX-basierten Plattformen unterstützt der PDF Generator-Service WebKit- und WebToPDF-Routen zum Konvertieren von HTML-Dateien in PDF-Dokumente. Um die Konvertierung von HTML in PDF zu aktivieren, führen Sie entsprechend Ihrer bevorzugten Konvertierungsroute die folgenden Konfigurationen durch:
 
 ### (Nur UNIX-basierte Plattformen) Aktivieren der Unterstützung für Unicode-Schriftarten (nur WebKit) {#enable-support-for-unicode-fonts-webkit-only}
 
@@ -1060,14 +1078,14 @@ Kopieren Sie die Unicode-Schriftart in die folgenden Ordner, so wie es für Ihr 
 >* Unter Red Hat® Enterprise Linux® 6.x sind die Courier-Schriftarten nicht verfügbar. Laden Sie zum Installieren der Courier-Schriftarten das Archiv „font-ibm-type1-1.0.3.zip“ herunter. Extrahieren Sie das Archiv unter /usr/share/fonts. Erstellen Sie eine symbolische Verknüpfung von /usr/share/X11/fonts zu /usr/share/fonts.
 >* Löschen Sie alle .lst-Schriftarten-Cache-Dateien aus den Ordnern „Html2PdfSvc/bin“ und „/usr/share/fonts“.
 >* Stellen Sie sicher, dass die Ordner /usr/lib/X11/fonts und /usr/share/fonts vorhanden sind. Wenn die Ordner nicht vorhanden sind, verwenden Sie den Befehl „ln“, um eine symbolische Verknüpfung vom Ordner /usr/share/X11/fonts auf /usr/lib/X11/fonts und eine andere symbolische Verknüpfung von /usr/share/fonts auf /usr/share/X11/fonts zu erstellen. Vergewissern Sie sich außerdem, dass die Courier-Schriftarten unter „/usr/lib/X11/fonts“ verfügbar sind.
->* Stellen Sie sicher, dass alle Schriftarten (Unicode und Nicht-Unicode) im Ordner /usr/share/fonts or /usr/share/X11/fonts verfügbar sind.
+>* Stellen Sie sicher, dass alle Schriftarten (Unicode und Nicht-Unicode) im Verzeichnis /usr/share/fonts oder /usr/share/X11/fonts verfügbar sind.
 >* Wenn Sie den PDF Generator-Dienst unter einem anderen Benutzer als /root ausführen, gewähren Sie dem betreffenden Benutzer Lese- und Schreibzugriff auf alle Schriftartenordner.
 >* Starten Sie die AEM Forms-Instanz jedes Mal neu, wenn Sie neue Schriftarten in den Schriftartenordner installieren.
 >
 
 ## Installieren des AEM Forms-Add-on-Pakets {#install-aem-forms-add-on-package}
 
-Das AEM Forms Add-On-Paket ist eine Anwendung, die auf AEM bereitgestellt wird. Das Paket enthält die AEM Forms-Dokumentendienste und andere AEM Forms-Funktionen. Führen Sie die folgenden Schritte aus, um das Paket zu installieren:
+Das AEM Forms-Add-on-Paket ist eine in AEM bereitgestellte Anwendung. Das Paket enthält die AEM Forms-Dokumentendienste und andere AEM Forms-Funktionen. Führen Sie die folgenden Schritte aus, um das Paket zu installieren:
 
 1. Öffnen Sie [Software Distribution](https://experience.adobe.com/downloads). Zum Anmelden bei Software Distribution benötigen Sie eine Adobe ID.
 1. Wählen Sie im Kopfzeilenmenü **[!UICONTROL Adobe Experience Manager]** aus.
@@ -1090,7 +1108,7 @@ Das AEM Forms Add-On-Paket ist eine Anwendung, die auf AEM bereitgestellt wird. 
 
    Wenn Sie `[AEM installation directory]\crx-quickstart\bin\start.bat`zum Starten einer AEM-Instanz verwenden, bearbeiten Sie die sling.properties-Datei unter `[AEM_root]\crx-quickstart\`.
 
-1. Fügen Sie die folgenden Eigenschaften der sling.properties-Datei hinzu:
+1. Fügen Sie die folgenden Eigenschaften zur Datei sling.properties hinzu:
 
    ```shell
    sling.bootdelegation.class.com.rsa.jsafe.provider.JsafeJCE=com.rsa.*
@@ -1111,8 +1129,8 @@ Das AEM Forms Add-On-Paket ist eine Anwendung, die auf AEM bereitgestellt wird. 
 
    >[!NOTE]
    >
-   >Die Rechte zur Verwendung von Schriftarten anderer Anbieter als Adobe unterliegen dem Lizenzvertrag dieser Anbieter von Schriftarten und werden nicht von der Lizenz für die Adobe-Software abgedeckt. Adobe empfiehlt, dass Sie vor der Verwendung von Drittanbieter-Schriften in Verbindung mit Adobe-Software alle relevanten Lizenzverträge der Drittanbieter lesen und dafür sorgen, dass Sie diese Verträge einhalten. Dies gilt insbesondere für die Verwendung von Schriften in einer Server-Umgebung.
-   >Starten Sie die AEM Forms-Instanz neu, wenn Sie neue Zeichensätze im Zeichensatzordner installieren.
+   >Ihr Recht zur Verwendung von Schriftarten, die von anderen Anbietern als Adobe bereitgestellt werden, wird durch die Lizenzvereinbarungen geregelt, die Ihnen von diesen Anbietern zusammen mit den Schriftarten bereitgestellt werden, und ist nicht durch Ihre Lizenz zur Nutzung der Adobe-Software abgedeckt. Adobe empfiehlt, dass Sie vor der Verwendung von Drittanbieter-Schriften in Verbindung mit Adobe-Software alle relevanten Lizenzverträge der Drittanbieter prüfen und dafür sorgen, dass Sie diese Verträge einhalten. Dies gilt insbesondere für die Verwendung von Schriften in einer Serverumgebung.
+   >Wenn Sie neue Schriftarten im Schriftartenordner installieren, starten Sie die AEM Forms-Instanz neu.
    >
 
 ### Konfigurieren Sie ein lokales Benutzerkonto zum Ausführen des PDF Generator-Dienstes  {#configure-a-local-user-account-to-run-the-pdf-generator-service}
@@ -1135,12 +1153,12 @@ So aktivieren Sie Multithreadkonvertierungen für Word und Excel:
 
 1. Konfigurieren Sie ein [lokales Benutzerkonto](#configure-a-local-user-account-to-run-the-pdf-generator-service) für PDF Generator.
 1. Melden Sie sich bei Ihrer AEM-Autoreninstanz an und navigieren Sie zu **[!UICONTROL Adobe Experience Manager]** >>**[!UICONTROL Werkzeuge]** > **[!UICONTROL Formulare]** > **[!UICONTROL PDF Generator konfigurieren]**. Die Standard-URL ist <http://localhost:4502/libs/fd/pdfg/config/ui.html>.
-1. Legen Sie auf **[!UICONTROL Registerkarte]** Allgemeine Konfiguration“ die folgenden Optionen fest (Konfigurieren von PDFMaker für Word und Native2PDF für Excel):
+1. Legen Sie auf der Registerkarte **[!UICONTROL Allgemeine Konfiguration]** die folgenden Optionen fest (Konfigurieren von PDFMaker für Word und Native2PDF für Excel):
 
    * **Einzelbenutzermodus für PDFMaker aktivieren:** **true**
-   * **PDFMaker Single User Process Pool-Größe:** Sie nach Bedarf ein. Dieser Wert ist die maximale Anzahl von Word-Instanzen, die Konvertierungen gleichzeitig ausführen können.
-   * **Aktivieren des Einzelbenutzermodus für nativ2PDF:** **true**
-   * **native2PDF-Single-User-Process-Pool-Größe** Nach Bedarf festlegen. Dieser Wert ist die maximale Anzahl von Excel-Instanzen, die Konversionen gleichzeitig ausführen können.
+   * **PDFMaker-Prozess-Pool-Größe für einzelne Benutzer:** Nach Bedarf festlegen. Dieser Wert ist die maximale Anzahl von Word-Instanzen, die Konvertierungen gleichzeitig ausführen können.
+   * **Einzelbenutzermodus für Native 2PDF aktivieren:** **true**
+   * **Native2PDF-Pool-Größe für Einzelbenutzerprozesse:** Nach Bedarf festlegen. Dieser Wert ist die maximale Anzahl von Excel-Instanzen, die Konversionen gleichzeitig ausführen können.
 
 1. Starten Sie den AEM Forms-Server neu.
 
@@ -1165,11 +1183,11 @@ So aktivieren Sie Multithreadkonvertierungen für Word und Excel:
   </tr>
   <tr>
    <td>Zeitüberschreitung bei Server-Konvertierung</td>
-   <td>Eine PDFG-Konvertierung bleibt für die in „Konvertierungstimeout für Server“ festgelegte Anzahl von Sekunden aktiv.</td>
+   <td>Eine PDFG-Konvertierung bleibt für die im „Server Conversion Timeout“ festgelegte Anzahl von Sekunden aktiv.</td>
    <td>270 Sekunden<br /> </td>
   </tr>
   <tr>
-   <td>Überprüfung der PDFG-Bereinigung (Sekunden)</td>
+   <td>PDFG-Bereinigungs-Scan (Sekunden)</td>
    <td>Die für Vorgänge nach der Konvertierung benötigte Anzahl von Sekunden.<br /> </td>
    <td>3600 Sekunden</td>
   </tr>
@@ -1183,35 +1201,35 @@ So aktivieren Sie Multithreadkonvertierungen für Word und Excel:
 
 ### (Nur Windows) Konfigurieren von Acrobat für den PDF Generator-Service {#configure-acrobat-for-the-pdf-generator-service}
 
-Unter Microsoft® Windows verwendet der PDF Generator-Service Adobe Acrobat, um unterstützte Dateiformate in PDF-Dokumente zu konvertieren. Führen Sie die folgenden Schritte aus, um Adobe Acrobat für den PDF Generator-Dienst zu konfigurieren:
+Unter Microsoft® Windows verwendet der PDF Generator-Service Adobe Acrobat, um unterstützte Dateiformate in ein PDF-Dokument zu konvertieren. Servicenamen	Führen Sie die folgenden Schritte aus, um Adobe Acrobat für den PDF Generator-Service zu konfigurieren:
 
 1. Öffnen Sie Acrobat und wählen Sie **[!UICONTROL Bearbeiten]** > **[!UICONTROL Voreinstellungen]** > **[!UICONTROL Updater]**. Deaktivieren Sie unter „Nach Updates suchen“ die Option **[!UICONTROL Updates automatisch installieren]** und klicken Sie auf **[!UICONTROL OK]**. Schließen Sie Acrobat.
-1. Doppellklicken Sie auf Ihrem System auf ein PDF-Dokument. Beim ersten Start von Acrobat werden die Dialogfelder für Anmeldung, der Begrüßungsbildschirm und die Endbenutzerlizenzvereinbarung (EULA) angezeigt. Schließen Sie diese Dialogfelder für alle Benutzenden, die für die Verwendung von PDF Generator konfiguriert sind.
-1. Führen Sie die Stapeldatei des PDF Generator-Dienstprogramms aus, um Acrobat für den PDF Generator-Dienst zu konfigurieren:
+1. Doppelklicken Sie auf Ihrem System auf ein PDF-Dokument. Beim ersten Start von Acrobat werden die Dialogfelder für Anmeldung, der Begrüßungsbildschirm und die Endbenutzerlizenzvereinbarung (EULA) angezeigt. Schließen Sie diese Dialogfelder für alle Benutzenden, die für die Verwendung von PDF Generator konfiguriert sind.
+1. Führen Sie die Batchdatei des PDF Generator-Hilfsprogramms aus, um Acrobat für den PDF Generator-Service zu konfigurieren:
 
    1. Öffnen Sie den [AEM-Paket-Manager](http://localhost:4502/crx/packmgr/index.jsp) und laden Sie die Datei `adobe-aemfd-pdfg-common-pkg-[version].zip` aus dem Package Manager herunter.
    1. Entpacken Sie die heruntergeladene ZIP-Datei. Öffnen Sie die Eingabeaufforderung mit Administratorrechten.
    1. Navigieren Sie zu `[extracted-zip-file]\jcr_root\etc\packages\day\cq60\fd\adobe-aemds-common-pkg-[version]\jcr_root\etc\packages\day\cq60\fd\`.
    1. Entpacken Sie die Datei `adobe-aemfd-pdfg-common-pkg-[version]`.
-   1. Navigieren Sie zum Verzeichnis `[downloaded-adobe-aemfd-pdfg-common-pkg]\jcr_root\libs\fd\pdfg\tools\adobe-aemfd-pdfg-utilities-[version]`. Führen Sie die folgende Stapelverarbeitungsdatei aus:
+   1. Navigieren Sie zum Verzeichnis `[downloaded-adobe-aemfd-pdfg-common-pkg]\jcr_root\libs\fd\pdfg\tools\adobe-aemfd-pdfg-utilities-[version]`. Führen Sie die folgende Batch-Datei aus:
 
       `Acrobat_for_PDFG_Configuration.bat`
 
-      Acrobat ist konfiguriert, um mit dem PDF Generator-Dienst zu laufen.
+      Acrobat ist so konfiguriert, dass es mit dem PDF Generator-Service ausgeführt wird.
 
 1. Führen Sie das [Systembereitschafts-Tool (System Readiness Tool, SRT)](#SRT) aus, um die Installation von Acrobat zu validieren.
 
-### (Nur Windows) Konfigurieren der primären Route für die Konvertierung von HTML zu PDF {#configure-primary-route-for-html-to-pdf-conversion-windows-only}
+### (Nur Windows) Konfigurieren der primären Route für die Konvertierung von HTML in PDF {#configure-primary-route-for-html-to-pdf-conversion-windows-only}
 
-Der PDF Generator-Dienst bietet mehrere Routen zum Konvertieren von HTML-Dateien in PDF-Dokumente: WebKit, Acrobat WebCapture (nur Windows) und „Web in PDF“. Adobe empfiehlt die Verwendung der Web-in-PDF-Route, da sie dynamische Inhalte verarbeiten kann, nicht von 32-Bit-Bibliotheken abhängig ist und keine zusätzlichen Schriftarten erfordert. Außerdem benötigt die Web-in-PDF-Route keinen sudo- oder root-Zugriff, um die Konvertierung durchzuführen.
+Der PDF Generator-Service bietet mehrere Routen zum Konvertieren von HTML-Dateien in PDF-Dokumente: WebKit, Acrobat WebCapture (nur Windows) und WebToPDF. Adobe empfiehlt die Verwendung der WebToPDF-Route, da sie dynamische Inhalte verarbeiten kann, nicht von 32-Bit-Bibliotheken abhängig ist und keine zusätzlichen Schriftarten erfordert. Außerdem benötigt die WebToPDF-Route keinen sudo- oder root-Zugriff, um die Konvertierung durchzuführen.
 
-Die standardmäßige primäre Route für die Konvertierung von HTML in PDF ist Webkit. So ändern Sie die Konvertierungsroute:
+Die standardmäßige primäre Route für die Konvertierung von HTML in PDF ist WebKit. So ändern Sie die Konvertierungsroute:
 
 1. Navigieren Sie in der AEM-Autoreninstanz zu **[!UICONTROL Werkzeuge]** > **[!UICONTROL Formulare]** > **[!UICONTROL PDF Generator konfigurieren]**.
 
 1. Wählen Sie auf der Registerkarte **[!UICONTROL Allgemeine Konfiguration]** die bevorzugte Konvertierungsroute aus der Dropdown-Liste **[!UICONTROL Primäre Route für Konvertierungen von HTML in PDF]**.
 
-### Initialisieren des Global Trust Store {#intialize-global-trust-store}
+### Global Trust Store initialisieren {#intialize-global-trust-store}
 
 Mithilfe der Trust Store-Verwaltung können Sie Zertifikate importieren, bearbeiten und löschen, die Sie auf dem Server zur Überprüfung digitaler Signaturen und zur Zertifikatauthentifizierung als vertrauenswürdig einstufen. Sie können eine beliebige Anzahl von Zertifikaten importieren und exportieren. Nachdem ein Zertifikat importiert wurde, können Sie die Vertrauenseinstellungen und den Trust Store-Typ bearbeiten. Führen Sie die folgenden Schritte aus, um einen Trust Store zu initialisieren:
 
@@ -1221,7 +1239,7 @@ Mithilfe der Trust Store-Verwaltung können Sie Zertifikate importieren, bearbei
 
 ### Einrichten von Zertifikaten für die Reader-Erweiterung und den Verschlüsselungsdienst {#set-up-certificates-for-reader-extension-and-encryption-service}
 
-Der DocAssurance-Dienst kann Verwendungsrechte auf PDF-Dokumente anwenden. Um Verwendungsrechte auf PDF-Dokumente anzuwenden, konfigurieren Sie die Zertifikat.
+Der DocAssurance-Dienst kann Verwendungsrechte auf PDF-Dokumente anwenden. Um Verwendungsrechte auf PDF-Dokumente anzuwenden, konfigurieren Sie die Zertifikate.
 
 Stellen Sie vor dem Einrichten der Zertifikate Folgendes sicher:
 
@@ -1237,8 +1255,8 @@ Stellen Sie vor dem Einrichten der Zertifikate Folgendes sicher:
 Gehen Sie wie folgt vor, um die Zertifikate zu konfigurieren:
 
 1. Melden Sie sich bei der AEM-Autoreninstanz als Administrator an. Navigieren Sie zu **[!UICONTROL Tools]** > **[!UICONTROL Sicherheit]** > **[!UICONTROL Benutzer]**.
-1. Klicken Sie auf das **[!UICONTROL Namensfeld]** des Benutzerkontos. Die Seite **[!UICONTROL Benutzereinstellungen bearbeiten]** wird geöffnet. Auf der AEM-Autoreninstanz residieren Zertifikate in einem KeyStore. Wenn Sie noch keinen KeyStore erstellt haben, klicken Sie auf **[!UICONTROL KeyStore erstellen]** und legen Sie ein neues Kennwort für den KeyStore fest. Wenn der Server bereits einen KeyStore enthält, überspringen Sie diesen Schritt.  Wenn Sie das Adobe Reader Extensions-Zertifikat verwenden, ist das Keystore-Datei-Kennwort immer dasselbe wie das Kennwort für den privaten Schlüssel.
-1. Auf der Seite **[!UICONTROL Benutzereinstellungen bearbeiten]**, wählen Sie die Registerkarte **[!UICONTROL KeyStore]**. Blenden Sie die Option **[!UICONTROL Add Private Key from Key Store file]** (Privaten Schlüssel aus KeyStore-Datei hinzufügen) ein und geben Sie einen Aliasnamen an. Der Aliasname wird verwendet, um den Reader Extensions-Vorgang durchzuführen.
+1. Klicken Sie auf das **[!UICONTROL Namensfeld]** des Benutzerkontos. Die Seite **[!UICONTROL Benutzereinstellungen bearbeiten]** wird geöffnet. Auf der AEM-Autoreninstanz befinden sich Zertifikate in einem KeyStore. Wenn Sie noch keinen KeyStore erstellt haben, klicken Sie auf **[!UICONTROL KeyStore erstellen]** und legen Sie ein neues Kennwort für den KeyStore fest. Wenn der Server bereits einen KeyStore enthält, überspringen Sie diesen Schritt.  Wenn Sie das Adobe Reader Extensions-Zertifikat verwenden, ist das Keystore-Datei-Kennwort immer dasselbe wie das Kennwort für den privaten Schlüssel.
+1. Auf der Seite **[!UICONTROL Benutzereinstellungen bearbeiten]**, wählen Sie die Registerkarte **[!UICONTROL KeyStore]**. Blenden Sie die Option **[!UICONTROL Add Private Key from Key Store file]** (Privaten Schlüssel aus KeyStore-Datei hinzufügen) ein und geben Sie einen Aliasnamen an. Der Alias wird zum Ausführen des Reader Extensions-Vorgangs verwendet.
 1. Um die Zertifikatdatei hochzuladen, klicken Sie auf **[!UICONTROL Select Key Store File]** (KeyStore-Datei auswählen) und laden Sie eine &lt;Dateiname>.pfx-Datei hoch.
 
    Fügen Sie die Werte für **[!UICONTROL Key Store Password]** (KeyStore-Kennwort),**[!UICONTROL Private Key Password]** (Kennwort für privaten Schlüssel) und **[!UICONTROL Private Key Alias]**(Alias des privaten Schlüssels) für das Zertifikat in den jeweiligen Feldern hinzu. Klicken Sie auf **[!UICONTROL Senden]**.
@@ -1285,7 +1303,7 @@ Der Assembler-Dienst hängt vom Reader Extension-Dienst, vom Signature-Dienst, v
 
 ### (Nur Windows) Konfigurieren des Registrierungseintrags für Microsoft® Project {#configure-registry-entry-for-microsoft-project}
 
-Nachdem Sie das AEM Forms-Add-on und Microsoft® Project auf Ihrem Computer installiert haben, registrieren Sie einen Eintrag für Microsoft® Project am 64-Bit-Speicherort. Dies vereinfacht die Ausführung von Konvertierungstests von Project zu PDFG. Die folgenden Schritte sind zum Konfigurieren eines Registrierungseintrags erforderlich:
+Nachdem Sie das AEM Forms-Add-on und Microsoft® Project auf Ihrem Computer installiert haben, registrieren Sie einen Eintrag für Microsoft® Project am 64-Bit-Speicherort. Dies vereinfacht die Ausführung von Konvertierungstests von Project zu PDFG. Im Folgenden werden die Schritte für den Registereintrag beschrieben:
 
 1. Öffnen Sie den Microsoft® Windows-Registrierungs-Editor (regedit). Gehen Sie hierzu zu „Start“ > „Ausführen“, geben Sie „regedit“ ein und klicken Sie auf „OK“.
 1. Navigieren Sie zu `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Adobe\Acrobat PDFMaker\<version>\Office\SupportedApp`, erstellen Sie einen neuen **Binärwert** und benennen Sie ihn in **Project** um.
@@ -1301,11 +1319,11 @@ Nachdem Sie das AEM Forms-Add-on und Microsoft® Project auf Ihrem Computer inst
 
 1. Navigieren Sie zu `[crx-repository]/bedrock/svcnative/HtmlToPdfSvc/bin/`.
 
-1. Führen Sie folgenden Befehl aus, um alle Bibliotheken aufzulisten, die „Web in PDF“ für die Konvertierung vom HTML- ins PDF-Format benötigt.
+1. Führen Sie den folgenden Befehl aus, um alle Bibliotheken aufzulisten, die WebToPDF für die Konvertierung von HTML in PDF benötigt.
 
    `ldd phantomjs`
 
-   Führen Sie folgenden Befehl aus. um fehlende Bibliotheken aufzulisten.
+   Führen Sie folgenden Befehl aus, um fehlende Bibliotheken aufzulisten.
 
    `ldd phantomjs | grep not`
 
@@ -1385,11 +1403,11 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
 **Microsoft® Windows**
 
 * Stellen Sie sicher, dass die [unterstützte 32-Bit-Version](/help/sites-deploying/technical-requirements.md) von Microsoft® Office installiert ist und für keine der Anwendungen Dialogfelder offen sind.
-* Stellen Sie sicher, dass in der PDF-Konfigurationsoberfläche ein Benutzer von PDF Generator hinzugefügt wird.
+* Stellen Sie sicher, dass in der PDF-Konfigurationsoberfläche ein PDF Generator-Benutzender hinzugefügt wird.
 * Stellen Sie sicher, dass der PDF Generator-Benutzer Mitglied der Administratorgruppe ist und dass für den Benutzer die Berechtigung zum [Ersetzen eines Tokens auf Prozessebene](#grant-the-replace-a-process-level-token-privilege) besteht.
 * Stellen Sie sicher, dass der Benutzer in der Benutzeroberfläche von PDF Generator konfiguriert ist und die folgenden Aktionen ausführt:
   1. Melden Sie sich mit dem PDF Generator-Benutzer bei Microsoft® Windows an.
-  1. Öffnen Sie das Microsoft® Office- oder das OpenOffice-Programm und brechen Sie alle Dialoge ab.
+  1. Öffnen Sie Microsoft® Office- oder OpenOffice-Anwendungen und brechen Sie alle Dialoge ab.
   1. Legen Sie AdobePDF als Standarddrucker fest.
   1. Legen Sie Acrobat als Standardprogramm für PDF-Dateien fest.
   1. Führen Sie in Microsoft® Office-Programmen eine manuelle Konvertierung unter Verwendung der Optionen „Datei“ > „Drucken“ und des Acrobat-Menübands durch und schließen Sie alle Dialogfelder.
@@ -1403,7 +1421,7 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
 * Erstellen Sie eine Umgebungsvariable `OpenOffice_PATH` und legen Sie sie so fest, dass sie auf die OpenOffice-Installation verweist, die in der [Konsole](https://linuxize.com/post/how-to-set-and-list-environment-variables-in-linux/) oder dem dt-Profil (Device Tree, Gerätestrukturprofil) festgelegt ist.
 * Sollten bei der Installation von OpenOffice Probleme auftreten, stellen Sie sicher, dass die für die OpenOffice-Installation erforderlichen [32-Bit-Bibliotheken](#extrarequirements) zur Verfügung stehen.
 
-* Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn OpenOffice fehlt, beginnt es nicht mit dem `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory`, und die Konvertierung von OpenOffice in PDF schlägt fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit-Version), um die Bibliothek bereitzustellen:
+* Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit-OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn er fehlt, kann OpenOffice nicht mit dem Fehler `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory` beginnen, und die Konvertierungen von OpenOffice in PDF schlagen fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit), um die Bibliothek bereitzustellen:
 
   `sudo dnf install -y libxcrypt-compat.i686`
 
@@ -1433,7 +1451,7 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
   ln -s /usr/share/X11/fonts /usr/lib/X11/fonts
   ```
 
-* Stellen Sie sicher, dass IBM-Schriftarten unter „ usr/share/fonts“ kopiert werden.
+* Stellen Sie sicher, dass IBM-Schriftarten unter „/usr/share/fonts“ kopiert werden.
 * Stellen Sie sicher, dass die Ghost-Schwachstellenbehebung glibc auf dem Rechner verfügbar ist. Verwenden Sie den standardmäßigen Paket-Manager, um auf die neueste Version von glibc zu aktualisieren. Er schließt eine Ghost-Schwachstellenbehebung ein.
 * Stellen Sie sicher, dass die neuesten Versionen der 32-Bit-Bibliotheken „curl“, „libcrypto“ und „libssl“ auf dem System installiert sind. Erstellen Sie auch Symlinks `/usr/lib/libcurl.so` (bzw. „libcurl.a“ für AIX®), `/usr/lib/libcrypto.so` (bzw. „libcrypto.a“ für AIX®) und `/usr/lib/libssl.so` (bzw. „libssl.a“ für AIX®), die auf die neuesten Versionen (32-Bit-Versionen) der jeweiligen Bibliotheken verweisen.
 
@@ -1484,7 +1502,7 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
 
 * Stellen Sie sicher, dass der für PDF Generator konfigurierte Benutzer über lokale Administratorrechte verfügt.
 
-* Stellen Sie sicher, dass Benutzer von PDF Generator Lese-, Schreib- und Ausführungsberechtigungen für temporäre LC- und PDFG-Benutzer haben.
+* Stellen Sie sicher, dass der PDF Generator-Benutzende über Lese-, Schreib- und Ausführungsberechtigungen für die temporären LC- und PDFG-Verzeichnisse verfügt.
 
 * Führen Sie für Microsoft® Office und OpenOffice mindestens eine Konvertierung (für jeden Benutzer) manuell durch, um sicherzustellen, dass während der Konvertierung kein Dialogfeld eingeblendet wird. Wenn ein Dialog angezeigt wird, klicken Sie ihn weg. Während der automatisierten Konvertierung sollte kein solcher Dialog angezeigt werden.
 
@@ -1494,16 +1512,15 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
 
 +++Die Lizenz für auf dem AEM Forms-Server installierte Adobe Acrobat läuft ab
 
-* Wenn Sie bereits über eine Adobe-Acrobat-Lizenz verfügen und diese abgelaufen ist, [laden Sie die neueste Version von Adobe Application Manager herunter](https://helpx.adobe.com/de/creative-suite/kb/aam-troubleshoot-download-install.html) und migrieren Sie Ihre Seriennummer. Bevor Sie [Ihre Seriennummer migrieren](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number).
+* Wenn Sie bereits über eine Adobe-Acrobat-Lizenz verfügen und diese abgelaufen ist, [laden Sie die neueste Version von Adobe Application Manager herunter](https://helpx.adobe.com/de/creative-suite/kb/aam-troubleshoot-download-install.html) und migrieren Sie Ihre Seriennummer. Bevor Sie [Ihre Seriennummer migrieren](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number).
 
-  * Verwenden Sie die folgenden Befehle, um die Datei „prov.xml“ zu generieren und die vorhandene Installation mit deren Hilfe erneut zu serialisieren, anstatt der im Artikel [Seriennummer migrieren](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) vorgeschlagenen Befehle.
+  * Verwenden Sie die folgenden Befehle, um die Datei „prov.xml“ zu generieren und die vorhandene Installation mit deren Hilfe erneut zu serialisieren, anstatt der im Artikel [Seriennummer migrieren](https://www.adobe.com/devnet-docs/acrobatetk/tools/AdminGuide/licensing.html#migrating-your-serial-number) vorgeschlagenen Befehle.
 
         ```
         
         adobe_prtk --tool=VolumeSerialize --generate --serial=&lt;serialnum> [--leid=&lt;LEID>] [--regsuppress=ss] [--eulasuppress] [--locales=limited list of locales in xx_XX format or ALL>] [--provfile=&lt;Absolute path to prov.xml>]
         
         ```
-
     
   * Serialisieren Sie das Paket nach Volumen (serialisieren Sie die vorhandene Installation mit der Datei „prov.xml“ und der neuen Seriennummer erneut): Führen Sie den folgenden Befehl aus dem PRTK-Installationsordner als Administrator aus, um die bereitgestellten Pakete auf Client-Computern zu serialisieren und zu aktivieren:
 
@@ -1511,14 +1528,62 @@ Stellen Sie vor der Durchführung der folgenden Prüfungen sicher, dass das [Sys
         adobe_prtk --tool=VolumeSerialize --provfile=C:\prov.xml –stream
         
         ```
-
-    * Verwenden Sie für Großinstallationen den [Acrobat Customization Wizard](https://www.adobe.com/de/devnet-docs/acrobatetk/tools/Wizard/index.html), um frühere Versionen von Reader und Acrobat zu entfernen. Passen Sie das Installationsprogramm an und stellen Sie es auf allen Computern in Ihrem Unternehmen bereit.
+    
+* Verwenden Sie für Großinstallationen den [Acrobat Customization Wizard](https://www.adobe.com/devnet-docs/acrobatetk/tools/Wizard/index.html), um frühere Versionen von Reader und Acrobat zu entfernen. Passen Sie das Installationsprogramm an und stellen Sie es auf allen Computern in Ihrem Unternehmen bereit.
 
 +++
 
 +++ Der AEM Forms-Server befindet sich in einer Offline- oder einer sicheren Umgebung, und es ist kein Internet verfügbar, um Acrobat zu aktivieren.
 
 * Sie können innerhalb von 7 Tagen nach dem ersten Start Ihres Adobe-Produkts online gehen, um eine Online-Aktivierung und -Registrierung abzuschließen, oder Sie verwenden ein Internet-fähiges Gerät und die Seriennummer Ihres Produkts, um diesen Vorgang abzuschließen. Detaillierte Anweisungen finden Sie unter [Offline-Aktivierung](https://exception.licenses.adobe.com/aoes/aoes/v1/t1?locale=de).
+
++++
+
++++ Adobe Acrobat-Lizenz ist auf dem AEM Forms-Server abgelaufen oder deaktiviert
+
+Wenn die eingeschränkte Funktionslizenz (FRL) von Adobe Acrobat auf dem AEM Forms-Server abläuft oder deaktiviert ist, kann PDF Generator Acrobat PDFMaker nicht zum Konvertieren von Microsoft® Office-Dokumenten verwenden. Die Konvertierung fällt auf OpenOffice zurück und schlägt, wenn OpenOffice nicht konfiguriert ist, mit den folgenden Fehlern fehl:
+
+*Fehlermeldung des primären Konverters:
+ALC-PDG-010-012-PDFMaker hat beim Drucken des Dokuments einen Fehler gemeldet.*
+
+*Fehlermeldung des Fallback-Konverters:
+ALC-PDG-011-030-Submitted OpenOffice Document konnte nicht in PDF konvertiert werden. Entweder ist OpenOffice nicht auf diesem System installiert oder die Umgebungsvariable OpenOffice_PATH ist nicht auf den richtigen Pfad festgelegt.*
+
+Um dieses Problem zu beheben, überprüfen Sie den Lizenzstatus und aktivieren Sie die Lizenz erneut:
+
+1. Melden Sie sich beim AEM Forms-Server als Administrator an und öffnen Sie die Eingabeaufforderung als Administrator.
+1. Navigieren Sie zu dem Verzeichnis, in das Sie das URL-Paket extrahiert haben. Zum Beispiel: `C:\AcrobatFRL`.
+1. Führen Sie den folgenden Befehl aus, um den Lizenzstatus zu überprüfen:
+
+   ```cmd
+   adobe-licensing-toolkit.exe -l
+   ```
+
+1. Wenn die Lizenz abgelaufen ist, ersetzen Sie das FRL-Paket. FRL-Pakete laufen normalerweise über einen jährlichen (1-Jahres) Abonnementverlängerungszyklus.
+   1. Erstellen Sie in der [Adobe Admin Console](https://adminconsole.adobe.com/) ein neues FRL-Paket und laden Sie es herunter. Weitere Informationen finden Sie in den Schritten 2 bis 7 unter [Installieren von Adobe Acrobat Pro DC](#install-adobe-acrobat-pro-dc).
+   1. Führen Sie den folgenden Befehl aus, um die abgelaufene Lizenz zu entfernen:
+
+      ```cmd
+      adobe-licensing-toolkit.exe --precondition --uninstall --all
+      ```
+
+      >[!NOTE]
+      >
+      >Um stattdessen alle Lizenzdaten vom Server zu löschen, führen Sie `adobe-licensing-toolkit.exe --deactivate --all` aus.
+
+   1. Extrahieren Sie das neue FRL-Paket in ein Verzeichnis auf dem Server und navigieren Sie zu diesem Verzeichnis.
+
+1. Führen Sie den folgenden Befehl aus, um die Lizenz zu aktivieren. Ersetzen Sie `ngl-preconditioning-data.json` durch den genauen Namen der JSON-Datei in Ihrem FRL-Paket, bei dem zwischen Groß- und Kleinschreibung unterschieden wird.
+
+   ```cmd
+   adobe-licensing-toolkit.exe -p -i -f ngl-preconditioning-data.json
+   ```
+
+1. Öffnen Sie Adobe Acrobat und installieren Sie alle verfügbaren Updates.
+1. Starten Sie den AEM Forms-Server neu, um alle ausgeführten Acrobat PDFMaker-Prozesse zu stoppen.
+1. Konvertieren Sie ein Microsoft® Office-Dokument in PDF, um zu überprüfen, ob PDF Generator Acrobat für die Konvertierung verwendet.
+
+Weitere Informationen zu FRL-Paketen und zum Adobe-Lizenzierungs-Toolkit finden Sie im Handbuch zur Offline-Bereitstellung von [FRL](https://helpx.adobe.com/business/enterprise/deploy-apps-updates/manage-feature-restricted-licenses/frl-offline-deployment-guide.html).
 
 +++
 
@@ -1538,7 +1603,7 @@ Informationen zum Beheben des Problems finden Sie unter [Konvertieren von Word- 
 Wenn Sie Microsoft Excel 2019 auf Microsoft Windows Server 2019 in PDF konvertieren, müssen Sie Folgendes sicherstellen:
 
 * Bei Verwendung des PDF Generator-Dienstes sollte Ihr Windows-Computer keine aktive Remote-Verbindung mit dem AEM-Server (Windows RDP-Sitzung) haben.
-* Der Standarddrucker muss als Adobe PDF eingerichtet sein.
+* Der Standarddrucker muss auf Adobe PDF festgelegt sein.
 
   >[!NOTE]
   >* Für Apple macOS und Ubuntu OS müssen Sie die oben genannten Einstellungen nicht konfigurieren.
@@ -1554,7 +1619,7 @@ Um das Problem zu beheben, [erstellen Sie einen funktionsspezifischen Registrier
 
 ## Nächste Schritte {#next-steps}
 
-Sie verfügen über eine funktionierende AEM Forms-Dokumentendienste-Umgebung. Sie können für Document Services von folgenden Ausgangspunkten aus nutzen:
+Sie verfügen über eine funktionierende AEM Forms-Dokumentendienste-Umgebung. Sie können auf folgende Weise auf die Dokumentendienste zugreifen:
 
 * [Formularorientierte Workflows in OSGi](/help/forms/using/aem-forms-workflow.md)
 * [Überwachte Ordner](/help/forms/using/watched-folder-in-aem-forms.md)
