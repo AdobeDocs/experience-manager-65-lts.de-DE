@@ -1,17 +1,15 @@
 ---
-title: Erweitern von  [!DNL Adobe Experience Manager] .6.5 LTS mit Adobe Developer App Builder.
-description: Erweitern von  [!DNL Adobe Experience Manager] .6.5 LTS mit Adobe Developer App Builder.
+title: Erweitern von [!DNL Adobe Experience Manager] 6.5 LTS mithilfe von Adobe Developer App Builder.
+description: Erweitern von [!DNL Adobe Experience Manager] 6.5 LTS mithilfe von Adobe Developer App Builder.
 solution: Experience Manager, Experience Manager Sites
 feature: Developing
 role: Developer
 exl-id: f9b3df58-c94b-4143-aeec-85ff031bac2e
 source-git-commit: 248e8aacff2d4971cdf485e892963d79f5b35fd7
 workflow-type: tm+mt
-source-wordcount: '521'
-ht-degree: 96%
-
+source-wordcount: '576'
+ht-degree: 90%
 ---
-
 # Erweitern von [!DNL Adobe Experience Manager] mit dem Adobe Developer App Builder {#extend-using-app-builder}
 
 ## Was ist der App Builder für AEM? {#project-appbuilder}
@@ -30,7 +28,7 @@ App Builder steht seit Sommer 2020 für Unternehmenskunden und -partner über di
 
 >[!NOTE]
 >
->Für Kundinnen und Kunden von AEM as a Cloud Service, die App Builder verwenden möchten, siehe [Erweiterung von Adobe Experience Manager als Cloud Service mit Adobe Developer App Builder](/help/sites-developing/app-builder.md).
+>Für Kundinnen und Kunden von AEM as a Cloud Service, die App Builder verwenden möchten, siehe [Erweiterung von Adobe Experience Manager as a Cloud Service mit Adobe Developer App Builder](/help/sites-developing/app-builder.md).
 
 ## Architektur {#architecture}
 
@@ -51,17 +49,17 @@ Weitere Informationen zur App Builder-Architektur finden Sie unter [Überblick �
 
 Um die ersten Schritte mit App Builder zu erleichtern, wurde für den Einstieg eine Reihe von Dokumentationen erstellt:
 
-* [App Builder – Erste Schritte](https://developer.adobe.com/app-builder/docs/get_started/app_builder_get_started/first-app)
+* [Erste Schritte mit App Builder](https://developer.adobe.com/app-builder/docs/get_started/app_builder_get_started/first-app)
 
 ## Weiteres Lernen mit Dokumentation {#appbuilder-documentation}
 
 Für den App Builder gibt es Videos und Dokumentation für Entwickler, einschließlich Handbüchern, und Referenzdokumentation, die Sie bei der Entwicklung Ihrer eigenen benutzerdefinierten Anwendungen unterstützen:
 
-* [App Builder–Dokumentation](https://developer.adobe.com/app-builder/docs/overview/)
-* [App Builder–Videos](https://www.youtube.com/playlist?list=PLcVEYUqU7VRfDij-Jbjyw8S8EzW073F_o)
+* [Dokumentation zu App Builder](https://developer.adobe.com/app-builder/docs/overview/)
+* [Videos zu App Builder](https://www.youtube.com/playlist?list=PLcVEYUqU7VRfDij-Jbjyw8S8EzW073F_o)
 
 ## Testen einer der Beispielanwendungen {#appbuilder-codesamples}
 
 Sind Sie bereit, mit der Entwicklung zu beginnen? Es gibt viele Beispielanwendungen, mit denen Sie schnell loslegen können:
 
-* [App Builder Code Labs auf der Adobe Developer Website](https://developer.adobe.com/app-builder/docs/resources/)
+* [App Builder Code Labs auf der Adobe Developer-Website](https://developer.adobe.com/app-builder/docs/resources/)
