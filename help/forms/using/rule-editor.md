@@ -598,9 +598,9 @@ Unterstützte `jsdoc`-Tags:
 Syntax: `@private`
 Eine private Funktion ist nicht als benutzerdefinierte Funktion enthalten.
 
-* **name**
+* **Name**
 Syntax: `@name funcName <Function Name>`
-Alternativ `,` Sie Folgendes verwenden: `@function funcName <Function Name>` **oder** `@func` `funcName <Function Name>`.
+Alternativ `,` können Sie verwenden: `@function funcName <Function Name>` **oder** `@func` `funcName <Function Name>`.
   `funcName` ist der Name der Funktion (Leerzeichen sind nicht zulässig).
   `<Function Name>` ist der Anzeigename der Funktion.
 
@@ -610,7 +610,7 @@ Fügt der Funktion einen Namespace an.
 
 * **Parameter**
 Syntax: `@param {type} name <Parameter Description>`
-Alternativ können Sie Folgendes verwenden: `@argument` `{type} name <Parameter Description>` **oder** `@arg` `{type}` `name <Parameter Description>`.
+Alternativ können Sie verwenden: `@argument` `{type} name <Parameter Description>` **oder** `@arg` `{type}` `name <Parameter Description>`.
 Zeigt die von der Funktion verwendeten Parameter an. In einer Funktion können mehrere Parameter-Tags vorhanden sein (je ein Tag für jeden Parameter in der Reihenfolge ihres Auftretens).
   `{type}` gibt den Parametertyp an. Zulässige Parametertypen sind:
 
@@ -623,7 +623,7 @@ Zeigt die von der Funktion verwendeten Parameter an. In einer Funktion können m
 
   Alle anderen Parametertypen fallen in eine der oben genannten Kategorien. „None“ (Keiner) wird nicht unterstützt. Achten Sie darauf, einen der oben genannten Typen zu wählen. Bei den Typen wird nicht zwischen Groß- und Kleinschreibung unterschieden. Leerzeichen sind im Parameter `name` unzulässig. `<Parameter Descrption>` `<parameter>  can have multiple words. </parameter>`
 
-* **Return Type**
+* **Rückgabetyp**
 Syntax: `@return {type}`
 Alternativ können Sie `@returns {type}` verwenden.
 Fügt Informationen über die Funktion hinzu (z. B. ihren Zweck).
@@ -635,7 +635,7 @@ Fügt Informationen über die Funktion hinzu (z. B. ihren Zweck).
 
   Alle anderen Rückgabetypen fallen in eine der oben genannten Kategorien. „None“ (Keiner) wird nicht unterstützt. Achten Sie darauf, einen der oben genannten Typen zu wählen. Bei Rückgabetypen wird nicht zwischen Groß- und Kleinschreibung unterschieden.
 
-* **this**
+* **This**
 Syntax: `@this currentComponent`
 
   Verwenden Sie @this, um auf die Komponente des adaptiven Formulars zu verweisen, in der die Regel geschrieben wird.
@@ -863,7 +863,7 @@ Aufrufen eines Formulardatenmodell-Dienstes mithilfe einer Regel für ein adapti
 
 Sie möchten in einem Kreditantrag erfassen, ob dieser von einer Bestandskundin oder einem Bestandskunden gestellt wurde. Das Feld für die Kunden-ID soll basierend auf den von der Benutzerin bzw. dem Benutzer angegebenen Informationen angezeigt oder ausgeblendet werden. Darüber hinaus soll der Fokus auf das Feld für die Kunden-ID gelegt werden, wenn es sich um eine Bestandskundin oder einen Bestandskunden handelt. Der Kreditantrag umfasst die folgenden Komponenten:
 
-* Ein Optionsfeld **Sind Sie bereits ein Geometrixx-Kunde?** mit den Optionen „Ja“ und „Nein“. Der Wert für „Ja“ ist **0**, und der Wert „Nein“ ist **1**.
+* Ein Optionsfeld **Sind Sie bereits ein Geometrixx-Kunde?**, das die Optionen „Ja“ und „Nein“ anbietet. Der Wert für „Ja“ ist **0**, und der Wert „Nein“ ist **1**.
 
 * Das Textfeld **Geometrixx-Kunden-ID** zur Angabe der Kunden-ID.
 
