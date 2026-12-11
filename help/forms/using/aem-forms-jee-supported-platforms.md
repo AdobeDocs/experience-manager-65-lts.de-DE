@@ -49,7 +49,7 @@ In diesem Dokument werden die unterstützten Client- und Server-Plattformen für
 
 #### Vollständiges Installationsprogramm
 
-- **Upgrade-Unterstützung für Vollinstallationsprogramme**: Vollständige installationsbasierte Upgrades werden nur ab AEM 6.5.23.0 unterstützt.
+- **Upgrade-Unterstützung für Vollinstallationsprogramme**: Vollständige installationsinstallationsbasierte Upgrades werden nur ab AEM 6.5.23.0 unterstützt.
 
 - **Einstellung und Entfernung**: Die Plattformunterstützung wird mit jeder Version des vollständigen Installationsprogramms aktualisiert. Jede Software, die in einer Version des vollständigen Installationsprogramms in der Plattformmatrix als veraltet gekennzeichnet wurde, kann in einer nachfolgenden Version des vollständigen Installationsprogramms aus der Matrix der unterstützten Plattformen entfernt werden, was das Ende der Unterstützung für die Software angibt.
 
@@ -76,7 +76,7 @@ Adobe empfiehlt die folgenden Konfigurationen und bietet vollständige oder eing
   </tr>
   <tr>
    <td>A: Unterstützt<br /> </td>
-   <td>Adobe bietet vollständige Unterstützung und Wartung für diese Konfiguration. Diese Konfiguration wird über den Qualitätssicherungsvorgang von Adobe abgedeckt.</td>
+   <td>Adobe bietet vollständige Unterstützung und Wartung für diese Konfiguration. Diese Konfiguration fällt unter den Qualitätssicherungsprozess von Adobe.</td>
   </tr>
   <tr>
    <td>R: Eingeschränkte Unterstützung</td>
@@ -425,7 +425,7 @@ Die AEM Forms-App unterstützt jetzt Apache Cordova. Im Folgenden finden Sie die
 >- Wenn eine Microsoft® Office-Installation aus irgendeinem Grund deaktiviert oder unlizenziert wird, z. B. bei einer Installation mit Volumenlizenz, die einen KMS-Host innerhalb eines bestimmten Zeitraums nicht finden kann, können Konvertierungen fehlschlagen, bis die Installation erneut lizenziert und reaktiviert wird.
 >- PDF Generator unterstützt Microsoft® Office 365 nicht.
 >- PDF Generator-Konvertierungen für OpenOffice werden unter Windows und Linux® unterstützt.
->- Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn OpenOffice fehlt, beginnt es nicht mit dem `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory`, und die Konvertierung von OpenOffice in PDF schlägt fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit), um die Bibliothek `sudo dnf install -y libxcrypt-compat.i686` bereitzustellen.
+>- Unter Red Hat® Enterprise Linux® 9 erfordert der 32-Bit-OpenOffice-Build `libcrypt.so.1`, der nicht standardmäßig installiert ist. Wenn er fehlt, kann OpenOffice nicht mit dem Fehler `soffice.bin: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory` beginnen, und die Konvertierungen von OpenOffice in PDF schlagen fehl. Installieren Sie das `libxcrypt-compat`-Paket (32-Bit), um die Bibliothek bereitzustellen: `sudo dnf install -y libxcrypt-compat.i686`.
 >- Die Funktionen von OCR PDF, PDF optimieren und PDF exportieren werden nur unter Windows unterstützt.
 >- PDF Generator unterstützt Microsoft® Windows 11 nicht.
 >- Die Unterstützung für Microsoft® Office 2021 Professional Plus wird nicht mehr unterstützt.
@@ -478,7 +478,7 @@ Die folgenden Untersysteme von AEM Forms sind nicht mit [508](https://www.sectio
 
 >[!NOTE]
 >
->Weitere Informationen zu den Anforderungen finden Sie [Systemanforderungen für eine Bereitstellung von AEM Forms on JEE auf einem Einzelserver“](https://helpx.adobe.com/content/dam/help/en/experience-manager/65LTS/forms/prepare-install-single-server.pdf)
+>Weitere Anforderungen finden Sie unter [Systemanforderungen für eine Bereitstellung von AEM Forms on JEE auf einem Einzelserver](https://helpx.adobe.com/content/dam/help/en/experience-manager/65LTS/forms/prepare-install-single-server.pdf)
 
 ### Adobe Acrobat und Adobe Reader {#adobe-acrobat-and-adobe-reader}
 
@@ -691,7 +691,7 @@ The following platforms are marked as deprecated with AEM Forms 6.5.10.0 release
 ## Revisionsverlauf {#revision-history}
 
 - 6.5 LTS SP3 (September 2026)
-  - **Hinzugefügte Unterstützung**: WebSphere® Liberty Profile (WLP) wird jetzt von Microsoft® SQL Server und Oracle Database unterstützt.
+  - **Unterstützung hinzugefügt**: WebSphere® Liberty Profile (WLP) wird jetzt von Microsoft® SQL Server unterstützt, zusätzlich zur Oracle-Datenbank.
 
 <!--
 

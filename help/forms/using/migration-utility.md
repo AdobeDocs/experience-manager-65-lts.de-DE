@@ -29,7 +29,7 @@ ht-degree: 92%
 ---
 # Migration der Assets und Dokumente von AEM Forms{#migrate-aem-forms-assets-and-documents}
 
-Das Migrationsdienstprogramm konvertiert die [Adaptive Forms-Assets](../../forms/using/introduction-forms-authoring.md), [Cloud-Konfigurationen](/help/sites-developing/extending-cloud-config.md) und [Correspondence Management-Assets](/help/forms/using/cm-overview.md) von dem in früheren Versionen verwendeten Format in das in Adobe Experience Manager (AEM) 6.5 LTS Forms verwendete Format. Wenn Sie das Migrationsdienstprogramm ausführen, werden folgende Elemente migriert:
+Das Migrationsdienstprogramm konvertiert die [adaptiven Forms-Assets](../../forms/using/introduction-forms-authoring.md), [Cloud-Konfigurationen](/help/sites-developing/extending-cloud-config.md) und [Correspondence Management-Assets](/help/forms/using/cm-overview.md) von dem in früheren Versionen verwendeten Format in das in Adobe Experience Manager (AEM) 6.5 LTS Forms verwendete Format. Wenn Sie das Migrationsdienstprogramm ausführen, werden folgende Elemente migriert:
 
 * Benutzerdefinierte Komponenten für adaptive Formulare
 * Adaptive Formulare und Correspondence Management-Vorlagen
@@ -42,7 +42,7 @@ Das Migrationsdienstprogramm konvertiert die [Adaptive Forms-Assets](../../forms
 
 ## Migrationsansatz {#approach-to-migration}
 
-Sie können [Upgrade](../../forms/using/upgrade.md) auf [AEM Forms 6.5 LTS von AEM Forms 6.5.22.0](/help/forms/using/upgrade-forms-osgi.md) aus durchführen. Je nachdem, ob Sie die vorherige Installation aktualisiert oder eine Neuinstallation durchgeführt haben, müssen Sie einen der folgenden Schritte ausführen:
+Sie können [ein Upgrade](../../forms/using/upgrade.md) auf [AEM Forms 6.5 LTS von AEM Forms 6.5.22.0](/help/forms/using/upgrade-forms-osgi.md) durchführen. Je nachdem, ob Sie die vorherige Installation aktualisiert oder eine Neuinstallation durchgeführt haben, müssen Sie einen der folgenden Schritte ausführen:
 
 **Wenn eine ersetzende Aktualisierung erfolgt**
 
