@@ -54,7 +54,7 @@ Wählen Sie [Space Station 360](https://s7d1.scene7.com/s7viewers/html5/Video360
 
 Sie können Adobe Premiere Pro verwenden, um 360/VR-Material anzuzeigen und zu bearbeiten. Sie können beispielsweise Logos, Text, Effekte oder Übergänge hinzufügen.
 
-Weitere Informationen finden Sie unter [Bearbeiten von 360-Grad-/VR-Videos](https://helpx.adobe.com/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html).
+Weitere Informationen finden Sie unter [Bearbeiten von 360-Grad-/VR-Videos](https://helpx.adobe.com/de/premiere/desktop/edit-projects/edit-vr-content/vr-editing-in-premiere.html).
 
 ## Hochladen von Assets für die Verwendung mit dem 360-Grad-Video-Viewer {#uploading-assets-for-use-with-the-video-viewer}
 
