@@ -24,10 +24,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: cb91d24c8751611a089f6624379a50c555914f61
 workflow-type: tm+mt
-source-wordcount: '2419'
-ht-degree: 98%
+source-wordcount: '2410'
+ht-degree: 84%
 ---
 # Arbeiten mit 3D-Assets in Dynamic Media {#working-with-three-d-assets-dm}
 
@@ -35,7 +35,7 @@ Mit Dynamic Media können Sie 3D-Assets hochladen, verwalten, anzeigen und als e
 
 * Veröffentlichen von 3D-Assets mit einem Klick (mithilfe von **[!UICONTROL Quick Publish]** in der Symbolleiste) zum Generieren einer URL.
 * Optimierte Unterstützung für die Anzeige von 3D-Assets mit der hochwertigen, interaktiven Viewer-Vorgabe „Dimensional“, bereitgestellt von Adobe Dimension.
-* Mit der 3D-Medien-WCM-Komponente können Sie Ihren Seiten in Adobe Experience Manager Sites ohne großen Aufwand 3D-Elemente hinzufügen.
+* Mit der 3D-Medien-WCM-Komponente können Sie Ihren Seiten in Adobe Experience Manager Sites ohne großen Aufwand 3D-Assets hinzufügen.
 
 Für die Verwendung von 3D-Assets in Dynamic Media ist keine zusätzliche Konfiguration erforderlich.
 
@@ -51,10 +51,10 @@ Siehe auch [Unterstützte 3D-Formate](/help/assets/assets-formats.md).
 
 | 3D-Dateierweiterung | Dateiformat | MIME-Typ | Anmerkungen |
 |---|---|---|---|
-| GLB | Binäre GL-Übertragung | model/gltf-binary | Umfasst die Materialien und Texturen als ein Asset. |
+| GLB | Binäre GL-Übertragung | model/gltf-binary | Umfasst die Materialien und Texturen als einzelnes Asset. |
 | OBJ | WaveFront 3D-Objektdatei | application/x-tgif |  |
 | STL | Stereolithografie | application/vnd.ms-pki.stl |  |
-| USDZ | Universelles Scene Description-Zip-Archiv | model/vnd.usdz+zip | *Unterstützung nur für die Aufnahme; keine Anzeige oder Interaktion verfügbar.* USDZ ist ein proprietäres 3D-Format, das von Safari- und iOS-Geräten nativ angezeigt werden kann. |
+| USDZ | Universal Scene Description-Zip-Archiv | model/vnd.usdz+zip | *Unterstützung nur für die Aufnahme; es sind keine Anzeigen oder Interaktionen verfügbar.* USDZ ist ein proprietäres 3D-Format, das von Safari- und iOS-Geräten nativ angezeigt werden kann. |
 
 >[!NOTE]
 >
@@ -62,15 +62,15 @@ Siehe auch [Unterstützte 3D-Formate](/help/assets/assets-formats.md).
 
 ## Schnellstart: Arbeiten mit 3D-Assets in Dynamic Media {#quick-start-three-d}
 
-Die folgende schrittweise Workflow-Beschreibung soll Ihnen dabei helfen, 3D-Assets schnell und einfach im Dynamic Media-Scene7-Modus einzurichten und auszuführen.
+Die folgende schrittweise Workflow-Beschreibung soll Ihnen den Einstieg in die Arbeit mit 3D-Assets im Scene7-Modus von Dynamic Media erleichtern.
 
 >[!IMPORTANT]
 >
 >3D-Assets werden im Hybridmodus von Dynamic Media nicht unterstützt.
 
-Stellen Sie vor der Arbeit mit 3D-Assets in Dynamic Media sicher, dass der Adobe Experience Manager-Admin Cloud Services für Dynamic Media bereits im Dynamic Media - Scene7-Modus aktiviert und konfiguriert hat.
+Stellen Sie vor der Arbeit mit 3D-Assets in Dynamic Media sicher, dass der Experience Manager-Administrator Dynamic Media Cloud Services bereits im Scene7-Modus von Dynamic Media aktiviert und konfiguriert hat.
 
-Siehe [Konfiguration von Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services) im Dynamic Media – Scene7-Modus und [Fehlerbehebung in Dynamic Media – Scene7-Modus](/help/assets/troubleshoot-dms7.md).
+Siehe [Konfigurieren von Dynamic Media Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services) unter „Konfigurieren des Dynamic Media-Scene7-Modus“ und [Fehlerbehebung im Dynamic Media-Scene7-Modus](/help/assets/troubleshoot-dms7.md).
 
 1. **Hochladen von 3D-Assets**
 
@@ -104,19 +104,19 @@ Siehe [Konfiguration von Dynamic Media Cloud Services](/help/assets/config-dms7.
 
 In diesem Abschnitt wird beschrieben, wie Sie 3D-Assets auf zwei verschiedene Arten anzeigen und mit ihnen arbeiten können: auf der Seite „Asset-Details“ und in der 3D-Medien-Komponente in Experience Manager Sites.
 
-Der interaktive 3D-Viewer bietet unter anderem eine Reihe interaktiver Kamera-Steuerelemente, mit denen Sie die Kamera um das 3D-Asset drehen sowie Zoom- und Schwenkvorgänge durchführen können.
+Der interaktive 3D-Viewer enthält eine Reihe interaktiver Kamera-Steuerelemente, mit denen Sie das 3D-Asset umkreisen, zoomen und schwenken können.
 
-Wie viel Zeit zum Öffnen eines 3D-Assets auf der Seite „Asset-Details“ benötigt wird, hängt von verschiedenen Faktoren ab. den folgenden Faktoren abhängt:
+Wie viel Zeit zum Öffnen eines 3D-Assets auf der Seite „Asset-Details“ benötigt wird, hängt von verschiedenen Faktoren ab. Zu diesen Faktoren gehören die folgenden:
 
 * Bandbreite zum Server.
 * Latenzen zum Server.
 * Komplexität des Bildes.
 
-Wenn Sie die Kamera interaktiv bearbeiten, muss darüber hinaus die Kapazität des Client-Computers – etwa Workstation, Notebook oder Mobilgerät mit Touch-Funktion – berücksichtigt werden. Ein relativ leistungsfähiges System mit guten Grafikfähigkeiten unterstützt eine weichere, angenehmere interaktive 3D-Anzeige.
+Darüber hinaus müssen bei der interaktiven Bearbeitung der Kamera auch die Funktionen des Client-Computers berücksichtigt werden, z. B. eine Workstation, ein Laptop oder ein mobiles Touch-Gerät. Ein relativ leistungsfähiges System mit guten Grafikfähigkeiten kann die interaktive 3D-Anzeige effizienter und effektiver machen.
 
 >[!TIP]
 >
->Sie können die Viewer-Vorgabe „Dimensional“ im Viewer-Vorgabeneditor öffnen, um die Navigation in einem 3D-Asset zu üben, ohne 3D-Dateien hochzuladen. Die Viewer-Vorgabe „Dimensional“ verfügt über ein integriertes 3D-Asset, mit dem Sie interagieren können.
+>Um die Navigation in einem 3D-Asset zu üben, ohne zuerst 3D-Dateien hochladen zu müssen, können Sie die Viewer-Vorgabe „Dimensional“ im Viewer-Vorgabeneditor öffnen. Die Viewer-Vorgabe „Dimensional“ verfügt über ein integriertes 3D-Asset, mit dem Sie interagieren können.
 >
 >Siehe [Verwalten von Viewer-Vorgaben](/help/assets/managing-viewer-presets.md).
 
@@ -164,8 +164,8 @@ Siehe auch [Vorschau von Assets über die Software-Schnittstelle](/help/assets/p
    * Wählen Sie rechts oben auf der Seite **[!UICONTROL Vorschau]** aus, um in den **[!UICONTROL Vorschaumodus]** zu wechseln.
    * Löschen Sie `/editor.html` aus der Seiten-URL im Browser.
 
-   ![3D-Asset, das innerhalb der 3D-Medien-Komponente angezeigt wird](/help/assets/assets-dm/3d-asset-in-3d-media.png)
-   Ein vollständig interaktives 3D-Asset, wie im **[!UICONTROL Vorschau]**-Modus angezeigt.
+   ![3D-Asset wird innerhalb der 3D-Medien-Komponente angezeigt](/help/assets/assets-dm/3d-asset-in-3d-media.png)
+   Ein vollständig interaktives 3D-Asset, wie im Modus **[!UICONTROL Vorschau]** angezeigt.
 
 1. Führen Sie im **[!UICONTROL Vorschaumodus]** einen der folgenden Schritte aus:
 
@@ -184,10 +184,10 @@ Dynamic Media enthält eine Dynamic Media-3D-Medien-Komponente, die Sie in Adobe
 
 * [Hinzufügen der 3D-Medien-Komponente zur Seitenvorlage](#adding-three-d-media-component-to-page-template)
 * [Hinzufügen der 3D-Medien-Komponente zu einer Web-Seite](#adding-the-three-d-media-component-to-a-web-page)
-  * [Optional – Konfigurieren der 3D-Medien-Komponente](#configuring-the-three-d-component)
+  * [Optional - Konfigurieren der 3D-Medien-Komponente](#configuring-the-three-d-component)
 * [Zuweisen eines 3D-Assets zur 3D-Medienkomponente](#assigning-a-three-d-asset-to-the-component)
 
-## Hinzufügen der 3D-Medien-Komponente zur Seitenvorlage {#adding-three-d-media-component-to-page-template}
+## Hinzufügen der 3D-Medienkomponente zur Seitenvorlage {#adding-three-d-media-component-to-page-template}
 
 1. Öffnen Sie **[!UICONTROL Tools]** > **[!UICONTROL Allgemein]** > **[!UICONTROL Vorlagen]**.
 1. Navigieren Sie zu der Seitenvorlage, in der Sie die 3D-Komponente aktivieren möchten, und wählen Sie sie aus.
@@ -211,12 +211,12 @@ Siehe auch [Hinzufügen von Dynamic Media Assets auf Seiten](/help/assets/adding
 
 **Hinzufügen der 3D-Medien-Komponente auf einer Web-Seite:**
 
-1. Öffnen Sie Adobe Experience Manager Sites und wählen Sie die Web-Seite aus, der Sie die Dynamic Media-3D-Medien-Komponente hinzufügen möchten.
-1. Wählen Sie das Symbol **[!UICONTROL Bearbeiten]** (Bleistift) aus, um die Seite im Seiteneditor zu öffnen. Stellen Sie sicher, dass rechts oben auf der Seite der **[!UICONTROL Bearbeitungsmodus]** ausgewählt ist.
+1. Öffnen Sie Adobe Experience Manager Sites und wählen Sie die Web-Seite aus, zu der Sie die Dynamic Media-3D-Medien-Komponente hinzufügen möchten.
+1. Wählen Sie das Symbol **[!UICONTROL Bearbeiten]** (Bleistift) aus, um die Seite im Seiteneditor zu öffnen. Stellen Sie sicher, dass rechts oben auf der Seite der Modus **[!UICONTROL Bearbeiten]** ausgewählt ist.
 
    ![3d-media-component-add](/help/assets/assets-dm/3d-media-component-edit.png)
 
-1. Wählen Sie in der Symbolleiste das Symbol für das Seitenbedienfeld, um die Anzeige des Bedienfelds zu aktivieren bzw. zu aktivieren.
+1. Wählen Sie in der Symbolleiste das Symbol für das seitliche Bedienfeld aus, um das Bedienfeld ein- oder auszuschalten.
 
 1. Wählen Sie im Seitenbedienfeld das Plus-Symbol, um die **[!UICONTROL Komponentenliste]** zu öffnen.
 
@@ -243,7 +243,7 @@ Siehe [Zuweisen eines 3D-Assets zur 3D-Medienkomponente](#assigning-a-three-d-as
 
 ## Zuweisen eines 3D-Assets zur 3D-Medienkomponente {#assigning-a-three-d-asset-to-the-component}
 
-Nachdem Sie einer Web-Seite eine 3D-Medien-Komponente hinzugefügt haben, können Sie ihr ein 3D-Asset zuweisen.
+Nachdem Sie einer Web-Seite eine 3D-Medienkomponente hinzugefügt haben, können Sie ihr ein 3D-Asset zuweisen.
 
 Siehe [Hinzufügen der 3D-Medien-Komponente zu einer Web-Seite](#adding-the-three-d-media-component-to-a-web-page).
 
@@ -262,7 +262,7 @@ Siehe [Hinzufügen der 3D-Medien-Komponente zu einer Web-Seite](#adding-the-thre
 
 ## Veröffentlichen von statischen Dynamic Media-3D-Assets {#publishing-three-d-assets}
 
-Dynamic Media akzeptiert eine Vielzahl von 3D-Dateiformaten, die in Dynamic Media als *statische Inhalte* unterstützt werden. Statischer Inhalt bedeutet, dass Sie 3D-Assets hochladen und veröffentlichen können, aber es gibt keine Unterstützung für die *variable Bildbearbeitung* oder Bildnachbearbeitung, die mit dem 3D-Asset verbunden ist. Der Grund dafür ist, dass der Dynamic Media-Bildbearbeitungs-Server keine 3D-Formate erkennt. Nach der Veröffentlichung eines 3D-Assets in Dynamic Media haben Sie daher eine sofortige URL, die Sie kopieren können. Die URL für das 3D-Asset entspricht der üblichen URL-Struktur für Dynamic Media. Im Gegensatz zu herkömmlichen Bild-Assets in Dynamic Media können Sie jedoch keine Parameter in der URL des Assets bearbeiten.
+Dynamic Media akzeptiert eine Vielzahl von 3D-Dateiformaten, die in Dynamic Media als *statische Inhalte* unterstützt werden. Statischer Inhalt bedeutet, dass Sie 3D-Assets hochladen und veröffentlichen können, aber es gibt keine Unterstützung für *variable Bildbearbeitung* oder Bildnachbearbeitung, die mit dem 3D-Asset verbunden ist. Der Grund dafür ist, dass der Dynamic Media Imaging Server 3D-Formate nicht erkennt. Nach der Veröffentlichung eines 3D-Assets in Dynamic Media steht Ihnen daher eine URL zur Verfügung, die Sie kopieren können. Die URL für das 3D-Asset entspricht der üblichen URL-Struktur für Dynamic Media. Im Gegensatz zu herkömmlichen Bild-Assets in Dynamic Media können Sie jedoch keine Parameter in der URL des Assets bearbeiten.
 
 Siehe auch [Abrufen einer URL für ein statisches Asset](/help/assets/linking-urls-to-yourwebapplication.md#obtaining-a-url-for-a-static-asset).
 
@@ -287,13 +287,13 @@ Siehe auch [Veröffentlichen von Seiten](/help/sites-authoring/publishing-pages.
    ![3d-asset-renditions](/help/assets/assets-dm/3d-asset-renditions.png)
 
 1. Wählen Sie **[!UICONTROL original]** aus. Wenn ein 3D-Asset veröffentlicht (oder „aktiviert“) wird, wird die Schaltfläche **[!UICONTROL URL]** unten links auf der Seite angezeigt, wenn die folgenden Bedingungen für 3D-Assets erfüllt sind:
-   * Das 3D-Asset ist ein unterstütztes Format (GLB, OBJ, STL und USDZ).
+   * Das 3D-Asset weist ein unterstütztes Format auf (GLB, OBJ, STL und USDZ).
    * Das 3D-Asset wurde in das Dynamic Media Image Production System (IPS) erfasst.
    * Das 3D-Asset ist veröffentlicht.
 
    ![3d-asset-url](/help/assets/assets-dm/3d-asset-url.png)
 
-1. Wählen Sie **[!UICONTROL URL]** aus, um die direkte Produktions-URL des 3D-Assets anzuzeigen, die Sie kopieren und auf Web-Seiten verwenden können.
+1. Select **[!UICONTROL URL]**, damit Sie die direkte Produktions-URL des 3D-Assets anzeigen können, die Sie kopieren und auf Webseiten verwenden können.
 
 ### Alternative Methoden zum Veröffentlichen von Dynamic Media-3D-Assets mit dem Dimensional-Viewer {#alternate-publish-methods}
 
