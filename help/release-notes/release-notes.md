@@ -589,7 +589,7 @@ Informationen zu Einrichtungsanforderungen finden Sie unter [Installationsanweis
 
 >[!NOTE]
 >
-> Wenn Sie ein direktes Upgrade von alten 6.5-SPs auf LTS SP3 durchführen, befolgen Sie die Anweisungen für ein Upgrade von 6.5 auf 6.5 LTS GA [1}.](/help/sites-deploying/upgrade.md)
+> Wenn Sie ein direktes Upgrade von alten 6.5-SPs auf LTS SP3 durchführen, befolgen Sie die Anweisungen für ein Upgrade von 6.5 auf 6.5 LTS GA [1&rbrace;.](/help/sites-deploying/upgrade.md)
 
 
 Detaillierte Anweisungen finden Sie in der [Upgrade-Dokumentation](/help/sites-deploying/upgrade.md), da für LTS Service Pack-Aktualisierungen dieselbe Dokumentation gilt.
@@ -708,7 +708,7 @@ Um die folgenden Funktionen zu verwenden, installieren Sie das Paket `cq-dam-cfm
 Laden Sie das Indexpaket [cq-dam-cfm-](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=%2Fcontent%2Fsoftware-distribution%2Fen%2Fdetails.html%2Fcontent%2Fdam%2Faem%2Fpublic%2Fcq-dam-cfm-indices-1.1.5.zip) im Adobe Software Distribution-Portal herunter.
 
 
-###
+&#x200B;###
 
 ### Dispatcher-Verbindungsfehler mit der Funktion „Nur SSL“ (behoben in AEM 6.5 LTS SP1 und später){#ssl-only-feature}
 
