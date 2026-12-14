@@ -36,7 +36,7 @@ Adobe verpflichtet sich zur Sicherheit und Stabilität der von ihm bereitgestell
 
 ## Ich bin On-Premise-Kunde. Was passiert, wenn ich nicht auf AEM 6.5 LTS aktualisiere?
 
-AEM 6.5 LTS enthält wichtige Sicherheits- und Stabilitätsupdates, einschließlich Unterstützung für Oracle Java 17 und Java 21. Es wird empfohlen, dass Unternehmen ein Upgrade auf 6.5 LTS planen. Adobe unterstützt AEM 6.5 noch bis zum 28. Februar 2027. Weitere Informationen finden Sie in der [Roadmap](https://experienceleague.adobe.com/en/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65).
+AEM 6.5 LTS enthält wichtige Sicherheits- und Stabilitätsupdates, einschließlich Unterstützung für Oracle Java 17 und Java 21. Es wird empfohlen, dass Unternehmen ein Upgrade auf 6.5 LTS planen. Adobe unterstützt AEM 6.5 noch bis zum 28. Februar 2027. Weitere Informationen finden Sie in der [Roadmap](https://experienceleague.adobe.com/de/docs/experience-manager-release-information/aem-release-updates/update-releases-roadmap#aem65).
 
 ## Sind meine vorhandenen Anpassungen und Integrationen betroffen, wenn ich ein Upgrade auf AEM 6.5 LTS vornehme?
 
