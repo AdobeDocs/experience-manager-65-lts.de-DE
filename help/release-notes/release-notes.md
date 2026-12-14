@@ -22,9 +22,9 @@ role_v2:
     internal-label: Admin
   - id: ff6a42d2-313e-452e-93a6-792e4fad9ff8
     internal-label: Developer
-source-git-commit: 5bc7e1ae18a7ee667241c2c82b55d3f32e71ce41
+source-git-commit: d6b2ed099ad237e14b752bb14d781c2376588324
 workflow-type: tm+mt
-source-wordcount: '7863'
+source-wordcount: '7862'
 ht-degree: 20%
 ---
 
@@ -44,17 +44,17 @@ ht-degree: 20%
 
 >[!IMPORTANT]
 >
-> **Obligatorischer Hotfix** - Um Probleme mit SNFE (SegmentNotFoundException) während der Online-Komprimierung auf Standby zu vermeiden, installieren Sie den Hotfix unter &quot;[&#x200B; Probleme - Repository-Beschädigung während der Online-Komprimierung](#repository-corruption-during-online-compaction-on-standby).
+> **Obligatorischer Hotfix** - Um Probleme mit SNFE (SegmentNotFoundException) bei der Online-Komprimierung auf Standby zu vermeiden, installieren Sie den Hotfix unter [Bekannte Probleme - Repository-Beschädigung bei der Online-Komprimierung](#repository-corruption-during-online-compaction-on-standby).
 
 ## Was in [!DNL Adobe Experience Manager] 6.5 LTS, SP3 enthalten ist {#what-is-new}
 
 <!-- UPDATE EACH RELEASE -->
 
-[!DNL Experience Manager] 6.5 LTS enthält SP3 neue Funktionen, wichtige von Kundschaft angeforderte Verbesserungen und Fehlerbehebungen. Seit der ersten Verfügbarkeit von 6.5 LTS im März 2025 werden Leistung, Sicherheit und Lokalisierung auf der gesamten Plattform verbessert. [Installieren Sie dieses Service Pack](#install-update) auf 6.5 LTS.
+[!DNL Experience Manager] 6.5 LTS, SP3 enthält neue Funktionen, wichtige von Kundschaft angeforderte Verbesserungen und Fehlerbehebungen. Seit der ersten Verfügbarkeit von 6.5 LTS im März 2025 werden Leistung, Sicherheit und Lokalisierung auf der gesamten Plattform verbessert. [Installieren Sie dieses Service Pack](#install-update) auf 6.5 LTS.
 
 ### Überblick über behobene Probleme {#fixed-issues-overview}
 
-[!DNL Adobe Experience Manager] 6.5 LTS löst SP3 Probleme in [!DNL Sites] und [!DNL Experience Manager Foundation]. Die Korrekturen verbessern die Barrierefreiheit, die Zuverlässigkeit der Bearbeitung, die Bereitstellung von Headless-Inhalten, die Verwaltung mehrerer Sites und die Plattformstabilität. In den folgenden Abschnitten werden alle Fehlerbehebungen mit ihrer Referenznummer aufgeführt.
+[!DNL Adobe Experience Manager] 6.5 LTS, SP3 löst Probleme in [!DNL Sites] und [!DNL Experience Manager Foundation]. Die Korrekturen verbessern die Barrierefreiheit, die Zuverlässigkeit der Bearbeitung, die Bereitstellung von Headless-Inhalten, die Verwaltung mehrerer Sites und die Plattformstabilität. In den folgenden Abschnitten werden alle Fehlerbehebungen mit ihrer Referenznummer aufgeführt.
 
 Die meisten Änderungen gelten für [!DNL Sites]:
 
@@ -64,7 +64,7 @@ Die meisten Änderungen gelten für [!DNL Sites]:
 * Crosswalk-Unterstützung ist auf Adobe Managed Services verfügbar, einschließlich der erforderlichen Bundles, Systembenutzenden und Konfiguration.
 * Weitere Fehlerbehebungen betreffen die Admin- und klassischen Benutzeroberflächen, Kernkomponenten, die Komponentenkonsole, die Campaign-Integration, Experience Fragments und Launches.
 
-Die übrigen Änderungen gelten für [!DNL Experience Manager Foundation]:
+Die verbleibenden Änderungen gelten für [!DNL Experience Manager Foundation]:
 
 * Durch Lokalisierungsaktualisierungen wird bereits früher nur englischer Text in Konsistenzberichten, der Betriebskonsole und mehreren Authoring-Oberflächen übersetzt.
 * Stabilitätskorrekturen stellen den Endpunkt für die Systemüberwachung wieder her, sorgen dafür, dass der E-Mail-Service nach zeitweise auftretenden Konfigurationsfehlern ausgeführt wird, und korrigieren die Bearbeitung von Workflow-Variablen und Workflow-Paketen.
@@ -83,7 +83,7 @@ Die vollständige Liste finden Sie unter [Behobene Probleme in 6.5 LTS, Service 
 
 ### [!DNL Sites]{#sites-65-LTS-SP3}
 
-* AEM 6.5 LTS, Service Pack 3 enthält die Crosswalk-Bundles, das Inhaltspaket, Systembenutzer, Service-Benutzerzuordnungen, Funktions-Umschalter und die erforderliche OSGi-Konfiguration. Neuinstallationen liefern die Crosswalk-Voraussetzungen automatisch und erfordern nur eine kundenspezifische Laufzeitkonfiguration. (SITES-41596)
+* AEM 6.5 LTS, Service Pack 3 enthält die Crosswalk-Bundles, das Inhaltspaket, Systembenutzer, Service-Benutzerzuordnungen, Funktions-Umschalter und die erforderliche OSGi-Konfiguration. Neuinstallationen liefern die CrossWalk-Voraussetzungen automatisch und erfordern nur eine kundenspezifische Laufzeitkonfiguration. (SITES-41596)
 * AEM 6.5 LTS, Service Pack 3-Updates `cq-wcm-core` zur Unterstützung von Crosswalk auf Adobe Managed Services. Die Aktualisierung fügt die Vorlagenerstellung und den universellen Editor-Zugriff hinzu, während veralteter benutzerdefinierter Code und Feature-Umschalter entfernt werden. (SITES-37657)
 
 
@@ -118,10 +118,10 @@ Die vollständige Liste finden Sie unter [Behobene Probleme in 6.5 LTS, Service 
 * Bei der Tastaturnavigation werden jetzt die in der reduzierten Symbolleiste „Demografie“ ausgeblendeten Steuerelemente übersprungen. Benutzer können durch die Layout-Vorschau navigieren, ohne auf nicht verfügbare Symbolleistenoptionen stoßen zu müssen. (SITES-25304)
 * Textbeschriftungen in der Demografie-Symbolleiste erfüllen jetzt während der Layout-Vorschau die Mindestanforderungen an den Kontrast. Benutzende können Beschriftungen wie „Empfohlen“ vor dem Symbolleistenhintergrund besser lesen. (SITES-25307)
 * In der Demografie-Symbolleiste werden jetzt Fokusindikatoren für Schaltflächen mit ausreichendem Kontrast angezeigt. Benutzende können die aktive Commerce-, Persona- oder Gerätesteuerung während der Tastaturnavigation identifizieren. (SITES-25308)
-* Die Symbolleiste „Layout bearbeiten“ verwendet eine Anzeige für den gruppierten Fokus für den Geräteselektor. Die Gliederung enthält die zugehörigen Steuerelemente **Gerät auswählen** und **Gerät drehen** als Teil des beabsichtigten Symbolleistenverhaltens. (SITES-25283)
-* Die Symbolleiste „Layout bearbeiten“ schneidet die Beschriftung **iPhone 8 Plus** nicht mehr ab, wenn Benutzende ein anderes Gerät auswählen. Der vollständige Gerätename bleibt für alle Schaltflächenstatus sichtbar. (SITES-25284)
+* Die Symbolleiste „Layout bearbeiten“ verwendet eine Anzeige für den gruppierten Fokus für den Geräteselektor. Die Gliederung enthält die zugehörigen Steuerelemente **Select-Gerät** und **Gerät drehen** als Teil des beabsichtigten Symbolleistenverhaltens. (SITES-25283)
+* Die Symbolleiste „Layout bearbeiten“ schneidet die Bezeichnung **iPhone 8 Plus** nicht mehr ab, wenn Benutzende ein anderes Gerät auswählen. Der vollständige Gerätename bleibt für alle Schaltflächenstatus sichtbar. (SITES-25284)
 * Das Layout-Lineal bearbeiten bietet jetzt für Bildschirmlesehilfen Messkontext. Benutzer hören ein beschreibendes Etikett und das Messformat anstelle einer unerklärten Zahlenreihe. (SITES-25287)
-* In der Symbolleiste Layout bearbeiten ist jetzt die Schaltfläche **Desktop** hervorgehoben, wenn die Desktop-Ansicht aktiv ist. Die optische Anzeige macht die aktuelle Geräteauswahl übersichtlich. (SITES-25290)
+* Wenn die Desktop-Ansicht aktiv ist, wird in der Symbolleiste Layout bearbeiten jetzt die Schaltfläche **Desktop** hervorgehoben. Die optische Anzeige macht die aktuelle Geräteauswahl übersichtlich. (SITES-25290)
 * Der Tastaturfokus bleibt jetzt auf der Musterschaltfläche für alle verfügbaren Farben sichtbar. Durch den hinzugefügten Abstand wird verhindert, dass der Fokusindikator an das ausgewählte Farb-/Bildmuster angepasst wird. (SITES-25253)
 * Die Sprachausgabe erkennt das Timewarp-Datumsfeld jetzt korrekt. Das Feld bietet keine irreführende Rückmeldung mehr, die darauf hindeutet, dass ein Dialogfeld geöffnet wird. (SITES-25263)
 * Die Beschriftung der Schaltfläche „Anmerkung“ erfüllt jetzt die minimalen Kontrastanforderungen im Standard- und Hover-Status. Benutzende können die Beschriftung deutlich vor dem Hintergrund der Schaltfläche lesen. (SITES-25267)
@@ -135,7 +135,7 @@ Die vollständige Liste finden Sie unter [Behobene Probleme in 6.5 LTS, Service 
 * Komponententitel bleiben jetzt sichtbar, wenn Benutzer den Textabstand vergrößern. Lange Titel werden umgebrochen, anstatt nahegelegene Inhalte zu kürzen oder zu überlappen. (SITES-25219)
 * Die Schaltfläche **Bearbeiten** in der Assets-Seitenleiste zeigt jetzt an, dass eine neue Browser-Registerkarte geöffnet wird. Visuelle Hinweise und Hinweise für Bildschirmlesehilfen bereiten Benutzer vor der Navigation vor. (SITES-25220)
 * Im Anmerkungsmodus wird jetzt der Tastaturfokus auf der Anmerkungssymbolleiste platziert, wenn die Symbolleiste geöffnet wird. Benutzer von Tastatur und Bildschirmlesehilfe können die Steuerelemente in einer logischen Reihenfolge durchlaufen, ohne rückwärts von der Schaltfläche **Schließen** zu navigieren. (SITES-24996)
-* Die Auswahlschaltflächen für die Felder Pfad und Tags verwenden kein Kontrollkästchensymbol mehr. Das aktualisierte Symbol zeigt an, dass das Steuerelement ein Auswahldialogfeld öffnet, anstatt einen aktivierten Status zu ändern. (SITES-25210)
+* Select-Schaltflächen für die Felder Pfad und Tags verwenden kein Kontrollkästchen-Symbol mehr. Das aktualisierte Symbol zeigt an, dass das Steuerelement ein Auswahldialogfeld öffnet, anstatt einen aktivierten Status zu ändern. (SITES-25210)
 * Das Feld Filter im Bedienfeld Komponenten der Seitenleiste verfügt jetzt über eine gültige barrierefreie Beschriftung. Die Sprachausgabe gibt den Zweck des Felds an, anstatt sich auf ein Symbol oder einen Platzhaltertext zu verlassen. (SITES-25212)
 * Die Assets-Seitenleiste blendet jetzt dekorative Miniaturansichten aus Bildschirmlesehilfen aus. Benutzende hören den Asset-Namen nicht mehr zweimal, wenn sie durch das Asset-Raster navigieren. (SITES-25213)
 * Akkordeon-Schaltflächen in der Leiste Filter zeigen jetzt Fokusindikatoren mit ausreichendem Kontrast an. Tastaturbenutzer können den Fokus beim Navigieren in Filterkategorien verfolgen. (SITES-24986)
@@ -150,14 +150,14 @@ Die vollständige Liste finden Sie unter [Behobene Probleme in 6.5 LTS, Service 
 * Text auf der Schaltfläche Löschen bietet nun einen ausreichenden Kontrast zu seinem roten Hintergrund. Benutzer können die Aktion leichter identifizieren, bevor sie den Löschvorgang bestätigen. (SITES-24772)
 * Arbeitsflächenkarten legen keine separaten Bild- und Überschriftenlinks mehr offen, die zum selben Ziel führen. Durch einen einzigen Link werden doppelte Tastaturstopps und wiederholte Ankündigungen der Sprachausgabe reduziert. (SITES-24947)
 * Die Listenansicht zeigt jetzt die manuelle Bewegungsschaltfläche mit größerer visueller Hervorhebung an. Aktualisierte Symbolgröße, -stärke und -kontrast erleichtern die Suche und Verwendung des Steuerelements. (SITES-24951)
-* Kopfzeilen-Schaltflächen bieten jetzt knappe barrierefreie Namen: Suche, Apps, Hilfe, Posteingang und Benutzer. Die Sprachausgabe gibt bei der Tastaturnavigation keine redundanten Begriffe wie „klickbar“ oder „Grafik“ mehr aus. (SITES-24715)
+* Kopfzeilen-Schaltflächen bieten jetzt knappe barrierefreie Namen: Suche, Apps, Hilfe, Posteingang und Konto. Die Sprachausgabe gibt bei der Tastaturnavigation keine redundanten Begriffe wie „klickbar“ oder „Grafik“ mehr aus. (SITES-24715)
 * Links in der App-Navigation weisen jetzt eine stärkere visuelle Hervorhebung auf. Erhöhte Textgröße und -stärke verbessern die Lesbarkeit für Benutzende mit Sehschwäche oder Farbunterschieden. (SITES-24723)
 * Für Posteingangslinks wird jetzt semantisches Listen-Markup verwendet. Bildschirmlesehilfen können die Links als verwandte Gruppe identifizieren, die Elementanzahl ausgeben und eine effizientere Navigation unterstützen. (SITES-24730)
 * QuickInfo-Steuerelemente im Dialogfeld Benutzereinstellungen zeigen jetzt beschreibende barrierefreie Namen an. Bildschirmlesehilfen geben den Zweck jedes Steuerelements an, anstatt vor dem Lesen des QuickInfo-Inhalts „leer“ zu sagen. (SITES-24732)
 * Jedes Wahrzeichen der Filterleiste enthält jetzt eine eindeutige barrierefreie Beschriftung. Bildschirmlesehilfen können die Filterleiste von anderen Seitenbereichen unterscheiden und sie während der Navigation identifizieren. (SITES-24686)
 * Editor-Dialogfelder trennen jetzt die Schaltflächen Hilfe und Vollbild ein/aus vom Überschriftenelement. Bildschirmlesehilfen identifizieren diese interaktiven Steuerelemente genau und geben sie nicht mehr als Überschriften an. (SITES-24696)
 * Die Schaltfläche CSV-Bericht warnt Benutzende jetzt, bevor eine neue Browser-Registerkarte geöffnet wird. Die barrierefreie Kennzeichnung informiert Sprachausgaben und Tastaturbenutzer vor der Aktivierung über das Verhalten. (SITES-24704)
-* Die Filterleiste lädt jetzt Beschriftungen für gespeicherte Suchen und wählt Suchordner einheitlich aus. Mit der Schaltfläche Filter werden keine Beschriftungselemente mehr während Fokus-, Tastatur- oder Mausinteraktionen eingefügt. (SITES-24706)
+* Die Filterleiste lädt jetzt Beschriftungen für „Gespeicherte Suchen“ und &quot;Select-Suchordner“ konsistent. Mit der Schaltfläche Filter werden keine Beschriftungselemente mehr während Fokus-, Tastatur- oder Mausinteraktionen eingefügt. (SITES-24706)
 * Die Schaltflächen „Standort schließen“ und „Standort entfernen“ bieten jetzt größere Touch-Ziele. Benutzer können beide Steuerelemente zuverlässiger aktivieren, ohne benachbarte Elemente auszuwählen. (SITES-24530)
 * Die Schaltfläche Standort entfernen und ihre Fokusanzeige erfüllen jetzt die minimalen Kontrastanforderungen. Ein stärkerer Kontrast hilft Benutzenden, das Steuerelement zu identifizieren und den Tastaturfokus zu verfolgen. (SITES-24531)
 * Editor-iFrames enthalten jetzt beschreibende Titel auf der Arbeitsfläche, Seitenleisten, Komponentendialogfelder und Layout-Vorschauen. Bildschirmlesehilfen können jeden Frame identifizieren, wenn der Fokus darauf eingeht. (SITES-24650)
@@ -177,7 +177,7 @@ Die vollständige Liste finden Sie unter [Behobene Probleme in 6.5 LTS, Service 
 #### Admin-Benutzeroberfläche{#sites-adminui-65-lts-sp3}
 
 * Mit AEM können Mitglieder der Administratorgruppe jetzt Seiten entsperren und Benutzende stellvertretend agieren. Gruppenmitglieder können über ihren vorhandenen Zugriff beide Verwaltungsaufgaben ausführen. (SITES-14732)
-* Die Admin-Ansicht von Assets aktualisiert jetzt eine Asset-Karte, nachdem **Autoren in der Zeitleiste auf „Auf diese Version**&quot; geklickt haben. Die Miniaturansicht zeigt die wiederhergestellte Version sofort an und zeigt keinen veralteten Vorschauinhalt mehr an. (SITES-46590)
+* Die Assets Admin-Ansicht aktualisiert jetzt eine Asset-Karte, nachdem die Autoren in der Zeitleiste **Auf diese Version zurücksetzen** ausgewählt haben. Die Miniaturansicht zeigt die wiederhergestellte Version sofort an und zeigt keinen veralteten Vorschauinhalt mehr an. (SITES-46590)
 
 
 #### Klassische Benutzeroberfläche{#sites-classicui-65-lts-sp3}
@@ -192,7 +192,7 @@ Die Assets-Konsole reagiert jetzt, wenn Benutzende Suchfilter anwenden. Beim Än
 
 #### [!DNL Content Fragments] – Admin{#sites-admin-65-lts-sp3}
 
-* Die Assets-Seite lokalisiert jetzt die QuickInfo für ein gesperrtes Inhaltsfragment. Benutzer sehen die übersetzte Beschriftung **Ausgecheckt von**, wenn sie den Mauszeiger über die Sperranzeige bewegen. (SITES-42531) WICHTIG
+* Die Assets-Seite lokalisiert jetzt die QuickInfo für ein gesperrtes Inhaltsfragment. Benutzer sehen die Beschriftung **Ausgecheckt von**, wenn sie den Mauszeiger über die Sperranzeige bewegen. (SITES-42531) WICHTIG
 
 * AEM lokalisiert den ungültigen Namen, der bei der Erstellung des Inhaltsfragments als Überprüfungsmeldung angegeben wurde. Nicht unterstützte Titelzeichen enthalten keinen Trigger mehr zwischen englischem Text und nicht-englischen Benutzeroberflächen. (SITES-19796)
 * AEM übersetzt die Zeichenfolge der Inhaltsfragmentmodelle bei der Erstellung von Inhaltsfragmenten. Auf der Assets-Benutzeroberfläche wird für diese Beschriftung in lokalisierten Umgebungen kein englischer Text mehr angezeigt. (SITES-22336)
@@ -216,7 +216,7 @@ Die Assets-Konsole reagiert jetzt, wenn Benutzende Suchfilter anwenden. Beim Än
 #### [!DNL Content Fragments] – GraphQL-API {#sites-graphql-api-65-lts-sp3}
 
 * GraphQL-JSON-Antworten enthalten jetzt eingebettete Bildverweise, wenn DAM-Dateinamen Leerzeichen oder Nicht-ASCII-Zeichen enthalten. Client-Programme können diese Bilder abrufen und rendern, ohne die Assets umzubenennen. (SITES-42191) WICHTIG
-* Die GraphQL-API für Inhaltsfragmente enthält jetzt mehrere Aktualisierungen der Abfrageverarbeitung und Antwortverarbeitung. Die Änderungen verhindern doppelte Cache-Kopfzeilen und -Werte, verbessern die Codierung, bewahren Statusinformationen über persistierte Abfragen auf, behandeln leere Kopfzeilen und geben geeignete Endpunktfehler zurück. (SITES-40159) WICHTIG
+* Die GraphQL-API für Inhaltsfragmente enthält jetzt mehrere Aktualisierungen der Abfrageverarbeitung und der Antwortverarbeitung. Die Änderungen verhindern doppelte Cache-Kopfzeilen und -Werte, verbessern die Codierung, bewahren Statusinformationen über persistierte Abfragen auf, behandeln leere Kopfzeilen und geben geeignete Endpunktfehler zurück. (SITES-40159) WICHTIG
 * Das PersistedQueryServlet verarbeitet jetzt kodierte Variablen in gültigen persistierten GraphQL-Abfragen, ohne Fehler oder Warnungen aufzuzeichnen. Abfragen geben weiterhin erfolgreiche Antworten zurück, während die Protokolle ihren tatsächlichen Ausführungsstatus widerspiegeln. (SITES-39354) WICHTIG
 
 * Beim Neuladen der Seite &quot;GraphQL-Endpunkte“ bleibt die lokalisierte Nachricht mit leerem Status erhalten. Die Seite wird nicht mehr auf Englisch zurückgesetzt, wenn keine Endpunkte vorhanden sind. (SITES-43586)
@@ -229,7 +229,7 @@ Die Assets-Konsole reagiert jetzt, wenn Benutzende Suchfilter anwenden. Beim Än
 
 * Die Inhaltsfragmentmodelle -Konsole zeigt jetzt hochgeladene Miniaturansichten für Konfigurationen an, deren Namen lokalisierte Zeichen enthalten. Autoren verlieren keine Miniaturansichten mehr, wenn Konfigurationsnamen nicht-englischen Text verwenden. (SITES-39242) WICHTIG
 
-* Der Inhaltsfragmentmodell-Editor zeigt lokalisierten Text **Feldbezeichnung** an, sobald Autoren eine Komponente zur Arbeitsfläche hinzufügen. Autoren müssen das Modell nicht mehr speichern und erneut öffnen, um die Übersetzung anzuzeigen. (SITES-45383)
+* Der Inhaltsfragmentmodell-Editor zeigt lokalisierten Text für **Feldbezeichnung** an, sobald Autoren eine Komponente zur Arbeitsfläche hinzufügen. Autoren müssen das Modell nicht mehr speichern und erneut öffnen, um die Übersetzung anzuzeigen. (SITES-45383)
 * Der Inhaltsfragmentmodell-Editor lokalisiert die Validierungsmeldung, die angezeigt wird, wenn Autoren einen ungültigen Modelltyp für eine zusammengesetzte Komponente auswählen. Die Meldung stimmt nun mit dem aktiven Gebietsschema überein, anstatt nur in Englisch angezeigt zu werden. (SITES-41117)
 * Der Inhaltsfragmentmodell-Editor lokalisiert den gesamten Text im Dialogfeld Modell ist gesperrt . Im Dialogfeld werden englische Schaltflächenbeschriftungen und Anweisungen nicht mehr mit übersetztem Benutzeroberflächentext gemischt. (SITES-28592)
 
@@ -259,7 +259,7 @@ Der Content Finder listet jetzt Assets auf, deren Namen nicht kodierbare Zeichen
 
 #### Campaign-Integration{#sites-campaign-integration-65-lts-sp3}
 
-Das Content-Servlet von Campaign behält jetzt den Content-Typ der JSON-Antwort bei Inhaltsanfragen bei. Durch diese Änderung werden die wiederholten `WARN`- und `ERROR`-Protokolleinträge gestoppt, die nach einem Upgrade von AEM 6.5.24 aufgetreten sind. (SITES-46902) WICHTIG
+Das Content-Servlet von Campaign behält jetzt den Content-Typ der JSON-Antwort bei Inhaltsanfragen bei. Diese Änderung stoppt die wiederholten `WARN` und `ERROR` Protokolleinträge, die nach einem Upgrade von AEM 6.5.24 aufgetreten sind. (SITES-46902) WICHTIG
 
 
 #### Experience Fragments{#sites-experiencefragments-65-lts-sp3}
@@ -286,7 +286,7 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 * Autoren können jetzt über die bearbeitbare Symbolleiste Komponentenänderungen auf einer Blueprint-Seite einführen. Der Rollout wird ohne JavaScript-Fehler abgeschlossen und die Änderungen werden an die Live Copy übertragen. (SITES-46052) WICHTIG
 * Autoren können jetzt nach einem Upgrade MSM-Rollouts von Blueprint-Seiten abschließen. Das Dialogfeld „Rollout“ lädt die verfügbaren Live Copies und aktiviert ihre Rollout-Steuerelemente, anstatt im permanenten Ladezustand zu bleiben. (SITES-43116) WICHTIG
 
-* Die Live Copy-Übersicht wendet jetzt lokalisierte Datumsformate im gesamten Beziehungsstatus an. Die Felder **Live Copy Source Zuletzt geändert**, **Live Copy Zuletzt geändert** und **Zuletzt ausgerollt** entsprechen dem Gebietsschema des Benutzers. (SITES-40756)
+* Die Live Copy-Übersicht wendet jetzt lokalisierte Datumsformate im gesamten Beziehungsstatus an. Die Felder **Zuletzt geänderte Live Copy-Source**, **Zuletzt geänderte Live Copy** und **Zuletzt ausgerollt** stimmen mit dem Gebietsschema des Benutzers überein. (SITES-40756)
 * Wenn Sie einen übergeordneten Blueprint und dessen untergeordnete Seiten in einer Anfrage deaktivieren, wird jetzt pro Pfad ein Rollout-Ereignis erzeugt. Der Rollout-Manager führt keine doppelten Aktionen mehr für dieselbe untergeordnete Seite aus. (SITES-44987)
 
 
@@ -296,8 +296,8 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 
 * Beim Scrollen durch das Stilmenü wird die Hervorhebung aus dem ausgewählten Stil nicht mehr entfernt. Autoren können ihre aktuelle Auswahl bestätigen, während sie andere verfügbare Optionen überprüfen. (SITES-30874) WICHTIG
 
-* Die Schaltfläche Rich-Text-Editor-Link wird jetzt geöffnet, wenn Autorinnen und Autoren über HTTP auf AEM zugreifen. Bei der Link-Erstellung tritt kein `crypto.randomUUID` mehr auf. (SITES-39467)
-* Autoren können jetzt konfigurierte Inhaltsfragmentkomponenten kopieren und in leere Layout-Container einfügen. Die eingefügte Komponente behält ihren ursprünglichen Inhaltsfragmentverweis bei und zeigt den Fehler *Erlebnisvariante auswählen* nicht mehr an. (SITES-41586)
+* Die Schaltfläche Rich-Text-Editor-Link wird jetzt geöffnet, wenn Autorinnen und Autoren über HTTP auf AEM zugreifen. Bei der Link-Erstellung tritt kein `crypto.randomUUID`-Fehler mehr auf. (SITES-39467)
+* Autoren können jetzt konfigurierte Inhaltsfragmentkomponenten kopieren und in leere Layout-Container einfügen. Die eingefügte Komponente behält ihren ursprünglichen Inhaltsfragmentverweis bei und zeigt nicht mehr den Fehler *Experience-Variante auswählen* an. (SITES-41586)
 * Der Bildeditor berücksichtigt jetzt benutzerdefinierte Zuschnittverhältnisse bei der hybriden Inline-Bearbeitung. Jedes Bild-Ablageziel verwendet eine eigene Konfiguration, sodass die Zuschnittsauswahl außerhalb des Vollbildmodus korrekt angewendet wird. (SITES-45771)
 
 <!--
@@ -328,9 +328,9 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 
 * Es wurde Unterstützung für PDF Generator (PDFG) für Microsoft Office 2024 hinzugefügt. Dies gilt sowohl für OSGi- als auch für JEE-Bereitstellungen. (FORMS-24360)
 * Unterstützung für Forms Builder Agent wurde für AEM Forms 6.5 LTS hinzugefügt. Dadurch werden die Forms Manager-HTTP-APIs und die vom Agenten benötigten Form Generative AI (GenAI)-HTTP-APIs rückportiert. (FORMS-24949)
-* Der Wert `daysUntilSigningDeadline` wurde zur Benutzeroberfläche von AEM Forms hinzugefügt, damit Autoren den Empfängern anzeigen können, wie viele Tage vor Ablauf der Adobe Sign-Signaturfrist verbleiben. (FORMS-25180)
+* Der Wert `daysUntilSigningDeadline` wurde zur AEM Forms-Benutzeroberfläche hinzugefügt, damit Autoren den Empfängern anzeigen können, wie viele Tage vor Ablauf der Adobe Sign-Signaturfrist verbleiben. (FORMS-25180)
 * PDF Generator (PDFG) unterstützt jetzt Multithread-Dokumentkonvertierungen, wenn sie mit einem einzigen Benutzerkonto konfiguriert werden. Dies gilt sowohl für OSGi- als auch für JEE-Bereitstellungen. (FORMS-25182, FORMS-25181)
-* Das Attribut **Benutzerprofilbeschreibung** für dynamische Wasserzeichen in AEM Forms Document Security wurde hinzugefügt, sodass Wasserzeichen die Profilbeschreibung des Benutzers enthalten können. (FORMS-27595)
+* Es wurde ein Attribut **Benutzerprofilbeschreibung** für dynamische Wasserzeichen in AEM Forms Document Security hinzugefügt, damit Wasserzeichen die Profilbeschreibung des Benutzers enthalten können. (FORMS-27595)
 * Das WebSphere® Liberty Profile (WLP) unterstützt jetzt zusätzlich zur Oracle-Datenbank auch Microsoft® SQL Server.
 
 #### Behobene Probleme {#forms-fixed-issues-65-lts-sp3}
@@ -338,12 +338,12 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 * Das Anwenden eines XML-Schemas in den Eigenschaften von Adaptive Forms ist aufgrund eines `xsom`-Bibliothekskonflikts fehlgeschlagen. Die Schemaauswahl funktioniert jetzt. (FORMS-23726)
 * Das Feld Dateianhang der Foundation-Komponenten akzeptierte unzulässige Dateitypen (z. B. `.xsd`) zum Zeitpunkt des Uploads und lehnte sie im Gegensatz zu anderen blockierten Typen nur beim Senden ab. Unzulässige Typen werden jetzt beim Hochladen blockiert. (FORMS-24296)
 * In Correspondence Management-Briefen verloren Textfragmente, die eine Bedingung enthielten, ihre Zeilenumbrüche, wenn sie als Entwurf gespeichert wurden. Bei Entwürfen werden nun die ursprünglichen Zeilenumbrüche beibehalten. (FORMS-24603)
-* Dateianhänge wurden aus dem `assignTask` Schritt in auf der Open Services Gateway Initiative (OSGi) basierenden Forms-Workflows gelöscht. Anlagen werden jetzt durch Aufgabenzuweisung beibehalten. (FORMS-24783)
+* Dateianhänge wurden aus dem Schritt `assignTask` in auf der Open Services Gateway Initiative (OSGi) basierenden Forms-Workflows gelöscht. Anlagen werden jetzt durch Aufgabenzuweisung beibehalten. (FORMS-24783)
 * Das Kalendersymbol zur Datumsauswahl zeigte bei der Anwendung eines Anzeigemusters keine barrierefreie Beschriftung an, sodass die NVDA-Bildschirmlesehilfe nur „anklickbar“ ankündigte. Das Symbol bietet jetzt eine beschreibende Beschriftung. (FORMS-24877)
 * AEM Forms-Workflows wurden nach dem Adobe Sign-Schritt angehalten, da der Signaturstatus nie zurückgegeben wurde. Die Workflows werden jetzt nach Abschluss des Signierens fortgesetzt. (FORMS-24913)
 * Die Komponente Freihandsignatur wurde in der Reihenfolge der Tastaturregisterkarten übersprungen, wodurch eine Barrierefreiheit für Benutzer, die nur über eine Tastatur verfügen, geschaffen wurde. Die Registerkartennavigation erreicht jetzt das Feld. (FORMS-25033)
 * Nach einem Upgrade wurden Übersetzungen aus traditionellem Chinesisch (Hongkong) nicht mehr gerendert, sodass Formulare wieder in der Standardsprache vorliegen. Lokalisierter Text wird jetzt korrekt gerendert. (FORMS-25045)
-* Beim Aufrufen von `addInstance()` wurden keine dynamisch hinzugefügten Bereiche angezeigt, wenn die Anzahl der Ausgangsinstanzen 0 war. Hinzugefügte Bedienfelder werden jetzt sofort angezeigt. (FORMS-25170)
+* Beim Aufruf von `addInstance()` wurden keine dynamisch hinzugefügten Bereiche angezeigt, wenn die Anzahl der Ausgangsinstanzen 0 war. Hinzugefügte Bedienfelder werden jetzt sofort angezeigt. (FORMS-25170)
 * Durch die Server-seitige erneute Überprüfung wurden Feldübersetzungen entfernt, die sich außerhalb von Fragmenten in Adaptive Forms befanden. Dadurch wurden Kennzeichnungen auf die Basissprache zurückgesetzt. Diese Übersetzungen werden jetzt beibehalten. (FORMS-25225)
 * In OSGi-Bereitstellungen konnte der Assembler-Service verschachtelte Fragmentverweise in XDP-Dateien nicht auflösen, sodass sie in der assemblierten Ausgabe fehlten. Verschachtelte Fragmente werden jetzt aufgelöst. (FORMS-25233)
 * Der Forms-Rendering-Service hat unterschiedliche Ausgaben für dieselbe Eingabe in allen Service Packs zurückgegeben, was sich auf Correspondence Management-Briefe auswirkte. Die Rendering-Ausgabe ist jetzt konsistent. (FORMS-25289)
@@ -356,7 +356,7 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 * Beim Wechsel der Option für den Schematyp im Assistenten zum Erstellen adaptiver Formularfragmente wurde der Status der vorherigen Option nicht gelöscht, was zu einer Schemaabweichung führte. Der Assistent setzt nun die Option Inaktiv zurück. (FORMS-25686)
 * Beim Anwenden eines Designs wurde die Basis-Client-Bibliothek nicht aktualisiert, sodass Design-Änderungen anscheinend keine Auswirkungen hatten. Designs aktualisieren jetzt die Client-Basisbibliothek. (FORMS-25757)
 * Das Mobile-Hamburger-Menü reagierte nicht auf Tips, sodass die Navigation auf Mobilgeräten unbrauchbar blieb. Das Menü wird nun erwartungsgemäß geöffnet. (FORMS-25825)
-* Die Veröffentlichungsaktion verschwand, nachdem die Veröffentlichung eines Formulars aufgehoben wurde, wodurch die erneute Veröffentlichung blockiert wurde. „Veröffentlichen“ ist jetzt nach dem Rückgängigmachen der Veröffentlichung verfügbar. (FORMS-26333)
+* Die Veröffentlichungsaktion verschwand, nachdem die Veröffentlichung eines Formulars aufgehoben wurde, wodurch die erneute Veröffentlichung blockiert wurde. Nach dem Rückgängigmachen der Veröffentlichung ist jetzt Veröffentlichen verfügbar. (FORMS-26333)
 * In Designer ging die Fettformatierung bei Hyperlinks innerhalb eines statischen Textobjekts nach jeder Bearbeitung des Textes verloren. Die Fettformatierung übersteht jetzt Bearbeitungen. (FORMS-26763)
 * Durch Klicken auf Zurücksetzen in einem adaptiven Formular wird das vom Autor konfigurierte Bild in der Bildkomponente gelöscht und ein beschädigtes Bild beibehalten, während andere Felder korrekt zurückgesetzt werden. Das konfigurierte Bild wird jetzt beibehalten. (FORMS-26817)
 * In der Benutzeroberfläche für Agenten wurde das Datum einen Tag vor dem gespeicherten Wert in einem Datums-/Uhrzeitfeld angezeigt. Das Feld zeigt jetzt das richtige Datum an. (FORMS-26852)
@@ -364,12 +364,12 @@ Der Launch-Promotion-Verlauf zeigt jetzt lokalisierten Text in der Sites-Zeitlei
 
 Die folgenden Probleme wurden für AEM Forms on JEE in 6.5 LTS Service Pack 3 behoben:
 
-* Auf AEM Forms on JEE konnte bei XFA-basierten PDF forms-Aufrufen `submitForm()` das Übermittlungsergebnis in Acrobat Reader oder Acrobat nicht angezeigt werden, wenn das Skript `closeDoc()` aufrief. Das Ergebnis der Übermittlung wird jetzt korrekt angezeigt. (FORMS-27585)
-* Auf AEM Forms auf JEE schlug die Registrierung von HSM-Zertifikaten (Hardware Security Module) mit privatem Schlüssel mit einer `IllegalAccessError` unter Java 21 fehl, wenn die HSM-Konnektivität in der Administration-Console getestet wurde. Die Registrierung des Zertifikats mit privatem HSM-Schlüssel funktioniert jetzt. (FORMS-25998)
-* Unter AEM Forms auf JEE schlug das Laden einer WSDL im Schritt „Webservice aufrufen“ mit einem `SAXException` fehl („Vorzeitiges Dateiende„). WSDLs werden jetzt korrekt geladen. (FORMS-24993)
+* Auf AEM Forms auf JEE konnte bei XFA-basierten PDF forms-Aufrufen `submitForm()` das Übermittlungsergebnis nicht in Acrobat Reader oder Acrobat angezeigt werden, wenn das Skript `closeDoc()` aufgerufen hat. Das Ergebnis der Übermittlung wird jetzt korrekt angezeigt. (FORMS-27585)
+* Auf AEM Forms auf JEE ist beim Registrieren von HSM-Zertifikaten (Hardware Security Module) mit privatem Schlüssel ein `IllegalAccessError` unter Java 21 fehlgeschlagen, wenn die HSM-Konnektivität in der Administration-Console getestet wurde. Die Registrierung des Zertifikats mit privatem HSM-Schlüssel funktioniert jetzt. (FORMS-25998)
+* Unter AEM Forms auf JEE ist das Laden einer WSDL im Schritt „Webservice aufrufen“ mit einem `SAXException` fehlgeschlagen („vorzeitiges Dateiende„). WSDLs werden jetzt korrekt geladen. (FORMS-24993)
 * Unter AEM Forms on JEE (JBoss) gab die Web-Anwendung der Reader-Erweiterungen nach einer Neuinstallation aufgrund eines veralteten JSTL-Tag-Lib-URI „Error processing request“ zurück. Die Reader Extensions-Webanwendung wird jetzt geladen. (FORMS-24518)
-* Unter AEM Forms on JEE konvertierte PDF Generator keine Excel (`.xlsx`)-Dateien, wenn der Einzelbenutzermodus aktiviert war, und die Konvertierungen hingen unbegrenzt ab. Excel-Konvertierungen werden jetzt im Einzelbenutzermodus abgeschlossen. (FORMS-27495)
-* Unter AEM Forms on JEE schlug die Anmeldung bei `/lc` als Administrator aufgrund des Authentifizierungs-Gates von SOAP SDK (`/sdk`) fehl. Die Administratoranmeldung ist jetzt erfolgreich. (FORMS-27098)
+* Unter AEM Forms on JEE konvertierte PDF Generator keine Excel-Dateien (`.xlsx`), wenn der Einzelbenutzermodus aktiviert war, und die Konvertierungen hingen unbegrenzt ab. Excel-Konvertierungen werden jetzt im Einzelbenutzermodus abgeschlossen. (FORMS-27495)
+* Unter AEM Forms on JEE ist die Anmeldung bei `/lc` als Administrator aufgrund des Authentifizierungs-Gates von SOAP SDK (`/sdk`) fehlgeschlagen. Die Administratoranmeldung ist jetzt erfolgreich. (FORMS-27098)
 * Auf AEM Forms on JEE enthält PDF Generator eine aktualisierte Fehlerbehebung der Konvertierungs-Engine, um die Konvertierungszuverlässigkeit zu verbessern. (FORMS-25869)
 
 **Installieren von AEM Forms 6.5 LTS SP3 auf JEE**
@@ -377,23 +377,23 @@ Die folgenden Probleme wurden für AEM Forms on JEE in 6.5 LTS Service Pack 3 be
 Um AEM Forms 6.5 LTS SP3 auf JEE zu installieren, führen Sie die folgenden Schritte in der richtigen Reihenfolge aus:
 
 1. Installieren Sie das Service Pack mit dem AEM Forms 6.5 LTS SP3 JEE-Installationsprogramm für Ihren Anwendungsserver (laden Sie es von [AEM Forms-Versionen](https://experienceleague.adobe.com/de/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases) herunter) und befolgen Sie die standardmäßigen Installationsverfahren für AEM Forms on JEE.
-1. Aktualisieren Sie auf das neueste AEM Forms Workbench-Installationsprogramm (verfügbar auf derselben Seite mit [AEM Forms-Versionen](https://experienceleague.adobe.com/de/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)).
-1. Wenn Ihr Projekt die `adobe-livecycle-client.jar` SDK-Client-Bibliothek verwendet, aktualisieren Sie sie im Klassenpfad Ihres Projekts. Die neueste Version ist unter `<AEM_Forms_Installation_dir>/sdk/client-libs/common/adobe-livecycle-client.jar` verfügbar.
+1. Aktualisierung auf das neueste AEM Forms Workbench-Installationsprogramm (verfügbar auf derselben Seite [AEM Forms-Versionen](https://experienceleague.adobe.com/de/docs/experience-manager-release-information/aem-release-updates/forms-updates/aem-forms-releases)).
+1. Wenn Ihr Projekt die SDK-Client-Bibliothek `adobe-livecycle-client.jar` verwendet, aktualisieren Sie sie im Klassenpfad Ihres Projekts. Die neueste Version ist unter `<AEM_Forms_Installation_dir>/sdk/client-libs/common/adobe-livecycle-client.jar` verfügbar.
 
 #### Bekannte Probleme {#forms-known-issues-65-lts-sp3}
 
-* Auf **AEM Forms 6.5 LTS SP3 auf JEE und OSGi unter Windows** bleibt PDF Generator (PDFG) beim Exportieren eines vorhandenen PDF-Dokuments in ein anderes unterstütztes Dateiformat hängen. Der Exportvorgang wird nicht abgeschlossen und die konvertierte Ausgabedatei wird nicht zurückgegeben. (FORMS-29849)
+* Auf **AEM Forms 6.5 LTS SP3 unter JEE und OSGi unter Windows** bleibt PDF Generator (PDFG) beim Exportieren eines vorhandenen PDF-Dokuments in ein anderes unterstütztes Dateiformat hängen. Der Exportvorgang wird nicht abgeschlossen und die konvertierte Ausgabedatei wird nicht zurückgegeben. (FORMS-29849)
 
-* Auf **AEM Forms on JEE 6.5 LTS SP3** schlägt das Konvertieren von **PostScript (PS)-, EPS- und PRN-Dateien in PDF**. Der `PsToPdfSvc` native Prozess kann unerwartet beendet werden, was dazu führt, dass der Konvertierungsauftrag mit Fehlern wie `ALC-PDG-003-011` und `ALC-PDG-001-028` fehlschlägt. Wenden Sie sich an den Kunden-Support von Adobe. (FORMS-28152)
+* Auf **AEM Forms auf JEE 6.5 LTS SP3** schlägt das Konvertieren von **PostScript (PS)-, EPS- und PRN-Dateien in PDF** fehl. Der native Prozess `PsToPdfSvc` kann unerwartet beendet werden, was dazu führt, dass der Konvertierungsauftrag mit Fehlern wie `ALC-PDG-003-011` und `ALC-PDG-001-028` fehlschlägt. Wenden Sie sich an den Kunden-Support von Adobe. (FORMS-28152)
 
-* Auf **AEM Forms on JEE 6.5 LTS SP3** schlägt das Hochladen eines digital signierten PDFS zu einer Aufgabe in AEM Forms JEE Workspace fehl oder bleibt hängen. Daher können der Aufgabe keine größeren signierten PDF-Anhänge hinzugefügt werden. Dieses Problem wurde in einer späteren Version behoben. Wenden Sie sich für einen Hotfix auf der aktuellen Version an den Adobe-Support. (FORMS-28517)
+* Auf **AEM Forms on JEE 6.5 LTS SP3** schlägt das Hochladen einer digital signierten PDF zu einer Aufgabe in AEM Forms JEE Workspace fehl oder hängt. Daher können der Aufgabe keine größeren signierten PDF-Anhänge hinzugefügt werden. Dieses Problem wurde in einer späteren Version behoben. Wenden Sie sich für einen Hotfix auf der aktuellen Version an den Adobe-Support. (FORMS-28517)
 
 Unter AEM Forms on JEE funktionieren Reader-Erweiterungen nicht auf der WebSphere® Liberty Profile-Plattform (WLP). In der in LTS SP3 enthaltenen EAR-Datei fehlen die erforderlichen Bouncy Castle-Bibliotheken auf dem Klassenpfad.
 
 **Problemumgehung**
 
 1. Rufen Sie `<AEM Forms JEE installation>\Adobe_Experience_Manager_Forms\configurationManager\export` auf.
-1. Öffnen Sie `adobe-livecycle-websphere.ear\adobe-dscf.jar\META-INF\MANIFEST.MF` und hängen Sie diese Einträge an das `Class-Path` an:
+1. Öffnen Sie `adobe-livecycle-websphere.ear\adobe-dscf.jar\META-INF\MANIFEST.MF` und fügen Sie diese Einträge an das Element `Class-Path` an:
 
    ```
    bcmail-jdk18on-1.84.jar bcprov-jdk18on-1.84.jar bcpkix-jdk18on-1.84.jar bcutil-jdk18on-1.84.jar
@@ -401,7 +401,7 @@ Unter AEM Forms on JEE funktionieren Reader-Erweiterungen nicht auf der WebSpher
 
 1. Stellen Sie die geänderte EAR-Datei erneut im Ordner WebSphere® Liberty Profile `dropins` bereit
    1. Beenden Sie den WebSphere® Liberty-Profil-Server und löschen Sie `adobe-livecycle-websphere.ear` aus `<WebSphere Liberty Profile install location>\usr\servers\aemforms\dropins`.
-   1. Löschen Sie das `adobe-livecycle-websphere.ear` aus `<WebSphere Liberty Profile install location>\usr\servers\<server-name>\apps\expanded\`.
+   1. Verzeichnis `adobe-livecycle-websphere.ear` aus `<WebSphere Liberty Profile install location>\usr\servers\<server-name>\apps\expanded\` löschen.
    1. Kopieren Sie die geänderte EAR-Datei aus Schritt 2 nach `<WebSphere Liberty Profile install location>\usr\servers\aemforms\dropins`.
    1. Starten Sie den WebSphere® Liberty-Profil-Server.
 
@@ -410,7 +410,7 @@ Unter AEM Forms on JEE funktionieren Reader-Erweiterungen nicht auf der WebSpher
 Diese Version behebt Sicherheitslücken in AEM Forms, einschließlich XSS, SSRF und XE, und aktualisiert Bibliotheken.
 
 
-### Fundament {#foundation-65-lts-sp3}
+### Foundation {#foundation-65-lts-sp3}
 
 #### AEM Context Service {#foundation-aem-context-service-65-lts-sp3}
 
@@ -454,11 +454,11 @@ Der AEM-E-Mail-Service sendet jetzt weiterhin E-Mails, wenn gelegentlich Konfigu
 
 #### Vorgangs-Dashboard{#foundation-operations-dashboard-65-lts-sp3}
 
-Der `/system/health/systemalive.json`-Endpunkt bleibt jetzt verfügbar, nachdem Kunden ein Upgrade von AEM LTS durchgeführt haben. Eine korrigierte Servlet-Kontextkonfiguration verhindert HTTP 404-Antworten und unterstützt Systemüberwachungssysteme, die auf dem Endpunkt basieren. (GRANITE-69457) KRITISCH
+Der Endpunkt `/system/health/systemalive.json` bleibt jetzt verfügbar, nachdem Kunden AEM LTS aktualisiert haben. Eine korrigierte Servlet-Kontextkonfiguration verhindert HTTP 404-Antworten und unterstützt Systemüberwachungssysteme, die auf dem Endpunkt basieren. (GRANITE-69457) KRITISCH
 
 #### Plattform{#foundation-platform-65-lts-sp3}
 
-Die standardmäßige HTL-Ausdrucksoptionen-Zulassungsliste erkennt jetzt `decorationTagName` und `cssClassName`. Das Rendern des standardmäßigen responsiven Rasters füllt `error.log` nicht mehr mit wiederholten Warnungen für unbekannte Optionen. (GRANITE-67152)
+Die standardmäßige HTL-Ausdrucksoptionen-Zulassungsliste erkennt jetzt `decorationTagName` und `cssClassName`. Beim Rendern des standardmäßigen responsiven Rasters wird `error.log` nicht mehr mit wiederholten Warnungen mit unbekannten Optionen gefüllt. (GRANITE-67152)
 
 <!--
 #### Projects{#foundation-projects-65-lts-sp3}
@@ -471,7 +471,7 @@ Die standardmäßige HTL-Ausdrucksoptionen-Zulassungsliste erkennt jetzt `decora
 
 #### Sicherheit{#foundation-security-65-lts-sp3}
 
-Die **Gruppe kopieren** Aktion öffnet jetzt das erwartete Formular, anstatt eine leere Seite anzuzeigen. Administratoren können eine neue Gruppen-ID und Beschreibung eingeben und dann eine vorhandene Sicherheitsgruppe duplizieren. (NPR-44302) SCHWERWIEGEND
+Die Aktion **Gruppe kopieren** öffnet jetzt das erwartete Formular, anstatt eine leere Seite anzuzeigen. Administratoren können eine neue Gruppen-ID und Beschreibung eingeben und dann eine vorhandene Sicherheitsgruppe duplizieren. (NPR-44302) SCHWERWIEGEND
 
 
 <!-- #### Sling{#foundation-sling-65-lts-sp3} -->
@@ -485,7 +485,7 @@ Die **Gruppe kopieren** Aktion öffnet jetzt das erwartete Formular, anstatt ein
 #### Benutzeroberfläche{#foundation-ui-65-lts-sp3}
 
 * Die Bezeichnung Land/Region wird jetzt in der ausgewählten Sprache der Benutzeroberfläche angezeigt. Lokalisierte Schnittstellen zeigen die englische Beschriftung nicht mehr an. (NPR-43883)
-* Wenn Sie eine gleichrangige Seite auswählen, wird **Auswählen** in der Pfadauswahl für zusammengesetzte Mehrfachfelder aktiviert. Autoren können den neuen Pfad bestätigen, ohne das Browser-Fenster zu vergrößern oder die Auswahl zu wiederholen. (GRANITE-69323)
+* Wenn Sie eine gleichrangige Seite auswählen, wird jetzt **Select** in den kombinierten Mehrfeld-Pfadauswahlelementen aktiviert. Autoren können den neuen Pfad bestätigen, ohne das Browser-Fenster zu vergrößern oder die Auswahl zu wiederholen. (GRANITE-69323)
 
 
 <!-- #### WCM{#foundation-wcm-65-lts-sp3} -->
@@ -552,8 +552,8 @@ Siehe auch [Aktualisieren der UberJar-Version von AEM](/help/sites-deploying/upg
 
 Gilt für: AEM 6.5 LTS (On-Premise)-Kunden, die Service Pack 3 (SP3) installieren. SP3 wird als Schnellstart-JAR-Datei bereitgestellt.
 
-**Warum diese Upgrade-Praxis wichtig ist**
-SP2 für AEM 6.5 LTS wird als Schnellstart-JAR-Datei und nicht als ZIP-Datei zur Installation über den Paket-Manager bereitgestellt. On-Premise-Kunden führen ein Upgrade durch, indem sie die Schnellstart-JAR-Datei ersetzen, extrahieren und neu starten. Diese Methode entspricht dem standardmäßigen Upgrade-Verfahren von Adobe.
+**Bedeutung dieser Upgrade-Praxis**
+SP2 für AEM 6.5 LTS wird als Schnellstart-JAR-Datei und nicht als ZIP-Datei zur Installation über den Paket-Manager bereitgestellt. On-Premise-Kunden führen ein Upgrade durch, indem sie die Schnellstart-JAR-Datei ersetzen, entpacken und neu starten. Diese Methode entspricht dem standardmäßigen Upgrade-Verfahren von Adobe.
 
 
 **Empfohlener Upgrade-Ablauf (Autoren- oder Veröffentlichungsinstanz)**
@@ -589,7 +589,7 @@ Informationen zu Einrichtungsanforderungen finden Sie unter [Installationsanweis
 
 >[!NOTE]
 >
-> Wenn Sie ein direktes Upgrade auf LTS SP3 von alten 6.5 SPs durchführen, befolgen Sie die Anweisungen für 6.5 bis 6.5 LTS GA [Upgrade](/help/sites-deploying/upgrade.md).
+> Wenn Sie ein direktes Upgrade von alten 6.5-SPs auf LTS SP3 durchführen, befolgen Sie die Anweisungen für ein Upgrade von 6.5 auf 6.5 LTS GA [1}.](/help/sites-deploying/upgrade.md)
 
 
 Detaillierte Anweisungen finden Sie in der [Upgrade-Dokumentation](/help/sites-deploying/upgrade.md), da für LTS Service Pack-Aktualisierungen dieselbe Dokumentation gilt.
@@ -674,9 +674,9 @@ Die Online-Komprimierung kann das JCR-Repository mit einem `SegmentNotFoundExcep
 
 **Auflösung**
 
-1. Installieren Sie den [Hotfix](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq660/hotfixes/granite-74457/cq-6.5.lts.3-hotfix-GRANITE-74457-1.0.zip) über Software Distribution. Es enthält ein `oak-segment-tar`-Bundle auf niedriger Ebene, sodass die Instanz nach der Installation neu gestartet wird - Planen Sie Ausfallzeiten ein.
+1. Installieren Sie den [Hotfix](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq660/hotfixes/granite-74457/cq-6.5.lts.3-hotfix-GRANITE-74457-1.0.zip) von Software Distribution. Sie enthält ein Bundle `oak-segment-tar` auf niedriger Ebene, sodass die Instanz nach der Installation neu gestartet wird - Planen Sie Ausfallzeiten ein.
 1. Legen Sie beim Starten von AEM die Systemeigenschaft `oak.segment.cleanup.skipDanglingFutureReclaim=true` fest. Dieses Flag ist beim Start von AEM erforderlich, nicht während der Offline-Komprimierung.
-1. Verwenden Sie für alle `oak-run` Vorgänge die entsprechende [`oak-run` 2.4.1-B002 &#x200B;](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq660/hotfixes/granite-74457/oak-run-2.4.1-B002.jar)JAR) von Software Distribution.
+1. Verwenden Sie für alle `oak-run`-Vorgänge die entsprechende [`oak-run` 2.4.1-B002-JAR](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=/content/software-distribution/en/details.html/content/dam/aem/public/adobe/packages/cq660/hotfixes/granite-74457/oak-run-2.4.1-B002.jar) von Software Distribution.
 
 ### AEM Forms
 
@@ -692,13 +692,13 @@ Der Ausfall erfolgt still: Inhaltsknoten werden bei der Paket-Aktivierung nicht 
 
 >[!CAUTION]
 >
-> Um Fehler beim Laden von Inhalten nach dem Upgrade auf AEM 6.5 LTS SP2 zu vermeiden, entfernen Sie alle Kommentare aus JSON-Dateien in Ihren `Sling-Initial-Content`.
+> Um Fehler beim Laden von Inhalten nach dem Upgrade auf AEM 6.5 LTS SP2 zu vermeiden, entfernen Sie alle Kommentare aus JSON-Dateien in Ihren `Sling-Initial-Content`-Bundles.
 
 ### Installieren erforderlicher Oak-Indizes für Sites Headless-APIs{#site-headless-api}
 
 Einige APIs, die zu Sites Headless verschoben wurden, erfordern zusätzliche Oak-Indizes, damit die volle Funktionalität genutzt werden kann.
 
-Installieren Sie das `cq-dam-cfm-indices`-Paket, um die folgenden Funktionen zu verwenden:
+Um die folgenden Funktionen zu verwenden, installieren Sie das Paket `cq-dam-cfm-indices`:
 
 * Auflisten von Inhaltsfragmentmodellen
 * Auflisten von Inhaltsfragmenten
@@ -708,7 +708,7 @@ Installieren Sie das `cq-dam-cfm-indices`-Paket, um die folgenden Funktionen zu 
 Laden Sie das Indexpaket [cq-dam-cfm-](https://experience.adobe.com/#/downloads/content/software-distribution/en/aem.html?package=%2Fcontent%2Fsoftware-distribution%2Fen%2Fdetails.html%2Fcontent%2Fdam%2Faem%2Fpublic%2Fcq-dam-cfm-indices-1.1.5.zip) im Adobe Software Distribution-Portal herunter.
 
 
-&#x200B;###
+###
 
 ### Dispatcher-Verbindungsfehler mit der Funktion „Nur SSL“ (behoben in AEM 6.5 LTS SP1 und später){#ssl-only-feature}
 
