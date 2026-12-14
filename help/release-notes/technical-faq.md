@@ -64,7 +64,7 @@ Stellen Sie sicher, dass Sie Uber Jar mit dem Classifier `apis` verwenden. Beach
 
 Nein. AEM 6.5 LTS unterstützt keine Sling-Artefakte, die zu den `jakarta.*` Paket-Namespaces migriert wurden. Verwenden Sie die `javax.*`-Entsprechungen in Ihrem Code und Ihren Abhängigkeiten - z. B. `javax.annotation.PostConstruct` statt `jakarta.annotation.PostConstruct` in Sling-Modellen. Die Sling-Modelle-Implementierung in AEM 6.5 LTS erkennt nur die `javax.*` Anmerkungen, sodass `jakarta.*` Anmerkungen bei der Initialisierung ignoriert werden.
 
-Weitere Informationen finden Sie im Knowledgebase-Artikel [Fehlschlagen von Sling-Modellen mit `jakarta.annotation.PostConstruct` in AEM 6.5 LTS](https://experienceleague.adobe.com/en/docs/experience-cloud-kcs/kbarticles/ka-30339).
+Weitere Informationen finden Sie im Knowledgebase-Artikel [Fehlschlagen von Sling-Modellen mit `jakarta.annotation.PostConstruct` in AEM 6.5 LTS](https://experienceleague.adobe.com/de/docs/experience-cloud-kcs/kbarticles/ka-30339).
 
 ## Abrufen zusätzlicher Hilfe
 
