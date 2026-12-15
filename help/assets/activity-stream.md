@@ -19,10 +19,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 9726b407559b16ed5babb52a385423a8037e773e
 workflow-type: tm+mt
-source-wordcount: '226'
-ht-degree: 87%
+source-wordcount: '227'
+ht-degree: 77%
 ---
 # Aktivitäts-Stream in der Timeline {#activity-stream-in-timeline}
 
@@ -39,7 +39,7 @@ Folgende Vorgänge werden im Aktivitäts-Stream protokolliert:
 * Ablehnen
 * Verschieben
 
-Die in der Timeline angezeigten Aktivitätsprotokolle werden aus dem Ordner `/var/audit/com.day.cq.dam/content/dam` in CRX abgerufen, in dem Protokolldateien gespeichert werden. Außerdem wird die Zeitleisten-Aktivität protokolliert, wenn neue Assets hochgeladen oder vorhandene Assets geändert und in [!DNL Experience Manager] über [Adobe Asset Link](https://helpx.adobe.com/de/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html) oder das [Experience Manager Desktop-Programm](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html?lang=de) gespeichert werden.
+Die in der Zeitleiste angezeigten Aktivitätsprotokolle werden aus dem Speicherort `/var/audit/com.day.cq.dam/content/dam` in Adobe CRX abgerufen, in dem Protokolldateien gespeichert werden. Außerdem wird die Zeitleisten-Aktivität protokolliert, wenn neue Assets hochgeladen oder vorhandene Assets geändert und in [!DNL Experience Manager] über [Adobe Asset Link](https://helpx.adobe.com/de/enterprise/admin-guide.html/enterprise/using/manage-assets-using-adobe-asset-link.ug.html) oder [Experience Manager Desktop-Programm](https://experienceleague.adobe.com/docs/experience-manager-desktop-app/using/release-notes.html?lang=de) eingecheckt werden.
 
 >[!NOTE]
 >

@@ -24,10 +24,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8f38dabfdc3c644afe8d445d9179addb557d3595
 workflow-type: tm+mt
-source-wordcount: '666'
-ht-degree: 98%
+source-wordcount: '663'
+ht-degree: 96%
 ---
 # Barrierefreiheit in [!DNL Dynamic Media] {#working-with-three-d-assets-dm}
 
@@ -43,7 +43,7 @@ Die von einzelnen Benutzeroberflächenelementen in [!DNL Dynamic Media] unterst�
 Mithilfe von `Tab` wird der Eingabefokus auf das nächste Element der Benutzeroberfläche in der Tabulatorreihenfolge weitergeschaltet. Durch die Verwendung von `Shift+Tab` wird der Eingabefokus wieder auf das vorherige Element der Benutzeroberfläche zurückgesetzt.
 Der Fokusdurchlauf folgt der natürlichen Position der Elemente der Benutzeroberfläche auf dem Bildschirm und bewegt sich in einer Reihenfolge von links nach rechts und dann von oben nach unten. Wenn in einem Feld ein Fehler auftritt, können Sie außerdem `Tab` drücken, um den Fokus darauf zu verschieben.
 * Möglichkeit, mit den Tasten `Spacebar` und `Enter` Standardelemente der Benutzeroberfläche zu aktivieren, z. B. Schaltflächen und Dropdown-Listen.
-* Möglichkeit, die Tastaturfokushervorhebung auf dem aktiven Element anzuzeigen. Das Benutzeroberflächenelement mit dem Eingabefokus hat eine visuelle Fokusanzeige als Rand erhalten.
+* Möglichkeit, die Tastaturfokushervorhebung auf dem aktiven Element anzuzeigen. Das Benutzeroberflächenelement mit dem Eingabefokus erhält eine visuelle Fokusanzeige als Rahmen um das Benutzeroberflächenelement.
 * Im Hotspot-Editor können Sie einige benutzerdefinierte Tastenkombinationen wie Pfeiltasten verwenden, um mit komplexen Elementen der Benutzeroberfläche zu interagieren und Hotspots neu zu positionieren.
 * Im interaktiven Video-Editor können Sie mit dem `Spacebar` ein Bild auswählen und es einem Segment hinzufügen. Darüber hinaus haben Sie die Möglichkeit, das ausgewählte Element mit der Taste `Backspace` aus der Registerkarte **[!UICONTROL Inhalt]** zu löschen. Drücken Sie nach Wunsch auch die Taste `Tab`, um zwischen interaktiven Elementen auf der Seite zu navigieren.
 * Im Editor für Bildzuschnitt/intelligenten Zuschnitt können Sie Folgendes ausführen:
@@ -64,7 +64,7 @@ Die Elemente der [!DNL Dynamic Media]-Benutzeroberfläche unterstützen Hilfstec
 
 ## Unterstützung der Tastaturbedienung in [!DNL Dynamic Media]-Viewern {#keyboard-accessibility-for-dm-viewers}
 
-Alle vordefinierten [!DNL Dynamic Media] Viewer-Komponenten unterstützen die Tastaturbedienung für Ihre Kundschaft.
+Alle standardmäßigen [!DNL Dynamic Media] Viewer-Komponenten unterstützen die Tastaturbedienung für Ihre Kundinnen und Kunden.
 
 Weitere Informationen finden Sie unter [Tastaturbedienung und Navigation](https://experienceleague.adobe.com/docs/dynamic-media-developer-resources/library/c-keyboard-accessibility.html?lang=de) im Dynamic Media-Viewer-Referenzhandbuch.
 
@@ -81,5 +81,5 @@ Weitere Informationen finden Sie unter [Video in Dynamic Media – Hinzufügen v
 
 >[!MORELIKETHIS]
 >
->* [Barrierefreiheit für Adobe-lösungen](https://www.adobe.com/de/accessibility.html)
+>* [Barrierefreiheit für Adobe-lösungen](https://www.adobe.com/accessibility.html)
 >* [Barrierefreiheit in [!DNL Experience Manager Assets]](/help/assets/accessibility.md)
