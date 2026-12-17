@@ -23,28 +23,28 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
+source-git-commit: 8f60367d2f7650f348733cf31f25add7e39a6362
 workflow-type: tm+mt
-source-wordcount: '3748'
-ht-degree: 86%
+source-wordcount: '3727'
+ht-degree: 79%
 ---
 # Konfigurieren des Veröffentlichungs-Setups von Dynamic Media für Bild-Server
 
-Die Setup-Optionen für Dynamic Media-Veröffentlichungen können nur konfiguriert werden, wenn Folgendes zutrifft:
+Die Optionen für die Veröffentlichungseinstellungen von Dynamic Media sind nur verfügbar, wenn Folgendes zutrifft:
 
 * Sie führen Dynamic Media im Scene7-Modus aus. Siehe [Aktivieren von Dynamic Media im Scene7-Modus](/help/assets/config-dms7.md#enabling-dynamic-media-in-scene-mode).
-* Sie haben eine *bestehende* **[!UICONTROL Dynamic Media-Konfiguration]** (in **[!UICONTROL Cloud Services]**) in Adobe Experience Manager. Weitere Informationen finden Sie unter [Erstellen einer Dynamic Media-Konfiguration in Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services).
+* Es gibt eine *vorhandene* **[!UICONTROL Dynamic Media-Konfiguration]** in **[!UICONTROL Cloud Services]** für Adobe Experience Manager. Weitere Informationen finden Sie unter [Erstellen einer Dynamic Media-Konfiguration in Cloud Services](/help/assets/config-dms7.md#configuring-dynamic-media-cloud-services).
 * Sie sind ein Experience Manager-Systemadministrator mit Administratorrechten.
 
-Das Veröffentlichungs-Setup von Dynamic Media ist für erfahrene Website-Entwickelnde und Programmierende gedacht. Adobe Dynamic Media empfiehlt, dass Benutzende, die die Veröffentlichungseinstellungen ändern, mit Adobe Dynamic Media, HTTP-Protokollstandards und -Konventionen und grundlegender Bildbearbeitungstechnologie vertraut sind.
+Website-Entwickler und Programmierer sollten die Veröffentlichungseinstellungen von Dynamic Media verwenden. Adobe Dynamic Media empfiehlt, dass Benutzende, die die Veröffentlichungseinstellungen ändern, mit Adobe Dynamic Media, HTTP-Protokollstandards und -Konventionen und grundlegender Bildbearbeitungstechnologie vertraut sind.
 
 Auf der Seite „Veröffentlichungseinstellungen von Dynamic Media“ werden Standardeinstellungen festgelegt, die festlegen, wie Assets von Adobe Dynamic Media-Servern für Websites oder Programme bereitgestellt werden. Wenn keine Einstellung festgelegt ist, stellt der Adobe Dynamic Media-Server ein Asset gemäß einer Standardeinstellung bereit, die auf der Seite „Veröffentlichungseinstellungen von Dynamic Media“ konfiguriert wurde.
 
-Informationen zu weiteren optionalen Konfigurationsaufgaben finden Sie unter [Optional – Einrichtung und Konfiguration der Scene7-Modus-Einstellungen von Dynamic Media](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings).
+Weitere Informationen zu Konfigurationsaufgaben finden Sie unter [Optional - Einrichtung und Konfiguration der Scene7-Modus-Einstellungen von Dynamic Media](/help/assets/config-dms7.md#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings).
 
 >[!NOTE]
 >
->Sie möchten ein Upgrade von Dynamic Media Classic auf Dynamic Media auf Adobe Experience Manager durchführen? Die Seite [Allgemeine Einstellungen](/help/assets/dm-general-settings.md) und die Seite zu Veröffentlichungseinstellungen in Dynamic Media werden vorab mit den Werten ausgefüllt, die von Ihrem Dynamic Media Classic-Konto übernommen werden. Die Ausnahmen sind alle Werte, die im Bereich **[!UICONTROL Standardmäßige Upload-Optionen]** auf der Seite „Allgemeine Einstellungen“ angezeigt werden. Diese Werte befinden sich bereits in Experience Manager. Alle Änderungen, die Sie unter **[!UICONTROL Standardmäßige Upload-Optionen]** auf einer der fünf Registerkarten in der Experience Manager-Benutzeroberfläche vornehmen, werden in Dynamic Media, nicht jedoch in Dynamic Media Classic angezeigt. Alle anderen Einstellungen und Werte auf der Seite [Allgemeine Einstellungen](/help/assets/dm-general-settings.md) und der Seite „Veröffentlichungseinstellungen“ werden von Dynamic Media Classic und Dynamic Media in Experience Manager verwaltet.
+>Sie möchten ein Upgrade von Dynamic Media Classic auf Dynamic Media auf Adobe Experience Manager durchführen? Die Seite [Allgemeine Einstellungen](/help/assets/dm-general-settings.md) und die Seite zu Veröffentlichungseinstellungen in Dynamic Media werden vorab mit den Werten ausgefüllt, die von Ihrem Dynamic Media Classic-Konto übernommen werden. Die Ausnahmen sind alle Werte, die im Bereich **[!UICONTROL Standardmäßige Upload-Optionen]** auf der Seite „Allgemeine Einstellungen“ angezeigt werden. Diese Werte befinden sich bereits in Experience Manager. Änderungen, die Sie unter **[!UICONTROL Standard-Uploadoptionen]** auf den fünf Experience Manager-Registerkarten vornehmen, werden in Dynamic Media, nicht in Dynamic Media Classic übernommen. Alle anderen Einstellungen und Werte auf der Seite [Allgemeine Einstellungen](/help/assets/dm-general-settings.md) und der Seite „Veröffentlichungseinstellungen“ werden von Dynamic Media Classic und Dynamic Media in Experience Manager verwaltet.
 
 **So konfigurieren Sie den Dynamic Media Publish Setup Image Server:**
 
@@ -158,7 +158,7 @@ Siehe auch den Parameter [IccRenderIntent](https://experienceleague.adobe.com/de
 
 ## Testen von Assets vor der Veröffentlichung {#test-assets-before-making-public}
 
-Mit Secure Testing können Sie eine sichere Testumgebung definieren und eine robuste B2B-Lösung erstellen, die auf einem konfigurierbaren Satz von IP-Adressen und IP-Adressbereichen basiert. Mit dieser Funktion können Sie Ihre Adobe Dynamic Media-Bereitstellungen mit der Architektur Ihres Content-Management- und Business-Systems abgleichen.
+Mit Secure Testing können Sie eine sichere Testumgebung definieren und eine stabile Business-to-Business-Lösung erstellen, die auf einem konfigurierbaren Satz von IP-Adressen und Bereichen basiert. Mit dieser Funktion können Sie Ihre Adobe Dynamic Media-Bereitstellungen mit der Architektur Ihres Content-Management- und Business-Systems abgleichen.
 
 Mit Secure Testing können Sie eine Vorschau der Staging-Version der Website mit unveröffentlichten Inhalten anzeigen.
 
@@ -166,7 +166,7 @@ Aus den folgenden Gründen sollten Sie bei Bedarf eine Staging-Umgebung erstelle
 
 * Vorschau von Websites vor dem öffentlichen Start (Staging-Website).
 * Bereitstellen von Assets, die eingeschränkten Zugriff erfordern, wie z. B. E-Kataloge, die Preise in einer B2B-Web-Anwendung anzeigen.
-* Verwenden von Assets hinter einer Firewall als Teil eines Produktinformations-Management-Systems, einer Kundendienstanwendung, einer Schulungs-Website usw.
+* Verwenden Sie Assets hinter einer Firewall als Teil eines Produktinformations-Management-Systems, einer Kundendienstanwendung, einer Schulungs-Site oder ähnlicher Systeme.
 
 >[!NOTE]
 >
@@ -174,9 +174,9 @@ Aus den folgenden Gründen sollten Sie bei Bedarf eine Staging-Umgebung erstelle
 
 ### Funktionsweise von Secure Testing {#how-test-assets-works}
 
-Die meisten Unternehmen betreiben ihren Internetzugang hinter einer Firewall. Der Zugang zum Internet ist über bestimmte Routen und in der Regel über eine begrenzte Anzahl öffentlicher IP-Adressen möglich.
+Die meisten Unternehmen schützen ihre Internet-Netzwerke mit einer Firewall. Der Zugang zum Internet ist über bestimmte Routen und in der Regel über eine begrenzte Anzahl öffentlicher IP-Adressen möglich.
 
-Über Ihr Unternehmensnetzwerk können Sie mithilfe von Websites wie [https://www.whatismyip.com](https://www.whatismyip.com/de/) Ihre IP-Adresse in Erfahrung bringen oder Sie fordern diese Information einfach von Ihrem IT-Unternehmen an.
+Über Ihr Unternehmensnetzwerk können Sie mithilfe von Websites wie [https://www.whatismyip.com](https://www.whatismyip.com/de/) Ihre öffentliche IP-Adresse ermitteln oder diese Informationen von Ihrer IT-Organisation anfordern.
 
 Mit Secure Testing richtet Adobe Dynamic Media einen dedizierten Image-Server für Staging-Umgebungen oder interne Programme ein. Bei jeder Anfrage an diesen Server wird die ursprüngliche IP-Adresse überprüft. Wenn die eingehende Anfrage nicht in der Liste genehmigter IP-Adressen enthalten ist, erfolgt die Antwort mit einer Fehlermeldung. Firmenadmins, die für Adobe Dynamic Media zuständig sind, konfigurieren die Liste der genehmigten IP-Adressen für die Secure Testing-Umgebung der Firma.
 
@@ -193,7 +193,7 @@ Secure Testing-Services unterstützen derzeit die folgenden Asset-Typen und -Fun
 * Bilder.
 * Vignetten (Render Server-Anfragen).
 * Kundinnen und Kunden müssen explizit Rendering-Server-Support anfordern, der verfügbar ist.
-* Sets, einschließlich Bildsets, eCatalog, Render-Sets und Mediensets.
+* Sets, einschließlich Bild-, E-Katalog-, Render- und Mediensets.
 * Standardmäßige Adobe Dynamic Media-Rich-Media-Viewer.
 * Adobe Dynamic Media OnDemand JSP-Seiten.
 * Statische Inhalte wie PDF-Dateien und progressiv bereitgestellte Videos.
@@ -205,11 +205,11 @@ Die folgenden Asset-Typen und -Funktionen werden derzeit nicht unterstützt:
 * Adobe Dynamic Media Classic-Info- oder E-Katalog-Suche
 * RTMP-Video-Streaming
 * Web-to-Print
-* UGC-Services (benutzergenerierte Inhalte)
+* UGC-Dienste (nutzergenerierte Inhalte)
 
   >[!IMPORTANT]
   >
-  >Ab dem 1. Mai 2023 stehen UGC-Assets in Dynamic Media bis zu 60 Tage ab dem Datum des Uploads zur Verfügung. Nach 60 Tagen werden die Assets entfernt.
+  >Ab dem 1. Mai 2023 steht UGC Assets in Dynamic Media 60 Tage ab dem Datum des Uploads zur Verwendung bereit. Nach 60 Tagen werden die Assets entfernt.
 
   >[!NOTE]
   >
@@ -238,7 +238,7 @@ Gehen Sie wie folgt vor, um sicherzustellen, dass der Secure Testing-Service erw
    * Um weitere IP-Adressen hinzuzufügen, wiederholen Sie die drei vorherigen Schritte.
    * Fahren Sie mit dem nächsten Schritt fort.
 
-1. Klicken Sie in der rechten oberen Ecke der Seite „Image-Server“ auf **[!UICONTROL Speichern]**.
+1. Klicken Sie oben rechts auf der Seite „Image-Server“ auf **[!UICONTROL Speichern]**.
 1. Laden Sie die gewünschten Bilder in Ihr Adobe Dynamic Media-Konto hoch.
 
 <!--    See [Upload files](uploading-files.md#uploading_files). -->
@@ -247,7 +247,7 @@ Gehen Sie wie folgt vor, um sicherzustellen, dass der Secure Testing-Service erw
 
 <!--    See [Publish files](publishing-files.md#publishing_files). -->
 
-1. Bestimmen Sie den Namen Ihres Secure Testing-Services, indem Sie zu **[!UICONTROL Tools]** > **[!UICONTROL Assets]** > **[!UICONTROL Allgemeine Dynamic Media-Einstellungen]** gehen.
+1. Bestimmen Sie den Namen Ihres Secure Testing-Services, indem Sie zu **[!UICONTROL Tools]** > **[!UICONTROL Assets]** > **[!UICONTROL Allgemeine Dynamic Media-Einstellungen]** wechseln.
 1. Suchen Sie auf der Seite **[!UICONTROL Server]** den Server-Namen rechts neben **[!UICONTROL Veröffentlichungs-Server-Name]**.
 
 Wenden Sie sich an Adobe Care, wenn der Servername fehlt oder die URL zum Server nicht funktioniert.
@@ -265,11 +265,11 @@ Führen Sie die folgenden Tests durch:
 
 1. Überprüfen Sie, ob Assets in Ihrem Unternehmensnetzwerk sichtbar sind.
 
-   Innerhalb des Unternehmensnetzwerks, das durch den zuvor definierten IP-Adressbereich identifiziert wurde, zeigt die Staging-Version der Website alle Bilder an, unabhängig davon, ob sie zur Veröffentlichung markiert wurden oder nicht. Daher können Sie hier Tests durchführen, ohne Bilder versehentlich vor der Genehmigung der Vorschau oder dem Produktstart verfügbar zu machen.
+   Innerhalb des Unternehmensnetzwerks, das durch den zuvor definierten IP-Adressbereich identifiziert wurde, zeigt die Staging-Version der Website alle Bilder an, unabhängig davon, ob sie zur Veröffentlichung markiert wurden oder nicht. Daher können Sie Tests durchführen, ohne Bilder versehentlich vor der Genehmigung der Vorschau oder dem Produktstart verfügbar zu machen.
 
    Vergewissern Sie sich, dass die öffentliche Version Ihrer Site veröffentlichte Assets anzeigt, wie Sie es bereits von Adobe Dynamic Media gewohnt sind.
 
-1. Vergewissern Sie sich von außerhalb Ihres Unternehmensnetzwerks, dass nicht veröffentlichte (d. h. nicht zur Veröffentlichung markierte) Assets vor dem Zugriff Dritter geschützt sind.
+1. Stellen Sie von außerhalb Ihres Unternehmensnetzwerks sicher, dass nicht veröffentlichte (d. h. nicht zur Veröffentlichung markierte) Assets vor dem Zugriff Dritter geschützt sind.
 
    Greifen Sie dazu von außerhalb auf Ihr Netzwerk zu (z. B. von Ihrem privaten Computer oder über eine 4G/5G-Verbindung) und überzeugen Sie sich davon, dass in der öffentlichen Version der Site alle veröffentlichten Assets, aber keine unveröffentlichten Inhalte angezeigt werden.
 
