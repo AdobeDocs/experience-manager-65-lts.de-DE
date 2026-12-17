@@ -31,7 +31,7 @@ ht-degree: 46%
 
 Beim Hotlinking wird der HTML-Code von einer Drittanbieter-Website verwendet, um ein Bild von Ihrer Website anzuzeigen. Die Bandbreite wird bei jeder Bildanforderung beansprucht, da der Browser des Besuchers direkt von Ihrem Server darauf zugreift. Der Hotlink-*Schutz* ist eine Methode, um zu verhindern, dass andere Websites direkte Links auf Bilder, CSS oder JavaScript auf Ihren Webseiten erstellen. Diese Konfiguration hilft, die unnötige Bandbreitennutzung unter Ihrem Dynamic Media-Konto zu reduzieren.
 
-[Der Experience Manager-Kunden-Support](https://experienceleague.adobe.com/?support-solution=Experience+Manager&support-tab=home&lang=de#support) kann einen Filter für Verweise auf CDN-Ebene (Content Delivery Network) konfigurieren, sodass Dynamic Media-Inhalte nur für Websites übermittelt werden, die auf der Liste der zulässigen Websites für die Domain stehen.
+[Der Experience Manager-Kunden-Support](https://experienceleague.adobe.com/de?support-solution=Experience+Manager&support-tab=home&lang=de#support) kann einen Filter für Verweise auf CDN-Ebene (Content Delivery Network) konfigurieren, sodass Dynamic Media-Inhalte nur für Websites übermittelt werden, die auf der Liste der zulässigen Websites für die Domain stehen.
 
 >[!NOTE]
 >
