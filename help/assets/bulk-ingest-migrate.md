@@ -23,10 +23,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: dd1d037184843dabe9259faf18ece6c02cab80ea
 workflow-type: tm+mt
-source-wordcount: '422'
-ht-degree: 100%
+source-wordcount: '420'
+ht-degree: 90%
 ---
 # Installieren von Feature Pack 18912 für die Massenmigration von Assets{#installing-feature-pack-for-bulk-asset-migration}
 
@@ -47,8 +47,8 @@ Siehe auch [Konfigurieren von Dynamic Media – Scene7-Modus](/help/assets/conf
 **Gehen Sie zur Installation von Feature Pack 18912 für die Massenmigration von Assets wie folgt vor:**
 
 1. Navigieren Sie in Ihrer Experience Manager-Instanz zu **[!UICONTROL Tools]** > **[!UICONTROL Sicherheit]** > **[!UICONTROL Benutzer]** und wählen Sie **[!UICONTROL Benutzer erstellen]** aus. Dieser Dienstbenutzer benötigt *Lese-/Schreibberechtigungen* für `/content/dam.`
-1. Geben Sie in den Feldern **[!UICONTROL ID]** und **[!UICONTROL Kennwort]** einen Benutzernamen und ein Kennwort ein, z. B. **FTP-Benutzer**. Dieser Name wird in der Timeline als der Benutzer angezeigt, der das Asset erstellt hat. Wenn ein Asset über FTP hochgeladen wird, gilt es als erstellt, sobald es auf den FTP-Server hochgeladen und in Experience Manager gepusht wurde.
-1. Kontaktieren Sie den [Kunden-Support von Adobe für Experience Manager](https://experienceleague.adobe.com/de?support-solution=General&lang=de#support), um den Download von Feature Pack 18912 anzufordern. Sie benötigen möglicherweise die folgenden Informationen, wenn Sie sich an den Support wenden:
+1. Geben Sie in die Felder **[!UICONTROL ID]** und **[!UICONTROL Kennwort]** einen Benutzernamen und ein Kennwort ein, z. B. **ftp-user**. Dieser Name wird in der Timeline als der Benutzer angezeigt, der das Asset erstellt hat. Wenn ein Asset über FTP hochgeladen wird, gilt es als erstellt, sobald es auf den FTP-Server hochgeladen und in Experience Manager gepusht wurde.
+1. Kontaktieren Sie den [Kunden-Support von Adobe für Experience Manager](https://experienceleague.adobe.com/de?support-solution=General&lang=de#support), um den Download von Feature Pack 18912 anzufordern. Sie benötigen die folgenden Informationen, wenn Sie sich an den Support wenden:
 
    * Server-IP-Adresse für die Autoreninstanz einschließlich der Port-Nummer (standardmäßig 4502).
    * Benutzername und Kennwort des Experience Manager-Service-Benutzers aus dem vorherigen Schritt.
