@@ -21,19 +21,19 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 043ddf3fcf54e756bc8985543861619c0ef1a885
 workflow-type: tm+mt
 source-wordcount: '1079'
-ht-degree: 97%
+ht-degree: 79%
 ---
-# Fehlerbehebung für Smart-Tags hinsichtlich OAuth-Anmeldedaten {#oauth-config}
+# Fehlerbehebung bei Smart-Tags für OAuth-Anmeldeinformationen {#oauth-config}
 
-Eine offene Autorisierungskonfiguration ist erforderlich, um die Zustimmung dafür zu erhalten, dass die Anwendung [!DNL Adobe Experience Manager] auf sichere Weise mit Smart Content Services interagiert.
+Es ist eine Konfiguration für die offene Autorisierung erforderlich, um der Anwendung [!DNL Adobe Experience Manager] die Zustimmung zur sicheren Interaktion mit Smart Content Services zu erteilen.
 
 >[!NOTE]
 >
 > Sie können seit Juni 2024 keine neuen JWT-Anmeldedaten mehr erstellen. Von nun an werden nur noch OAuth-Anmeldedaten erstellt.
-> Die JWT-Integration bleibt nur für bestehende AMS- und On-Premise-Benutzende noch bis Januar 2025 im Betrieb.
+> Die JWT-Integration funktioniert nur für bestehende AMS (Adobe Managed Services)- und On-Premise-Benutzende bis Januar 2025.
 
 ## OAuth-Konfiguration für die neuen AMS-Benutzenden {#oauth-config-existing-ams-users}
 
@@ -45,22 +45,22 @@ Informationen zur Konfiguration von OAuth-Diensten für neue Benutzende finden S
 
 ## OAuth-Konfiguration für die vorhandenen AMS-Benutzenden {#oauth-config-new-ams-users}
 
-Bevor Sie einen der Schritte in dieser Methode durchführen, müssen Sie Folgendes implementieren:
+Bevor Sie einen der Schritte in diesem Verfahren ausführen, müssen Sie Folgendes implementieren:
 
 ### Voraussetzungen {#prereqs-config-oauth-onprem}
 
 Eine OAuth-Konfiguration erfordert die folgenden Voraussetzungen:
 
-* Erstellen Sie in der [Developer Console](https://developer.adobe.com/console/user/servicesandapis) eine neue OAuth-Integration. Verwenden Sie die Eigenschaften `ClientID`, `ClientSecret`, `OrgID` und andere in den folgenden Schritten:
-* Die folgenden Dateien befinden sich unter diesem Pfad `/apps/system/config in crx/de`:
+* Erstellen Sie in der [Developer Console](https://developer.adobe.com/console/user/servicesandapis) eine neue OAuth-Integration. Verwenden Sie die Eigenschaften `ClientID`, `ClientSecret`, `OrgID` und andere in den folgenden Schritten.
+* Die folgenden Dateien befinden sich unter diesem Pfad `/apps/system/config` in `crx/de`:
   * `com.**adobe**.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config`
   * `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config`
 
-### OAuth-Konfiguration für die vorhandenen AMS- und On-Premise-Benutzenden {#steps-config-oauth-onprem}
+### OAuth-Konfiguration für bestehende AMS- und On-Premise-Benutzer {#steps-config-oauth-onprem}
 
-Die folgenden Schritte können von den Systemadmins ausgeführt werden. AMS-Kundschaft kann sich an den Adobe-Support wenden oder ein Support-Ticket einreichen, indem der [Support-Prozess](https://experienceleague.adobe.com/de?lang=de&support-tab=home#support) befolgt wird.
+Der Systemadministrator bzw. die Systemadministratorin kann die folgenden Schritte ausführen. AMS-Kunden wenden sich an den Adobe-Support-Mitarbeiter oder senden ein Support-Ticket nach dem [Support-Prozess](https://experienceleague.adobe.com/de?lang=de&support-tab=home#support).
 
-1. Fügen Sie in `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config` die folgenden Eigenschaften hinzu oder aktualisieren Sie sie:
+1. Folgende Eigenschaften in `com.adobe.granite.auth.oauth.accesstoken.provider.<randomnumbers>.config` hinzufügen oder aktualisieren:
 
    * `auth.token.provider.authorization.grants="client_credentials"`
    * `auth.token.provider.orgId="<OrgID>"`
@@ -71,7 +71,7 @@ Die folgenden Schritte können von den Systemadmins ausgeführt werden. AMS-Kund
    * Ändern Sie die Angabe für `auth.access.token.request` in `"https://ims-na1.adobelogin.com/ims/token/v3"`.
 1. Benennen Sie die Datei in `com.adobe.granite.auth.oauth.accesstoken.provider-<randomnumber>.config` um.
 1. Führen Sie in `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl.<randomnumber>.config` die folgenden Schritte aus:
-   * Aktualisieren Sie die Eigenschaft „auth.ims.client.secret“ mit dem Client-Geheimnis aus der neuen OAuth-Integration.
+   * Aktualisieren Sie die Eigenschaft `auth.ims.client.secret` mit dem Client-Geheimnis aus der neuen OAuth-Integration.
    * Benennen Sie die Datei in `com.adobe.granite.auth.ims.impl.IMSAccessTokenRequestCustomizerImpl-<randomnumber>.config` um.
 1. Speichern Sie alle Änderungen in der Entwicklungskonsole des Content-Repositorys, z. B. CRXDE.
 <!--
@@ -152,7 +152,7 @@ Ein öffentliches Zertifikat ermöglicht Ihnen die Authentifizierung Ihres Profi
 
 Um die Smart Content Service-APIs zu verwenden, erstellen Sie eine Integration in der Adobe Developer Console, um den [!UICONTROL API-Schlüssel] (der im Feld [!UICONTROL CLIENT-ID] der Adobe Developer Console-Integration generiert wird), die [!UICONTROL ID DES TECHNISCHEN KONTOS], die [!UICONTROL ORGANISATIONS-ID] und das [!UICONTROL CLIENT-GEHEIMNIS] für die [!UICONTROL Smart-Tagging-Service-Einstellungen für Assets] der Cloud-Konfiguration in [!DNL Experience Manager].
 
-1. Rufen Sie [https://developer.adobe.com/console/](https://developer.adobe.com/console/) in einem Browser auf. Wählen Sie das entsprechende Konto aus und vergewissern Sie sich, dass die zugehörige Organisationsrolle „Systemadministrator“ ist.
+1. Rufen Sie [https://developer.adobe.com/console/](https://developer.adobe.com/console/) in einem Browser auf. Select verwendet das entsprechende Konto und stellt sicher, dass die zugehörige Organisationsrolle „Systemadministrator“ ist.
 
 1. Erstellen Sie ein Projekt mit einem beliebigen Namen. Klicken Sie auf **[!UICONTROL API hinzufügen]**.
 
@@ -162,7 +162,7 @@ Um die Smart Content Service-APIs zu verwenden, erstellen Sie eine Integration i
 
 1. Fügen Sie nach Bedarf den **[!UICONTROL Berechtigungsnamen]** hinzu oder ändern Sie ihn. Klicken Sie auf **[!UICONTROL Weiter]**.
 
-1. Wählen Sie das Produktprofil **[!UICONTROL Smart Content Services]** aus. Klicken Sie auf **[!UICONTROL Konfigurierte API speichern]**. Die OAuth-API wird unter den verbundenen Anmeldedaten für die weitere Verwendung hinzugefügt. Sie können daraus den [!UICONTROL API-Schlüssel (Client-ID)] kopieren oder das [!UICONTROL Zugriffs-Token generieren].
+1. Wählen Sie das Produktprofil **[!UICONTROL Smart Content Services]** aus. Klicken Sie auf **[!UICONTROL Konfigurierte API speichern]**. Die OAuth-API wird unter den verbundenen Anmeldeinformationen hinzugefügt, um sie weiter zu verwenden. Sie können daraus den [!UICONTROL API-Schlüssel (Client-ID)] kopieren oder das [!UICONTROL Zugriffs-Token generieren].
 <!--
 1. On the **[!UICONTROL Select product profiles]** page, select **[!UICONTROL Smart Content Services]**. Click **[!UICONTROL Save configured API]**.
 
@@ -181,7 +181,7 @@ Um die Smart Content Service-APIs zu verwenden, erstellen Sie eine Integration i
 
 Verwenden Sie zum Konfigurieren der Integration die Werte der Felder [!UICONTROL ID DES TECHNISCHEN KONTOS], [!UICONTROL ORGANISATIONS-ID], [!UICONTROL CLIENT-GEHEIMNIS] und [!UICONTROL CLIENT-ID] aus der Adobe Developer Console-Integration. Das Erstellen einer Smart-Tags-Cloud-Konfiguration ermöglicht die Authentifizierung von API-Anfragen aus der [!DNL Experience Manager]-Bereitstellung.
 
-1. Gehen Sie in [!DNL Experience Manager] zu **[!UICONTROL Tools]** > **[!UICONTROL Cloud Service]** > **[!UICONTROL Ältere Cloud-Services]**, um die [!UICONTROL Cloud Services]-Konsole zu öffnen.
+1. Navigieren Sie in [!DNL Experience Manager] zu **[!UICONTROL Tools]** > **[!UICONTROL Cloud-Services]** > **[!UICONTROL Legacy-Cloud-Services]**, um die [!UICONTROL Cloud-Services]-Konsole zu öffnen.
 
 1. Öffnen Sie unter **[!UICONTROL Smart-Tags für Assets]** die oben erstellte Konfiguration. Klicken Sie auf der Seite „Diensteinstellungen“ auf **[!UICONTROL Bearbeiten]**.
 

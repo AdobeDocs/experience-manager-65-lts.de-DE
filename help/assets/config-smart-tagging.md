@@ -1,5 +1,5 @@
 ---
-title: Konfigurieren des Asset-Tagging mit dem Smart Content Service
+title: Konfigurieren des Asset-Taggings mit dem Smart Content Service
 description: Erfahren Sie, wie Sie in [!DNL Adobe Experience Manager] Smart-Tagging und optimierte Smart-Tags mit dem Smart Content Service konfigurieren.
 role: Admin
 feature: Tagging,Smart Tags
@@ -21,14 +21,14 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: a3bdd3b19b52aa53927e40d5211de434f3cb970b
 workflow-type: tm+mt
-source-wordcount: '1992'
-ht-degree: 96%
+source-wordcount: '1978'
+ht-degree: 82%
 ---
 # Vorbereiten von [!DNL Assets] für Smart-Tagging {#configure-asset-tagging-using-the-smart-content-service}
 
-Bevor Sie mit dem Tagging Ihrer Assets per Smart Content Services beginnen können, integrieren Sie [!DNL Experience Manager Assets] in die Adobe Developer Console, um den Smart-Service von [!DNL Adobe AI] zu nutzen. Nach der Konfiguration trainieren Sie den Service mit einigen Bildern und einem Tag.
+Bevor Sie mit dem Tagging Ihrer Assets per Smart Content Services beginnen können, integrieren Sie [!DNL Experience Manager Assets] mit der Adobe Developer Console, um den Smart Service von [!DNL Adobe AI] zu nutzen. Nach der Konfiguration trainieren Sie den Service mit einigen Bildern und einem Tag.
 Bevor Sie den Smart Content Service verwenden, führen Sie Folgendes aus:
 
 * [Integrieren Sie ihn mit der Adobe Developer Console](#integrate-adobe-io).
@@ -37,7 +37,7 @@ Bevor Sie den Smart Content Service verwenden, führen Sie Folgendes aus:
 
 >[!IMPORTANT]
 >
->Informationen zur [&#x200B; von Smart-Tags in AEM 6.5 finden Sie &#x200B;](https://experienceleague.adobe.com/de/docs/experience-manager-65/content/assets/administer/config-smart-tagging) „Vorbereiten von Assets für Smart Tagging“.
+>Informationen zur Konfiguration von Smart-Tags in AEM 6.5 finden Sie unter [Vorbereiten von Assets für Smart-Tagging](https://experienceleague.adobe.com/de/docs/experience-manager-65/content/assets/administer/config-smart-tagging).
 
 **Neue Benutzende**
 
@@ -45,11 +45,11 @@ Smart Content Services ist für neue On-Premise-Benutzende von [!DNL Experience 
 
 **Vorhandene Benutzende**
 
-Vorhandene On-Premise-Benutzende, die diese Funktion bereits aktiviert haben, können Smart Content Services weiterhin nutzen.
+Bestehende On-Premise-Benutzende, für die diese Funktion bereits aktiviert ist, können Smart Content Services weiterhin verwenden.
 
-## Integrieren mit der Adobe Developer Console {#integrate-adobe-io}
+## Integration mit Adobe Developer Console {#integrate-adobe-io}
 
-Bei der Integration mit der Adobe Developer Console authentifiziert der [!DNL Experience Manager]-Server Ihre Service-Anmeldedaten beim Adobe Developer Console-Gateway, bevor er Ihre Anfrage an den Smart Content Service weiterleitet. Zur Integration benötigen Sie ein Adobe ID-Konto mit Administratorrechten für die für Ihr Unternehmen erworbene und aktivierte Smart Content Service-Lizenz.
+Bei der Integration mit der Adobe Developer Console authentifiziert der [!DNL Experience Manager]-Server Ihre Service-Anmeldedaten beim Adobe Developer Console-Gateway, bevor er Ihre Anfrage an den Smart Content Service weiterleitet. Zur Integration benötigen Sie ein Adobe ID-Konto mit Administratorrechten für die Organisation sowie eine für Ihre Organisation erworbene und aktivierte Smart Content Service-Lizenz.
 
 Gehen Sie wie folgt vor, um den Smart Content Service zu konfigurieren:
 
@@ -86,7 +86,7 @@ Weitere Informationen zu dieser Konfiguration finden Sie in der Dokumentation zu
 
 1. Wählen Sie auf der Seite **[!UICONTROL Produktprofile auswählen]** die Option **[!UICONTROL Smart Content Services]** aus. Klicken Sie auf **[!UICONTROL Konfigurierte API speichern]**.
 
-   Auf einer Seite werden weitere Informationen zur Konfiguration angezeigt. Lassen Sie diese Seite geöffnet, um diese Werte zu kopieren und in den [!UICONTROL Einstellungen des Smart-Tagging-Service für Assets] in der Cloud-Konfiguration in [!DNL Experience Manager] zuzufügen, um Smart Tags zu konfigurieren.
+   Auf einer Seite werden weitere Informationen zur Konfiguration angezeigt. Lassen Sie diese Seite geöffnet, um diese Werte zu kopieren und zur Cloud-Konfiguration des [!UICONTROL Assets Smart Tagging Service Settings] in [!DNL Experience Manager] hinzuzufügen, um Smart Tags zu konfigurieren.
 
    ![OAuth-Anmeldedaten in der Developer Console](assets/ims-configuration-developer-console.png)
 
@@ -114,7 +114,7 @@ Sie müssen die Konfiguration des technischen IMS-Kontos mithilfe der folgenden 
 
 1. Wählen Sie die von Ihnen erstellte Konfiguration aus und klicken Sie auf **[!UICONTROL Konsistenz prüfen]**.
 
-1. Bestätigen Sie das Dialogfeld „Konsistenz prüfen“ und klicken Sie auf „Schließen“, sobald die Konfiguration im konsistenten Status ist.
+1. Bestätigen Sie das Dialogfeld Konsistenzprüfung, und klicken Sie auf Schließen , sobald die Konfiguration in gutem Zustand ist.
 
 ### Erstellen einer neuen Konfiguration {#configure-smart-content-service}
 
@@ -159,7 +159,7 @@ Nachdem Sie die Konfiguration abgeschlossen haben, können Sie die Konfiguration
 
 1. Klicken Sie auf `validateConfigs()`. Klicken Sie im Dialogfeld **[!UICONTROL Konfigurationen prüfen]** auf **[!UICONTROL Aufrufen]**.
 
-Das Überprüfungsergebnis wird im selben Dialogfeld angezeigt.
+Die Validierungsergebnisse werden im selben Dialogfeld angezeigt.
 
 ### Aktivieren der Smart-Tagging-Funktion im Workflow [!UICONTROL DAM Update Asset] (optional) {#enable-smart-tagging-in-the-update-asset-workflow-optional}
 
@@ -173,7 +173,7 @@ Das Überprüfungsergebnis wird im selben Dialogfeld angezeigt.
 
    ![Schritt des Hinzufügens von Smart-Tag-Assets nach dem Schritt des Verarbeitens von Miniaturansichten im Workflow „DAM-Update-Asset“](assets/smart-tag-in-dam-update-asset-workflow.png)
 
-1. Öffnen Sie die Eigenschaften des Schritts, um die Details zu ändern. Stellen Sie unter **[!UICONTROL Erweiterte Einstellungen]** sicher, dass die Option **[!UICONTROL Handler-Erweiterung]** ausgewählt ist.
+1. Um die Details zu ändern, öffnen Sie die Eigenschaften des Schritts. Stellen Sie unter **[!UICONTROL Erweiterte Einstellungen]** sicher, dass die Option **[!UICONTROL Handler-Erweiterung]** ausgewählt ist.
 
    ![Konfigurieren des Workflows „DAM-Update-Asset“ und Hinzufügen des Schritts „;Smart-Tag“](assets/smart-tag-step-properties-workflow1.png)
 
@@ -191,7 +191,7 @@ Das Überprüfungsergebnis wird im selben Dialogfeld angezeigt.
 
 Damit der Smart Content Service die Taxonomie Ihres Unternehmens erkennen kann, sollten Sie den Dienst auf einen Asset-Satz ausführen, der bereits für Ihr Unternehmen relevante Tags enthält. Damit Sie Ihre Markenbilder effektiv mit Tags versehen können, müssen die zum Trainieren des Smart Content Service verwendeten Bilder bestimmten Richtlinien entsprechen. Nach dem Training kann der Dienst dieselbe Taxonomie auf einen ähnlichen Satz von Assets anwenden.
 
-Sie können den Dienst mehrmals trainieren, um die Fähigkeit zu verbessern, relevante Tags anzuwenden. Führen Sie nach jedem Trainings-Zyklus einen Tagging-Workflow aus und überprüfen Sie, ob Ihre Assets mit den richtigen Tags versehen sind.
+Um die Anwendung relevanter Tags zu verbessern, können Sie den Service mehrmals trainieren. Führen Sie nach jedem Trainings-Zyklus einen Tagging-Workflow aus und überprüfen Sie, ob Ihre Assets mit den richtigen Tags versehen sind.
 
 Sie können den Smart Content Service regelmäßig oder bei Bedarf trainieren.
 
@@ -201,17 +201,17 @@ Sie können den Smart Content Service regelmäßig oder bei Bedarf trainieren.
 
 ### Richtlinien für das Training {#guidelines-for-training}
 
-Für optimale Ergebnisse sollten Bilder im Trainingssatz folgende Richtlinien einhalten:
+Um optimale Ergebnisse zu erzielen, sollten Bilder in Ihrem Trainings-Set den folgenden Richtlinien entsprechen:
 
 **Menge und Größe:** Mindestens 30 Bilder pro Tag. Mindestens 500 Pixel auf der längeren Seite.
 
 **Kohärenz**: Bilder, die für ein bestimmtes Tag verwendet werden, sind optisch ähnlich.
 
-So ist es beispielsweise nicht empfehlenswert, all diese Bilder mit dem Tag `my-party` zu versehen (zu Trainings-Zwecken), da sie einander visuell nicht ähnlich sind.
+Es wird beispielsweise nicht empfohlen, alle diese Bilder als `my-gathering` zu kennzeichnen (zum Trainieren), da sie visuell nicht konsistent sind.
 
 ![Veranschaulichende Bilder als Beispiele für die Richtlinien für das Training](/help/assets/assets/do-not-localize/coherence.png)
 
-**Abdeckung:** Bei den Trainings-Bildern muss eine ausreichende Vielfalt vorhanden sein. Der Grundgedanke ist, einige Beispiele bereitzustellen, die jedoch verhältnismäßig vielfältig sind, sodass Experience Manager lernt, sich auf die richtigen Dinge zu konzentrieren. Wenn Sie dasselbe Tag auf visuell unähnliche Bilder anwenden, schließen Sie mindestens fünf Beispiele für jeden Typ ein.
+**Abdeckung**: Bei den Trainings-Bildern muss eine ausreichende Vielfalt vorhanden sein. Ziel ist es, einige Beispiele bereitzustellen, die jedoch verhältnismäßig vielfältig sind, sodass Experience Manager lernt, die entsprechenden Funktionen zu identifizieren. Wenn Sie dasselbe Tag auf visuell unähnliche Bilder anwenden, fügen Sie mindestens fünf Beispiele jedes Typs hinzu.
 
 Beispiel: Schließen Sie für das Tag *model-down-pose* mehr Trainings-Bilder ein, die dem hervorgehobenen Bild unten ähnlich sind, sodass der Service ähnliche Bilder beim Hinzufügen von Tags genauer identifizieren kann.
 
@@ -223,13 +223,13 @@ Beispiel: Für das Tag *casual-shoe* ist das zweite Bild kein guter Kandidat fü
 
 ![Veranschaulichende Bilder als Beispiele für die Richtlinien für das Training](/help/assets/assets/do-not-localize/distraction.png)
 
-**Vollständigkeit:** Wenn ein Bild für mehr als ein Tag qualifiziert ist, fügen Sie alle entsprechenden Tags hinzu, bevor Sie das Bild für eine Schulung hinzufügen. Beispiel: Fügen Sie im Falle von Tags wie `raincoat` und `model-side-view` beide Tags zum entsprechenden Asset hinzu, bevor Sie dieses für Trainingszwecke verwenden.
+**Vollständigkeit:** Wenn ein Bild für mehr als ein Tag qualifiziert ist, fügen Sie alle entsprechenden Tags hinzu, bevor Sie das Bild für eine Schulung hinzufügen. Fügen Sie beispielsweise für Tags wie `raincoat` und `model-side-view` beide Tags zum entsprechenden Asset hinzu, bevor Sie es für Trainingszwecke verwenden.
 
 ![Veranschaulichende Bilder als Beispiele für die Richtlinien für das Training](/help/assets/assets/do-not-localize/completeness.png)
 
 >[!NOTE]
 >
->Die Fähigkeit des Smart Content Service, aus Ihren Tags zu lernen und diese Tags auf andere Bilder anzuwenden, hängt von der Qualität der für das Training verwendeten Bilder ab. Um die bestmöglichen Ergebnisse zu erzielen, empfiehlt Adobe die Verwendung visuell ähnlicher Bilder, um den Service für die einzelnen Tags zu trainieren.
+>Die Fähigkeit des Smart Content Service, Ihre Tags zu trainieren und sie auf andere Bilder anzuwenden, hängt von der Qualität der Trainings-Bilder ab. Um die bestmöglichen Ergebnisse zu erzielen, empfiehlt Adobe die Verwendung visuell ähnlicher Bilder, um den Service für die einzelnen Tags zu trainieren.
 
 ### Regelmäßiges Training {#periodic-training}
 
@@ -237,7 +237,7 @@ Sie können festlegen, dass der Smart Content Service regelmäßig mit den Asset
 
 ![enable_smart_tags](assets/enable_smart_tags.png)
 
-Wenn Sie diese Option für einen Ordner auswählt haben, führt [!DNL Experience Manager] automatisch einen Trainings-Workflow aus, um den Smart Content Service mit den Assets im Ordner und deren Tags zu trainieren. Standardmäßig wird der Trainings-Workflow wöchentlich samstags um 0:30 Uhr ausgeführt.
+Um den Smart Content Service mit den Assets im Ordner und deren Tags zu trainieren, führt [!DNL Experience Manager] automatisch einen Trainings-Workflow aus, sobald diese Option für einen Ordner ausgewählt ist. Standardmäßig wird der Trainings-Workflow wöchentlich samstags um 0:30 Uhr ausgeführt.
 
 ### Training bei Bedarf {#on-demand-training}
 
@@ -256,7 +256,9 @@ Sie können den Smart Content Service bei Bedarf über die Workflow-Konsole trai
 
 ### Anzeigen von Trainings-Berichten {#viewing-training-reports}
 
-Um sicherzustellen, dass der Smart Content Service auf Ihre Tags im Asset-Trainingssatz trainiert ist, überprüfen Sie den Bericht zum Trainings-Workflow über die Berichte-Konsole.
+Um sicherzustellen, dass der Smart Content Service auf Ihre Tags im Asset-Trainingssatz trainiert ist, überprüfen Sie den Bericht zum Trainings-Workflow in der Berichtekonsole.
+
+**So zeigen Sie Schulungsberichte an:**
 
 1. Gehen Sie in der [!DNL Experience Manager]-Benutzeroberfläche zu **[!UICONTROL Tools]** > **[!UICONTROL Assets]** > **[!UICONTROL Berichte]**.
 1. Klicken Sie auf der Seite **[!UICONTROL Asset-Berichte]** auf **[!UICONTROL Erstellen]**.
@@ -265,7 +267,7 @@ Um sicherzustellen, dass der Smart Content Service auf Ihre Tags im Asset-Traini
 1. Wählen Sie auf der Seite **[!UICONTROL Asset-Berichte]** den erstellten Bericht aus. Um den Bericht anzuzeigen, klicken Sie in der Symbolleiste auf **[!UICONTROL Ansicht]**.
 1. Prüfen Sie die Details des Berichts.
 
-   Der Bericht zeigt den Trainings-Status der von Ihnen trainierten Tags an. Grün gibt in der Spalte **[!UICONTROL Trainingsstatus]** an, dass der Smart Content Service für das Tag trainiert wird. Gelb bedeutet, dass der Service für ein bestimmtes Tag nicht vollständig trainiert ist. Fügen Sie in diesem Fall weitere Bilder mit dem jeweiligen Tag hinzu und führen Sie den Trainings-Workflow aus, um den Service vollständig für das Tag zu trainieren.
+   Der Bericht zeigt den Trainings-Status der von Ihnen trainierten Tags an. Grün gibt in der Spalte **[!UICONTROL Trainingsstatus]** an, dass der Smart Content Service für das Tag trainiert wird. Gelb bedeutet, dass der Dienst für ein bestimmtes Tag nicht trainiert ist. Fügen Sie weitere Bilder mit dem Tag hinzu und führen Sie den Trainings-Workflow aus, um den Service mit dem Tag zu trainieren.
 
    Wenn Ihre Tags nicht in diesem Bericht angezeigt werden, führen Sie den Trainings-Workflow für diese Tags erneut aus.
 
@@ -273,11 +275,11 @@ Um sicherzustellen, dass der Smart Content Service auf Ihre Tags im Asset-Traini
 
 ## Beschränkungen {#limitations}
 
-* Optimiertes Smart-Tagging basiert auf Lernmodellen von Bildern und den zugehörigen Tags. Diese Modelle können Tags nicht immer perfekt identifizieren. Bei der aktuellen Version des Smart Content Service bestehen folgende Einschränkungen:
+* Erweiterte Smart-Tags basieren auf Lernmodellen von Bildern und den zugehörigen Tags. Diese Modelle können Tags nicht immer perfekt identifizieren. Bei der aktuellen Version des Smart Content Service bestehen folgende Einschränkungen:
 
-  * Subtile Unterschiede in Bildern können nicht erkannt werden. Beispiel: T-Shirts mit schmalem oder normalem Schnitt.
+  * Subtile Unterschiede in Bildern können nicht erkannt werden. Beispiel: Hemden mit schmalem oder normalem Schnitt.
   * Tags können nicht anhand von winzigen Mustern oder Teilen eines Bildes identifiziert werden. Beispiel: Logos auf T-Shirts.
-  * Tagging wird in den Gebietsschemata unterstützt, in denen [!DNL Experience Manager] unterstützt wird.
+  * Tagging wird in den von [!DNL Experience Manager] unterstützten Gebietsschemata unterstützt.
 
 * Verwenden Sie [!DNL Assets]-OmniSearch (Volltextsuche), um nach Assets mit Smart-Tags (normal oder erweitert) zu suchen. Es gibt kein separates Suchprädikat für Smart-Tags.
 
