@@ -24,14 +24,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: 8195d9ca3e7bf4beda02a52a0c1c4fc191e300cf
 workflow-type: tm+mt
-source-wordcount: '6652'
-ht-degree: 98%
+source-wordcount: '6526'
+ht-degree: 81%
 ---
 # Konfigurieren des Dynamic Media-Scene7-Modus{#configuring-dynamic-media-scene-mode}
 
-Wenn Sie Adobe Experience Manager für verschiedene Umgebungen wie Entwicklung, Staging und Produktion verwenden, konfigurieren Sie Dynamic Media Cloud Services für jede dieser Umgebungen.
+Wenn Sie Adobe Experience Manager in verschiedenen Umgebungen verwenden, konfigurieren Sie jeweils Dynamic Media Cloud Services .
 
 ## Architekturgrafik des Dynamic Media-Scene7-Modus {#architecture-diagram-of-dynamic-media-scene-mode}
 
@@ -40,7 +40,7 @@ Das folgende Architekturdiagramm beschreibt die Funktionsweise von Dynamic Media
 Mit der neuen Architektur ist Experience Manager für Assets aus Primärquellen und Synchronisierungen mit Dynamic Media für die Verarbeitung und Veröffentlichung von Assets zuständig:
 
 1. Wenn das Primärquellen-Asset in Experience Manager hochgeladen wird, wird es nach Dynamic Media repliziert. Ab diesem Punkt übernimmt Dynamic Media die gesamte Asset-Verarbeitung und die Erstellung von Ausgabedarstellungen, z. B. Videokodierung und dynamische Varianten eines Bilds.
-(Im Dynamic Media-Scene7-Modus beträgt die standardmäßige Upload-Dateigröße 2 GB oder weniger. Informationen zum Hochladen von Dateigrößen von 2 GB bis 15 GB finden Sie unter [(Optional) Konfigurieren des Dynamic Media-Scene7-Modus für das Hochladen von Assets mit mehr als 2 GB](#optional-config-dms7-assets-larger-than-2gb).)
+(Dynamic Media - Scene7-Modus ist standardmäßig auf 2 GB oder weniger eingestellt. Informationen zum Aktivieren von Uploads mit bis zu 15 GB finden Sie unter [(Optional) Konfigurieren des Dynamic Media-Scene7-Modus für das Hochladen von Assets mit mehr als 2 GB](#optional-config-dms7-assets-larger-than-2gb).)
 1. Nachdem die Ausgabedarstellungen generiert wurden, kann Experience Manager sicher auf die Remote-Dynamic Media-Ausgabedarstellungen zugreifen und eine Vorschau davon anzeigen (es werden keine Binärdateien an die Experience Manager-Instanz zurückgesendet).
 1. Nachdem der Inhalt bereit zur Genehmigung und Veröffentlichung ist, wird der Dynamic Media-Service ausgelöst und pusht Inhalte an Bereitstellungs-Server und Cache-Inhalte in das CDN (Content Delivery Network).
 
@@ -48,7 +48,7 @@ Mit der neuen Architektur ist Experience Manager für Assets aus Primärquellen 
 
 >[!IMPORTANT]
 >
->Für die folgende Liste von Funktionen müssen Sie das im Lieferumfang von Adobe Experience Manager – Dynamic Media enthaltene vorkonfigurierte CDN verwenden. Andere benutzerdefinierte CDN werden von diesen Funktionen nicht unterstützt.
+>Für die folgende Liste von Funktionen müssen Sie das im Lieferumfang von Adobe Experience Manager - Dynamic Media enthaltene Standard-CDN verwenden. Andere benutzerdefinierte CDN werden von diesen Funktionen nicht unterstützt.
 >
 >* [Intelligente Bildbearbeitung](/help/assets/imaging-faq.md)
 >* [Cache-Invalidierung](/help/assets/invalidate-cdn-cache-dynamic-media.md)
@@ -59,13 +59,13 @@ Mit der neuen Architektur ist Experience Manager für Assets aus Primärquellen 
 
 ## Aktivieren von Dynamic Media im Scene7-Modus {#enabling-dynamic-media-in-scene-mode}
 
-[Dynamic Media ist standardmäßig deaktiviert. &#x200B;](https://business.adobe.com/de/products/experience-manager/assets/dynamic-media.html) Funktionen für Dynamic Media müssen für die Nutzung aktiviert werden.
+Adobe deaktiviert standardmäßig [Dynamic Media](https://business.adobe.com/de/products/experience-manager/assets/dynamic-media.html). Um Dynamic Media-Funktionen verwenden zu können, müssen Sie sie aktivieren.
 
 >[!WARNING]
 >
->Der Dynamic Media-Scene7-Modus ist *nur für die Experience Manager-Autoreninstanz*. Daher müssen Sie `runmode=dynamicmedia_scene7` auf der Experience Manager-Autoreninstanz und *nicht* auf der Experience Manager-Veröffentlichungsinstanz konfigurieren.
+>Der Dynamic Media-Scene7-Modus ist *nur für die Experience Manager-Autoreninstanz*. Daher müssen Sie `runmode=dynamicmedia_scene7` auf der Experience Manager-Autoreninstanz und nicht auf der Experience Manager-Veröffentlichungsinstanz konfigurieren.
 
-Um Dynamic Media zu aktivieren, starten Sie Experience Manager im `dynamicmedia_scene7`-Ausführungsmodus über die Befehlszeile, indem Sie Folgendes in ein Terminal-Fenster eingeben (als Beispiel wird der Port 4502 verwendet):
+Um Dynamic Media zu aktivieren, konfigurieren Sie Experience Manager mithilfe des Ausführungsmodus `dynamicmedia_scene7` über die Befehlszeile, indem Sie Folgendes in ein Terminal-Fenster eingeben (als Beispiel wird der Port 4502 verwendet):
 
 ```shell {.line-numbers}
 java -Xms4096m -Xmx4096m -Doak.queryLimitInMemory=500000 -Doak.queryLimitReads=500000 -jar cq-quickstart-6.5.0.jar -gui -r author,dynamicmedia_scene7 -p 4502
@@ -91,14 +91,14 @@ Führen Sie zum Migrieren der von Ihren erstellten benutzerdefinierten Vorgaben 
 
 Die Installation von Feature Pack 18912 ist *optional*.
 
-Mit dem Feature Pack 18912 können Sie Assets entweder per FTP in großen Mengen importieren oder Assets aus dem Dynamic Media-Hybridmodus oder Dynamic Media Classic in den Dynamic Media-Scene7-Modus auf Experience Manager migrieren. Es ist verfügbar unter [Adobe Professional Services](https://business.adobe.com/de/customers/consulting-services/main.html).
+Mit Feature Pack 18912 können Sie Assets per FTP stapelweise erfassen oder Assets aus Dynamic Media - Hybrid oder Dynamic Media Classic in den Dynamic Media - Scene7-Modus auf Experience Manager migrieren. Es ist verfügbar unter [Adobe Professional Services](https://business.adobe.com/de/customers/consulting-services/main.html).
 
 Weitere Informationen finden Sie unter [Installieren des Feature Pack 18912 für die Massenmigration von Assets](/help/assets/bulk-ingest-migrate.md).
 
 ## Erstellen einer Dynamic Media-Konfiguration in Cloud Services {#configuring-dynamic-media-cloud-services}
 
 <!--
-**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=de#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
+**Before you configure Dynamic Media** - After you receive your provisioning email with Dynamic Media credentials, you must open the [Dynamic Media Classic desktop application](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html#getting-started), then sign in to your account to change your password. The password provided in the provisioning email is system-generated and intended to be a temporary password only. It is important that you update the password so that Dynamic Media Cloud Service is set up with the correct credentials.
 
    ![dynamicmediaconfiguration2updated](assets/dynamicmediaconfiguration2updated.png)
 
@@ -107,7 +107,7 @@ Weitere Informationen finden Sie unter [Installieren des Feature Pack 18912 für
 
 1. Klicken Sie im Experience Manager-Autorenmodus auf das Experience Manager-Logo, um auf die globale Navigationskonsole zuzugreifen, und wählen Sie das Symbol „Tools“ aus. Gehen Sie dann zu **[!UICONTROL Cloud Services]** > **[!UICONTROL Dynamic Media-Konfiguration]**.
 1. Klicken Sie auf der Seite „Browser zur Konfiguration von Dynamic Media“ im linken Fensterbereich auf **[!UICONTROL global]** (klicken Sie nicht auf das Ordnersymbol links neben **[!UICONTROL global]**) und klicken Sie dann auf **[!UICONTROL Erstellen]**.
-1. Geben Sie auf der Seite **[!UICONTROL Konfiguration für Dynamic Media erstellen]** einen Titel, die E-Mail-Adresse des Dynamic Media-Kontos und ein Kennwort ein und wählen Sie Ihre Region aus. Diese Informationen erhalten Sie in der Bereitstellungs-E-Mail von Adobe. Wenden Sie sich an den Kunden-Support von Adobe, falls Sie diese E-Mail nicht erhalten haben.
+1. Geben Sie auf der Seite **[!UICONTROL Konfiguration für Dynamic Media erstellen]** einen Titel, die E-Mail-Adresse des Dynamic Media-Kontos und ein Kennwort ein und wählen Sie Ihre Region aus. Adobe stellt diese Informationen in der Bereitstellungs-E-Mail bereit. Wenden Sie sich an den Kunden-Support von Adobe, falls Sie diese E-Mail nicht erhalten haben.
 
    Wählen Sie **[!UICONTROL Mit Dynamic Media verbinden]** aus.
 
@@ -120,17 +120,17 @@ Weitere Informationen finden Sie unter [Installieren des Feature Pack 18912 für
 
    Das Feld **[!UICONTROL Aktuelles Kennwort]** wird absichtlich vorab ausgefüllt und ausgeblendet.
 
-   Bei Bedarf können Sie die Schreibweise eines von Ihnen eingegebenen oder erneut eingegebenen Kennworts überprüfen, indem Sie das Augensymbol auswählen, um das Kennwort anzuzeigen. Wählen Sie das Symbol erneut aus, um das Kennwort auszublenden.
+   Bei Bedarf können Sie die Schreibweise eines von Ihnen eingegebenen oder erneut eingegebenen Kennworts überprüfen, indem Sie das Kennwortsymbol auswählen, um das Kennwort anzuzeigen. Wählen Sie das Symbol erneut aus, um das Kennwort auszublenden.
 
 1. Geben Sie im Feld **[!UICONTROL Kennwort wiederholen]** das neue Kennwort erneut ein und wählen Sie dann **[!UICONTROL Fertig]** aus.
 
    Das neue Kennwort wird gespeichert, wenn Sie oben rechts auf der Seite **[!UICONTROL Dynamic Media-Konfiguration erstellen]** die Option **[!UICONTROL Speichern]** auswählen.
 
-   Wenn Sie im Dialogfeld **[!UICONTROL Kennwort ändern]** die Option **[!UICONTROL Abbrechen]** ausgewählt haben, müssen Sie dennoch ein neues Kennwort eingeben, wenn Sie die neu erstellte Dynamic Media-Konfiguration speichern.
+   Wenn Sie **[!UICONTROL Abbrechen]** im Dialogfeld **[!UICONTROL Kennwort ändern]** auswählen, müssen Sie dennoch ein neues Kennwort eingeben, wenn Sie die neue Dynamic Media-Konfiguration speichern.
 
    Weitere Informationen finden Sie unter [Ändern des Kennworts für Dynamic Media](#change-dm-password).
 
-1. Nachdem die Verbindung erfolgreich hergestellt wurde, richten Sie Folgendes ein. Überschriften mit einem Sternchen (*) sind Pflichtfelder:
+1. Nachdem die Verbindung erfolgreich hergestellt wurde, richten Sie Folgendes ein. Überschriften mit einem Sternchen (*) sind erforderlich:
 
    * **[!UICONTROL Unternehmen]**: der Name des Dynamic Media-Kontos.
      >[!IMPORTANT]
@@ -149,18 +149,18 @@ Weitere Informationen finden Sie unter [Installieren des Feature Pack 18912 für
 
        ![Kontrollkästchen „Replizieren von Metadaten nach der Dynamic Media-Veröffentlichung“](assets-dm/replicate-metadata-setting.png)
 
-     * **[!UICONTROL Selektive Veröffentlichung]** Mit dieser Option können Sie steuern, welche Ordner in Dynamic Media veröffentlicht werden. Damit können Sie Funktionen wie intelligenten Zuschnitt oder dynamische Ausgabedarstellungen verwenden oder bestimmen, welche Ordner ausschließlich in Experience Manager zur Vorschau veröffentlicht werden. Die gleichen Assets werden *nicht* in Dynamic Media veröffentlicht, um sie in der öffentlichen Domain bereitzustellen.<br>Sie können diese Option hier in der **[!UICONTROL Konfiguration von Dynamic Media Cloud“ festlegen]** oder, wenn Sie es vorziehen, diese Option auf Ordnerebene in den **[!UICONTROL Eigenschaften]** eines Ordners festlegen.<br>Siehe [Arbeiten mit selektiver Veröffentlichung in Dynamic Media](/help/assets/selective-publishing.md).<br>Wenn Sie diese Konfiguration später ändern oder auf Ordnerebene ändern, wirken sich diese Änderungen nur auf neue Assets aus, die Sie ab diesem Zeitpunkt hochladen. Der Veröffentlichungsstatus vorhandener Assets im Ordner bleibt unverändert, bis Sie ihn im Dialogfeld **[!UICONTROL Quick Publish]** oder **[!UICONTROL Veröffentlichung verwalten]** manuell ändern.
+     * **[!UICONTROL Selektive Veröffentlichung]** Mit dieser Option können Sie steuern, welche Ordner in Dynamic Media veröffentlicht werden. Damit können Sie Funktionen wie intelligenten Zuschnitt oder dynamische Ausgabedarstellungen verwenden oder bestimmen, welche Ordner ausschließlich in Experience Manager zur Vorschau veröffentlicht werden. Die gleichen Assets werden *nicht* in Dynamic Media veröffentlicht, um sie in der öffentlichen Domain bereitzustellen.<br>Sie können diese Option hier in der **[!UICONTROL Konfiguration der Dynamic Media-Cloud]** festlegen oder, wenn Sie es vorziehen, diese Option auf Ordnerebene in den **[!UICONTROL Eigenschaften]** eines Ordners festlegen.<br>Siehe [Arbeiten mit selektiver Veröffentlichung in Dynamic Media](/help/assets/selective-publishing.md).<br>Wenn Sie diese Konfiguration später ändern oder später auf Ordnerebene ändern, wirken sich diese Änderungen nur auf neue Assets aus, die Sie ab diesem Zeitpunkt hochladen. Der Veröffentlichungsstatus vorhandener Assets im Ordner bleibt unverändert, bis Sie ihn im Dialogfeld **[!UICONTROL Quick Publish]** oder **[!UICONTROL Veröffentlichung verwalten]** manuell ändern.
 
    * **[!UICONTROL Sicherer Vorschau-Server]** – bietet Ihnen die Möglichkeit, den URL-Pfad zu Ihrem Vorschau-Server für sichere Ausgaben anzugeben. Nachdem die Ausgabedarstellungen generiert wurden, kann Experience Manager sicher auf die Remote-Dynamic Media-Ausgabedarstellungen zugreifen und eine Vorschau davon anzeigen (es werden keine Binärdateien an die Experience Manager-Instanz zurückgesendet).
      Sofern Sie keine gesonderte Vereinbarung zum Verwenden Ihrer eigenen Unternehmens-Server oder eines speziellen Servers getroffen haben, empfiehlt Adobe, diese Einstellung nicht zu verändern.
 
-   * **[!UICONTROL Alle Inhalte synchronisieren]** – <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->ist standardmäßig ausgewählt. Deaktivieren Sie diese Option, wenn Sie Assets aus der Synchronisierung mit Dynamic Media gezielt ein- oder ausschließen möchten. Wenn Sie diese Option deaktivieren, können Sie aus den beiden folgenden Synchronisierungsmodi für Dynamic Media wählen:
+   * **[!UICONTROL Alle Inhalte synchronisieren]** – <!-- NEW OPTION, CQDOC-15371, Added March 4, 2020-->ist standardmäßig ausgewählt. Deaktivieren Sie diese Option, wenn Sie Assets aus der Synchronisierung mit Dynamic Media selektiv ein- oder ausschließen möchten. Wenn Sie diese Option deaktivieren, können Sie aus den beiden folgenden Synchronisierungsmodi für Dynamic Media wählen:
 
    * **[!UICONTROL Synchronisierungsmodus für Dynamic Media]**
-     * **[!UICONTROL Standardmäßig aktiviert]** – Die Konfiguration wird auf alle Ordner angewendet, es sei denn, Sie markieren einen Ordner speziell zum Ausschließen. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
+     * **[!UICONTROL Standardmäßig aktiviert]** - Das System wendet die Konfiguration standardmäßig auf alle Ordner an, es sei denn, Sie markieren einen Ordner speziell zum Ausschließen. <!-- you can then deselect the folders that you do not want the configuration applied to.-->
      * **[!UICONTROL Standardmäßig deaktiviert]** – Die Konfiguration wird auf einen Ordner erst dann angewendet, wenn Sie einen ausgewählten Ordner explizit zur Synchronisierung mit Dynamic Media markieren.
-       Um einen ausgewählten Ordner zur Synchronisierung mit Dynamic Media zu markieren, wählen Sie einen Asset-Ordner aus und wählen Sie dann in der Symbolleiste **[!UICONTROL Eigenschaften]** aus. Wählen Sie auf der Registerkarte **[!UICONTROL Details]** in der Dropdown-Liste **[!UICONTROL Synchronisierungsmodus für Dynamic Media]** eine der folgenden drei Optionen aus. Wenn Sie fertig sind, wählen Sie **[!UICONTROL Speichern]** aus. *Denken Sie daran: Diese drei Optionen stehen nicht zur Verfügung, wenn Sie zuvor **[!UICONTROL Alle Inhalte synchronisieren]**&#x200B;ausgewählt haben.* Siehe auch [Arbeiten mit selektiver Veröffentlichung auf der Ordnerebene in Dynamic Media](/help/assets/selective-publishing.md).
-       * **[!UICONTROL Vererbt]** – Kein expliziter Synchronisierungswert für den Ordner. Stattdessen übernimmt der Ordner den Synchronisierungswert von einem seiner Vorgängerordner oder den Standardmodus in der Cloud-Konfiguration. Der detaillierte Status für geerbte Daten wird als QuickInfo angezeigt.
+       Um einen ausgewählten Ordner zur Synchronisierung mit Dynamic Media zu markieren, wählen Sie einen Asset-Ordner aus und wählen Sie dann in der Symbolleiste **[!UICONTROL Eigenschaften]** aus. Wählen Sie auf der Registerkarte **[!UICONTROL Details]** in der Dropdown-Liste **[!UICONTROL Synchronisierungsmodus für Dynamic Media]** eine der folgenden drei Optionen aus. Wenn Sie fertig sind, wählen Sie **[!UICONTROL Speichern]** aus. *Denken Sie daran: Diese drei Optionen stehen nicht zur Verfügung, wenn Sie **[!UICONTROL Alle Inhalte synchronisieren]**zuvor ausgewählt haben.* Siehe auch [Arbeiten mit selektiver Veröffentlichung auf Ordnerebene in Dynamic Media](/help/assets/selective-publishing.md).
+       * **[!UICONTROL Vererbt]** – Kein expliziter Synchronisierungswert für den Ordner. Stattdessen übernimmt der Ordner den Synchronisierungswert von einem seiner Vorgängerordner oder den Standardmodus in der Cloud-Konfiguration. Der detaillierte Status geerbter Elemente wird in einer QuickInfo angezeigt.
        * **[!UICONTROL Aktivieren für Unterordner]**: Schließt alle Elemente in dieser Unterstruktur zur Synchronisierung mit Dynamic Media ein. Die ordnerspezifischen Einstellungen setzen den Standardmodus in der Cloud-Konfiguration außer Kraft.
        * **[!UICONTROL Deaktiviert für Unterordner]**: Schließt alle Elemente in dieser Unterstruktur von der Synchronisierung mit Dynamic Media aus.
 
@@ -171,9 +171,9 @@ Weitere Informationen finden Sie unter [Installieren des Feature Pack 18912 für
    >Wenn ein Asset aktiviert wurde, werden alle Aktualisierungen automatisch live in der S7-Bereitstellung übernommen.
 
 1. Klicken Sie auf **[!UICONTROL Speichern]**.
-1. Um Dynamic Media-Inhalte sicher in der Vorschau anzuzeigen, bevor sie veröffentlicht werden, verwendet die Experience Manager-Autoreninstanz eine Token-basierte Validierung und daher zeigt die Experience Manager-Autoreninstanz in der Vorschau standardmäßig Dynamic Media-Inhalte an. Sie können jedoch auch weitere IP-Adressen auf die Zulassungsliste setzen, um Benutzenden Zugriff auf eine sichere Vorschau von Inhalten zu ermöglichen. Informationen zum Einrichten dieser Aktion in Experience Manager finden Sie unter [Konfigurieren von Dynamic Media-Veröffentlichungseinstellungen für Image-Server – Registerkarte „Sicherheit“](/help/assets/dm-publish-settings.md#security-tab).
+1. Um Dynamic Media-Inhalte sicher in der Vorschau anzuzeigen, bevor sie veröffentlicht werden, verwendet Experience Manager Author eine Token-basierte Validierung. Daher zeigt Experience Manager Author Dynamic Media-Inhalte standardmäßig in der Vorschau an. Sie können jedoch auch weitere IP-Adressen auf die Zulassungsliste setzen, um Benutzenden Zugriff auf eine sichere Vorschau von Inhalten zu ermöglichen. Informationen zum Einrichten dieser Aktion in Experience Manager finden Sie unter [Konfigurieren von Dynamic Media-Veröffentlichungseinstellungen für Image-Server – Registerkarte „Sicherheit“](/help/assets/dm-publish-settings.md#security-tab).
 
-Wenn Sie Ihre Konfiguration weiter anpassen möchten, wie etwa Berechtigungen auf die Zugriffskontrollliste (ACL) aktivieren, können Sie auch eine der Aufgaben unter [(Optional) Konfigurieren der erweiterten Einstellungen in Dynamic Media – Scene7-Modus](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode) abschließen.
+Um Ihre Konfiguration anzupassen, z. B. um ACL-Berechtigungen zu aktivieren, führen Sie die Aufgaben unter [(Optional) Konfigurieren der erweiterten Einstellungen im Dynamic Media-Scene7-Modus](#optional-configuring-advanced-settings-in-dynamic-media-scene-mode) aus.
 
 <!--
 1. To securely preview Dynamic Media content before it gets published, Experience Manager uses token-based validation and hence Experience Manager Author previews Dynamic Media content by default. However, you can *allowlist* more IPs to provide users access to securely preview content. To set up this action in Experience Manager, see [Configure Dynamic Media Publish Setup for Image Server - Security tab](/help/assets/dm-publish-settings.md#security-tab).     * In Experience Manager Author mode, select the Experience Manager logo to access the global navigation console.
@@ -198,7 +198,7 @@ Das Kennwort muss je mindestens eines der folgenden Elemente enthalten:
 * Zahl
 * Sonderzeichen: `# $ & . - _ : { }`
 
-Bei Bedarf können Sie die Schreibweise eines von Ihnen eingegebenen oder erneut eingegebenen Kennworts überprüfen, indem Sie das Augensymbol auswählen, um das Kennwort anzuzeigen. Wählen Sie das Symbol erneut aus, um das Kennwort auszublenden.
+Bei Bedarf können Sie die Schreibweise eines von Ihnen eingegebenen oder erneut eingegebenen Kennworts überprüfen, indem Sie das Kennwortsymbol auswählen, um das Kennwort anzuzeigen. Wählen Sie das Symbol erneut aus, um das Kennwort auszublenden.
 
 Das geänderte Kennwort wird gespeichert, wenn Sie **[!UICONTROL Speichern]** oben rechts auf der Seite **[!UICONTROL Dynamic Media-Konfiguration bearbeiten]** auswählen.
 
@@ -218,9 +218,9 @@ Das geänderte Kennwort wird gespeichert, wenn Sie **[!UICONTROL Speichern]** ob
 
 1. Wählen Sie oben rechts auf der Seite **[!UICONTROL Dynamic Media-Konfiguration bearbeiten]** die Option **[!UICONTROL Speichern]** und dann **[!UICONTROL OK]** aus.
 
-## (Optional) Konfigurieren der erweiterten Einstellungen im Dynamic Media-Scene7-Modus {#optional-configuring-advanced-settings-in-dynamic-media-scene-mode}
+## (Optional) Konfiguration der erweiterten Einstellungen im Dynamic Media-Scene7-Modus {#optional-configuring-advanced-settings-in-dynamic-media-scene-mode}
 
-Wenn Sie die Konfiguration weiter anpassen und Dynamic Media – Scene7-Modus einrichten oder die Leistung optimieren möchten, können Sie eine oder mehrere der folgenden *optionalen* Aufgaben durchführen:
+Wenn Sie die Konfiguration und Einrichtung des Dynamic Media-Scene7-Modus weiter anpassen oder die Leistung optimieren möchten, können Sie eine oder mehrere der folgenden *optionalen* Aufgaben durchführen:
 
 * [(Optional) Aktivieren von ACL-Berechtigungen in Dynamic Media – Scene7-Modus](#optional-enable-acl)
 
@@ -228,7 +228,7 @@ Wenn Sie die Konfiguration weiter anpassen und Dynamic Media – Scene7-Modus e
 
 * [(Optional) Einrichtung und Konfiguration der Einstellungen des Dynamic Media-Scene7-Modus](#optional-setup-and-configuration-of-dynamic-media-scene7-mode-settings)
 
-* [(Optional) Steigern der Leistung des Dynamic Media-Scene7-Modus](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
+* [(Optional) Optimieren der Leistung des Dynamic Media-Scene7-Modus](#optional-tuning-the-performance-of-dynamic-media-scene-mode)
 
 * [(Optional) Filtern von Assets für die Replikation](#optional-filtering-assets-for-replication)
 
@@ -246,7 +246,7 @@ Wenn Sie den Scene7-Modus von Dynamic Media auf AEM ausführen, leitet er derzei
 
    ![2019-08-02_16-17-29](assets/2019-08-02_16-17-29.png)
 
-1. Scrollen Sie auf der Seite zum Namen *Adobe CQ Scene7 PlatformServer*.
+1. Scrollen Sie auf der Seite nach unten zum Namen *Adobe CQ Scene7 PlatformServer*.
 
 1. Klicken Sie rechts neben dem Namen auf das Beistiftsymbol (**[!UICONTROL Konfigurationswerte bearbeiten]**).
 
@@ -265,20 +265,20 @@ Im Modus „Dynamic Media – Scene7“ beträgt die Standardgröße der Asset-U
 
 Wenn Sie diese Funktion verwenden möchten, beachten Sie die folgenden Voraussetzungen und Punkte:
 
-* Im Scene7-Modus von Dynamic Media müssen Sie Experience Manager 6.5 LTS ausführen.
+* Ausführen von Experience Manager 6.5 LTS im Scene7-Modus von Dynamic Media
 * Diese Funktion zum Hochladen großer Dateien wird nur für [*Managed Services*](https://business.adobe.com/de/products/experience-manager/managed-services.html)-Kunden unterstützt.
 * Stellen Sie sicher, dass Ihre Experience Manager-Instanz mit Amazon S3 oder Microsoft® Azure Blob Storage konfiguriert ist.
 
   >[!NOTE]
   >
-  >Konfigurieren Sie den Azure Blob-Speicher mit einem Zugriffsschlüssel und einem geheimen Schlüssel, da diese Funktion zum Hochladen großer Dateien in der Blob-Speicherkonfiguration von AzureSas nicht unterstützt wird.
+  >Konfigurieren Sie Azure Blob Storage mit einem Zugriffsschlüssel und einem geheimen Schlüssel, da diese Funktion zum Hochladen großer Dateien bei Verwendung von AzureSas in der Blob-Speicherkonfiguration nicht unterstützt wird.
 
 * Der [Download von Oak&#39;s Direct Binary Access](https://jackrabbit.apache.org/oak/docs/features/direct-binary-access.html) ist aktiviert (ein *Upload von Oak&#39;s Direct Binary Access* ist nicht erforderlich).
 
   Um den Download von Direct Binary Access zu aktivieren, legen Sie die Eigenschaft `presignedHttpDownloadURIExpirySeconds > 0` in der Datenspeicher-Konfiguration fest. Der Wert sollte lang genug sein, um größere Binärdateien herunterzuladen und es möglicherweise erneut zu versuchen.
 
 * Assets mit mehr als 15 GB werden nicht hochgeladen. (Die Größenbeschränkung wird in Schritt 8 unten festgelegt.)
-* Wenn der Assets-Workflow **[!UICONTROL Dynamic Media Reprocess]** für einen Ordner ausgelöst wird, werden alle großen Assets, die bereits mit dem Dynamic Media-Unternehmen synchronisiert sind, erneut verarbeitet. Wenn jedoch noch keine großen Assets in dem Ordner synchronisiert wurden, wird das Asset nicht hochgeladen. Um große Assets in Dynamic Media zu synchronisieren, können Sie daher den Assets-Workflow **[!UICONTROL Dynamic Media Reprocess]** für einzelne Assets ausführen.
+* Wenn der Assets-Workflow **[!UICONTROL Dynamic Media Reprocess]** für einen Ordner ausgelöst wird, werden alle großen Assets, die bereits mit dem Dynamic Media-Unternehmen synchronisiert sind, erneut verarbeitet. Wenn jedoch noch keine großen Assets im Ordner synchronisiert wurden, werden die Assets nicht hochgeladen. Um große Assets in Dynamic Media zu synchronisieren, können Sie daher den Assets-Workflow **[!UICONTROL Dynamic Media Reprocess]** für einzelne Assets ausführen.
 
 **So konfigurieren Sie den Dynamic Media-Scene7-Modus für das Hochladen von Assets mit mehr als 2 GB:**
 
@@ -317,7 +317,7 @@ Sie können einen Wert von bis zu 15 GB (`2013265920` Byte) eingeben. In diesem 
 
 1. Wählen Sie in der oberen linken Ecke des Fensters „CRXDE Lite“ die Option **[!UICONTROL Alle speichern]** aus.
 
-   *Legen Sie jetzt den Timeout für den Adobe Granite Workflow External Process Job Handler fest, indem Sie Folgendes durchführen:*
+   *Legen Sie die maximale Wartezeit für den Adobe Granite Workflow External Process Job Handler fest, indem Sie Folgendes durchführen:*
 
 1. Klicken Sie in Experience Manager auf das Experience Manager-Logo, um auf die Konsole für die globale Navigation zuzugreifen.
 1. Führen Sie eine der folgenden Aktionen aus:
@@ -334,7 +334,7 @@ Sie können einen Wert von bis zu 15 GB (`2013265920` Byte) eingeben. In diesem 
 
 1. Klicken Sie unten rechts im Dialogfeld auf **[!UICONTROL Speichern]**.
 
-   *Legen Sie jetzt den Timeout für den Prozessschritt „Scene7 Direct Binary Upload“ fest, indem Sie Folgendes durchführen:*
+   *Legen Sie die maximale Wartezeit für den Prozessschritt „Scene7 Direct Binary Upload“ fest, indem Sie Folgendes durchführen:*
 
 1. Klicken Sie in Experience Manager auf das Experience Manager-Logo, um auf die Konsole für die globale Navigation zuzugreifen.
 1. Gehen Sie zu **[!UICONTROL Tools]** > **[!UICONTROL Workflow]** > **[!UICONTROL Modelle]**.
@@ -371,7 +371,7 @@ Siehe [Konfigurieren allgemeiner Dynamic Media-Einstellungen](/help/assets/dm-ge
 
 #### Konfigurieren des Farb-Managements {#configuring-color-management}
 
-Beim Farb-Management für Dynamic Media können Sie die Farben von Assets korrigieren. Bei der Farbkorrektur behalten übernommene Assets ihren Farbraum (RGB, CMYK, Grau) und das eingebettete Farbprofil bei. Wenn Sie eine dynamische Ausgabedarstellung anfordern, wird die Bildfarbe gemäß dem Zielfarbraum korrigiert, indem eine CMYK-, RGB- oder Grau-Ausgabe verwendet wird.
+Beim Farb-Management für Dynamic Media können Sie die Farben von Assets korrigieren. Bei der Farbkorrektur behalten übernommene Assets ihren Farbraum (RGB, CMYK, Grau) und das eingebettete Farbprofil bei. Wenn Sie eine dynamische Ausgabedarstellung anfordern, wird die Bildfarbe mithilfe der CMYK-, RGB- oder Grau-Ausgabe in den Zielfarbraum korrigiert.
 
 Siehe [Konfigurieren von Bildvorgaben](/help/assets/managing-image-presets.md).
 
@@ -381,7 +381,7 @@ Siehe [Konfigurieren von Bildvorgaben](/help/assets/managing-image-presets.md).
 
 #### Bearbeiten von MIME-Typen für unterstützte Formate {#editing-mime-types-for-supported-formats}
 
-Sie können festlegen, welche Asset-Typen von Dynamic Media verarbeitet werden, und erweiterte Asset-Verarbeitungsparameter anpassen. Beispielsweise können Sie Asset-Verarbeitungsparameter für folgende Aktionen festlegen:
+Sie können festlegen, welche Asset-Typen Dynamic Media verarbeitet und erweiterte Asset-Verarbeitungsparameter anpassen. Beispielsweise können Sie Asset-Verarbeitungsparameter für folgende Aktionen festlegen:
 
 * Konvertieren eines Adobe PDF-Dokuments in ein E-Katalog-Asset
 * Konvertieren eines Adobe Photoshop-Dokuments (.PSD) in ein Bannervorlagen-Asset für Personalisierung
@@ -399,10 +399,10 @@ Informationen hierzu finden Sie unter [Hochladen von Assets](/help/assets/manage
 
    ![MIME-Typen](assets/mimetypes.png)
 
-1. Wählen Sie unter dem Ordner „mimeTypes“ einen MIME-Typ aus:
+1. Wählen Sie im Ordner „mimeTypes“ einen MIME-Typ aus.
 1. Im rechten unteren Bereich der Seite „CRXDE Lite“:
 
-   * Doppelklicken Sie auf das Feld **[!UICONTROL Aktiviert]**. Alle Asset-MIME-Typen sind standardmäßig aktiviert (auf **[!UICONTROL true]** festgelegt). Dies bedeutet, dass die Assets zur Verarbeitung mit Dynamic Media synchronisiert werden. Wenn Sie diesen Asset-MIME-Typ von der Verarbeitung ausschließen möchten, ändern Sie diese Einstellung in **[!UICONTROL false]**.
+   * Doppelklicken Sie auf das Feld **[!UICONTROL Aktiviert]**. Alle Asset-MIME-Typen sind standardmäßig aktiviert (auf **[!UICONTROL true]** festgelegt). Dies bedeutet, dass die Assets zur Verarbeitung mit Dynamic Media synchronisiert werden. Wenn Sie diesen Asset-MIME-Typ von der Verarbeitung ausschließen möchten, ändern Sie diese Einstellung in **[!UICONTROL false]**.
 
    * Wählen Sie **[!UICONTROL jobParam]** doppelt aus, um das zugehörige Textfeld zu öffnen. Unter [Unterstützte MIME-Typen](/help/assets/assets-formats.md#supported-mime-types) finden Sie eine Liste mit zulässigen Werten für Verarbeitungsparameter, die Sie für einen bestimmten MIME-Typ verwenden können.
 
@@ -415,7 +415,7 @@ Informationen hierzu finden Sie unter [Hochladen von Assets](/help/assets/manage
 
 #### Hinzufügen von MIME-Typen für nicht unterstützte Formate {#adding-mime-types-for-unsupported-formats}
 
-Sie können in Experience Manager Assets benutzerdefinierte MIME-Typen für nicht unterstützte Formate hinzufügen. Um sicherzustellen, dass ein neuer Knoten, den Sie in CRXDE Lite hinzufügen, nicht von Experience Manager gelöscht wird, verschieben Sie den MIME-Typ vor `image_`. Stellen Sie außerdem sicher, dass der aktivierte Wert auf **[!UICONTROL false]** eingestellt ist.
+Sie können in Experience Manager Assets benutzerdefinierte MIME-Typen für nicht unterstützte Formate hinzufügen. Stellen Sie sicher, dass Experience Manager keinen neuen Knoten löscht, den Sie in CRXDE Lite hinzufügen, indem Sie den MIME-Typ vor `image_` platzieren. Stellen Sie außerdem sicher, dass der aktivierte Wert auf **[!UICONTROL false]** eingestellt ist.
 
 **So fügen Sie MIME-Typen für nicht unterstützte Formate hinzu:**
 
@@ -435,7 +435,7 @@ Sie können in Experience Manager Assets benutzerdefinierte MIME-Typen für nich
 
    ![2019-08-02_16-27-27](assets/2019-08-02_16-27-27.png)
 
-1. Geben Sie `DWG=image/vnd.dwg` in das leere Textfeld ein, das Sie soeben hinzugefügt haben.
+1. Geben Sie `DWG=image/vnd.dwg` in das hinzugefügte Textfeld ein.
 
    Das Beispiel `DWG=image/vnd.dwg` dient nur zu Veranschaulichungszwecken. Der hier hinzugefügte MIME-Typ kann ein beliebiges anderes nicht unterstütztes Format sein.
 
@@ -454,11 +454,11 @@ Sie können in Experience Manager Assets benutzerdefinierte MIME-Typen für nich
 
    `conf/global/settings/cloudconfigs/dmscene7/jcr:content/mimeTypes`
 
-1. Ziehen Sie den MIME-Typ `image_vnd.dwg` und legen Sie ihn direkt über `image_` in der Baumstruktur ab, wie im folgenden Screenshot gezeigt.
+1. Ziehen Sie den MIME-Typ `image_vnd.dwg` und legen Sie ihn über `image_` in der im Screenshot gezeigten Baumstruktur ab.
 
    ![crxdelite_cqdoc-14627](assets/crxdelite_cqdoc-14627.png)
 
-1. Während der MIME-Typ `image_vnd.dwg` noch ausgewählt ist, wählen Sie auf der Registerkarte **[!UICONTROL Eigenschaften]** in der Zeile **[!UICONTROL Aktiviert]** unter der Spaltenüberschrift **[!UICONTROL Wert]** den Wert doppelt aus, um die Dropdown-Liste **[!UICONTROL Wert]** zu öffnen.
+1. Während der MIME-Typ `image_vnd.dwg` noch ausgewählt ist, doppelklicken Sie auf der Registerkarte **[!UICONTROL Eigenschaften]** in der Zeile **[!UICONTROL enabled]** unter der Spaltenüberschrift **[!UICONTROL Value]** auf den Wert, um die Dropdown-Liste **[!UICONTROL Value]** zu öffnen.
 1. Geben Sie `false` in das Feld ein (oder wählen Sie **[!UICONTROL false]** aus der Dropdown-Liste).
 
    ![2019-08-02_16-60-30](assets/2019-08-02_16-60-30.png)
@@ -467,36 +467,36 @@ Sie können in Experience Manager Assets benutzerdefinierte MIME-Typen für nich
 
 #### Erstellen von Stapelsatzvorgaben zum automatischen Erzeugen von Bild- und Rotations-Sets {#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets}
 
-Verwenden Sie Stapelsatzvorgaben, um die Erstellung von Bild-Sets oder Rotations-Sets während des Hochladens von Assets in Dynamic Media zu automatisieren.
+Verwenden Sie Stapelsatzvorgaben, um die Erstellung von Bildsets oder Rotationssets beim Hochladen von Assets in Dynamic Media zu automatisieren.
 
-Definieren Sie zuerst die Namenskonvention für die Gruppierung von Assets in einem Satz. Erstellen Sie dann eine Stapelsatzvorgabe, die einen eindeutig benannten, in sich geschlossenen Satz von Anweisungen darstellt. Es muss definiert werden, wie der Satz mit Bildern erstellt wird, die den definierten Namenskonventionen im Vorgabenrezept entsprechen.
+Definieren Sie zuerst die Namenskonvention dafür, wie Assets in einem Set gruppiert werden. Erstellen Sie dann eine Stapelsatzvorgabe, bei der es sich um einen eindeutig benannten, unabhängigen Satz von Anweisungen handelt. Es muss definiert werden, wie der Satz mit Bildern erstellt wird, die den definierten Namenskonventionen im Vorgabenrezept entsprechen.
 
 Wenn Sie Dateien hochladen, erstellt Dynamic Media automatisch einen Satz mit allen Dateien, die den definierten Benennungsregeln in den aktiven Vorgaben entsprechen.
 
 ##### Konfiguration der Standardbenennung
 
-Erstellen Sie eine Standardbenennungskonvention zur Verwendung in einem beliebigen Stapelsatzvorgaben-Rezept. Die in der Definition der Stapelsatzvorgabe ausgewählte Standardnamenskonvention ist wahrscheinlich alles, was Ihr Unternehmen zum Generieren von Sätzen im Batch benötigt. Eine Stapelsatzvorgabe wird erstellt, damit die von Ihnen definierte Standardbenennungskonvention verwendet wird. Sie können so viele Stapelsatzvorgaben mit alternativen, benutzerdefinierten Namenskonventionen erstellen, wie für einen bestimmten Inhaltssatz erforderlich sind, wenn eine Ausnahme von der unternehmensdefinierten Standardbenennung vorliegt.
+Erstellen Sie eine Standardnamenskonvention, die in jeder Batch-Set-Voreinstellungsanweisung verwendet werden kann. Die in der Definition der Stapelsatzvorgabe ausgewählte Standardnamenskonvention reicht aus, damit Ihr Unternehmen Sets im Batch generieren kann. Eine Stapelsatzvorgabe wird erstellt, damit die von Ihnen definierte Standardbenennungskonvention verwendet wird. Erstellen Sie beliebig viele Stapelsatzvorgaben mit benutzerdefinierten Benennungskonventionen, wenn diese sich von den im Unternehmen definierten Standardvorgaben unterscheiden.
 
-Obwohl die Einrichtung einer Namenskonvention nicht erforderlich ist, um die Funktionalität der Stapelsatzvorgaben zu verwenden, wird als Best Practice empfohlen, die Standardnamenskonvention zu verwenden. Auf diese Weise können Sie beliebig viele Elemente Ihrer Namenskonvention festlegen, die in einem Satz gruppiert werden sollen, um die Erstellung von Stapelsätzen zu optimieren.
+Obwohl die Einrichtung einer Standardnamenskonvention nicht erforderlich ist, um die Funktionalität der Stapelsatzvorgaben zu verwenden, wird empfohlen, die Standardnamenskonvention zu verwenden. Damit können Sie beliebig viele Elemente Ihrer Namenskonvention in einem Satz gruppieren, um die Erstellung von Stapelsätzen zu optimieren.
 
 Als Alternative können Sie **[!UICONTROL Code anzeigen]** ohne verfügbare Formularfelder verwenden. In dieser Ansicht erstellen Sie die Definitionen Ihrer Namenskonvention vollständig unter Verwendung von regulären Ausdrücken.
 
-Zwei Elemente sind zur Definition verfügbar: Übereinstimmung und Basisname. Mit diesen Feldern können Sie alle Elemente einer Benennungskonvention definieren und den Teil der Konvention identifizieren, der zum Benennen des Satzes verwendet wird, der diese Elemente enthält. Für eine individuelle Namenskonvention eines Unternehmens werden oft eine oder mehrere Zeilen der Definition für jedes dieser Elemente verwendet. Sie können für Ihre eindeutige Definition so viele Zeilen wie erforderlich verwenden und sie zu eindeutigen Elementen gruppieren, beispielsweise Elementen für Hauptbild, Farbe, alternative Ansicht und Muster.
+Zwei Elemente sind zur Definition verfügbar: Übereinstimmung und Basisname. Mit diesen Feldern können Sie alle Elemente einer Namenskonvention definieren. Sie identifizieren auch den Teil der Konvention, der verwendet wird, um den Satz zu benennen, der sie enthält. Für eine individuelle Namenskonvention eines Unternehmens werden oft eine oder mehrere Zeilen der Definition für jedes dieser Elemente verwendet. Verwenden Sie so viele Zeilen wie nötig, um Definitionen in Elemente wie Hauptbild, Farbe, alternative Ansicht oder Farb-/Bildmuster zu gruppieren.
 
 **So konfigurieren Sie die Standardbenennung:**
 
 1. Öffnen Sie das [Dynamic Media Classic-Desktop-Programm](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=de#getting-started) und melden Sie sich bei Ihrem Konto an.
 
-   Ihre Benutzer- und Anmeldedaten haben Sie zum Zeitpunkt der Bereitstellung von Adobe erhalten. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
+   Adobe hat Ihre Anmeldedaten zum Zeitpunkt der Bereitstellung bereitgestellt. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
 
 1. Klicken Sie in der Navigationsleiste im oberen Seitenbereich auf **[!UICONTROL Setup]** > **[!UICONTROL Anwendungseinrichtung]** > **[!UICONTROL Stapelsatzvorgaben]** > **[!UICONTROL Standardbenennung]**.
 1. Wählen Sie **[!UICONTROL Formular anzeigen]** oder **[!UICONTROL Code anzeigen]**, um die gewünschte Ansicht festzulegen, und geben Sie Informationen zu den einzelnen Elementen ein.
 
-   Sie können das Kontrollkästchen **[!UICONTROL Code anzeigen]** aktivieren, um die Erstellung des regelmäßigen Ausdruckswerts neben Ihren Formularauswahlen anzuzeigen. Sie können diese Werte nach Bedarf eingeben oder ändern. Dies hilft Ihnen bei der Definition der Elemente der Benennungsdefinition, falls Sie aus irgendeinem Grund durch die Formularansicht eingeschränkt werden. Wenn Ihre Werte in der Formularansicht nicht analysiert werden können, werden die Formularfelder inaktiv.
+   Sie können das Kontrollkästchen **[!UICONTROL Code anzeigen]** aktivieren, um die Erstellung des regelmäßigen Ausdruckswerts neben Ihren Formularauswahlen anzuzeigen. Sie können diese Werte eingeben oder ändern, um die Elemente der Namenskonvention zu definieren, wenn die Formularansicht Sie aus irgendeinem Grund einschränkt. Wenn Ihre Werte in der Formularansicht nicht analysiert werden können, werden die Formularfelder inaktiv.
 
    >[!NOTE]
    >
-   >Bei deaktivierten Formularfeldern erfolgt keine Überprüfung, ob Ihre regelmäßigen Ausdrücke korrekt sind. Ergebnisse des regelmäßigen Ausdrucks, den Sie für jedes Element erstellen, werden nach der Zeile „Ergebnis“ angezeigt. Der vollständige reguläre Ausdruck wird unten auf der Seite angezeigt.
+   >Bei deaktivierten Formularfeldern wird nicht überprüft, ob Ihre regulären Ausdrücke korrekt sind. Die Ergebnisse des regulären Ausdrucks, den Sie für jedes Element erstellen, werden unterhalb der Zeile „Ergebnis“ angezeigt. Der vollständige reguläre Ausdruck wird unten auf der Seite angezeigt.
 
 1. Erweitern Sie jedes Element nach Bedarf und geben Sie die gewünschten Namenskonventionen ein.
 1. Führen Sie bei Bedarf einen der folgenden Schritte aus:
@@ -513,15 +513,15 @@ Zwei Elemente sind zur Definition verfügbar: Übereinstimmung und Basisname. Mi
 
 Dynamic Media verwendet Stapelsatzvorgaben, um Assets für die Anzeige in Viewern in Bildsätzen (alternative Bilder, Farboptionen, 360°-Drehung) zu organisieren. Die Stapelsatzvorgaben werden automatisch zusammen mit den Asset-Upload-Prozessen in Dynamic Media ausgeführt.
 
-Sie können Ihre Stapelsatzvorgaben erstellen, bearbeiten und verwalten. Es gibt zwei Formen von Definitionen für Stapelsatzvorgaben, eine für eine von Ihnen eingerichtete Standardnamenskonvention und eine für benutzerdefinierte Standardnamenskonventionen, die Sie spontan erstellen.
+Sie können Ihre Stapelsatzvorgaben erstellen, bearbeiten und verwalten. Es gibt zwei Formen von Definitionen für Stapelsatzvorgaben, eine für eine von Ihnen eingerichtete Standardnamenskonvention und eine für dynamisch erstellte benutzerdefinierte Namenskonventionen.
 
-Sie können zum Definieren einer Stapelsatzvorgabe entweder die Formularfeldmethode oder die Codemethode verwenden, die Ihnen die Verwendung regelmäßiger Ausdrücke ermöglicht. Ebenso wie bei der Standardbenennung können Sie gleichzeitig „Code anzeigen“ wählen und Definitionen in der Formularansicht vornehmen und mithilfe von regelmäßigen Ausdrücken Ihre Definitionen erstellen Sie können auch die Auswahl einer der Ansichten aufheben, um die eine oder die andere ausschließlich zu verwenden.
+Sie können zum Definieren einer Stapelsatzvorgabe entweder die Formularfeldmethode oder die Codemethode verwenden, die Ihnen die Verwendung regelmäßiger Ausdrücke ermöglicht. Wie bei der Standardbenennung können Sie während der Definition in der Formularansicht gleichzeitig „Code anzeigen“ auswählen und reguläre Ausdrücke zum Erstellen Ihrer Definitionen verwenden. Sie können auch die Auswahl einer der Ansichten aufheben, um die eine oder die andere ausschließlich zu verwenden.
 
 **So erstellen Sie eine Stapelsatzvorgabe:**
 
 1. Öffnen Sie das [Dynamic Media Classic-Desktop-Programm](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=de#getting-started) und melden Sie sich bei Ihrem Konto an.
 
-   Ihre Benutzer- und Anmeldedaten haben Sie zum Zeitpunkt der Bereitstellung von Adobe erhalten. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
+   Adobe hat Ihre Anmeldedaten zum Zeitpunkt der Bereitstellung bereitgestellt. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
 
 1. Gehen Sie über die Navigationsleiste im oberen Seitenbereich zu **[!UICONTROL Setup]** > **[!UICONTROL Anwendungseinrichtung]** > **[!UICONTROL Stapelsatzvorgaben]** > **[!UICONTROL Stapelsatzvorgabe]**.
 
@@ -540,18 +540,18 @@ Sie können zum Definieren einer Stapelsatzvorgabe entweder die Formularfeldmeth
 
    Die Assets werden standardmäßig in alphanumerischer Reihenfolge angeordnet. Sie können jedoch eine kommagetrennte Liste mit regulären Ausdrücken verwenden, um die Reihenfolge zu definieren.
 
-1. Geben Sie für „Satzbenennungs- und -erstellungsregel“ das Suffix bzw. Präfix für den Basisnamen an, den Sie in der Asset-Benennungsregel definiert haben. Legen Sie außerdem fest, wo der Satz in der Dynamic Media-Ordnerstruktur erstellt werden soll.
+1. Geben Sie für „Satzbenennungs- und -erstellungsregel“ das Suffix bzw. Präfix für den Basisnamen an, den Sie in der Asset-Benennungsregel definiert haben. Legen Sie außerdem fest, wo das Set in der Dynamic Media-Ordnerstruktur erstellt werden soll.
 
-   Wenn Sie eine große Anzahl von Sätzen definieren, trennen Sie die Sätze von den Ordnern, die die Assets selbst enthalten. Erstellen Sie zum Beispiel einen Ordner „Bild-Sets“ und legen Sie die generierten Sätze hier ab.
+   Wenn Sie eine große Anzahl von Sätzen definieren, trennen Sie die Sätze von den Ordnern, die die Assets selbst enthalten. Erstellen Sie beispielsweise einen Ordner „Bild-Sets“ und speichern Sie die generierten Sets darin.
 
 1. Klicken Sie im Bedienfeld „Details“ auf **[!UICONTROL Speichern]**.
 1. Klicken Sie neben dem neuen Vorgabenamen auf **[!UICONTROL Aktiv]**.
 
-   Durch das Aktivieren dieser Vorgabe wird sichergestellt, dass beim Hochladen von Assets in Dynamic Media die Stapelsatzvorgabe zur Erstellung des Satzes angewendet wird.
+   Wenn Sie diese Voreinstellung aktivieren, wird die Batch-Set-Voreinstellung beim Hochladen von Assets in Dynamic Media automatisch angewendet, um das Set zu erstellen.
 
 ##### Erstellen einer Stapelsatzvorgabe für die automatische Erstellung eines 2D-Rotations-Sets
 
-Sie können den Stapelsatztyp **[!UICONTROL Multiachsen-Rotationsset]** verwenden, um ein „Rezept“ zu erstellen, das die Erstellung von 2D-Rotations-Sets automatisiert. Für die Gruppierung von Bildern werden die regulären Ausdrücke „Zeile“ und „Spalte“ verwendet, sodass die Bild-Assets im multidimensionalen Array korrekt an der entsprechenden Position ausgerichtet werden. Es gibt keine Mindest- oder Maximalzahl an Reihen und Spalten, die in einem Multiachsen-Rotations-Set vorhanden sein müssen.
+Sie können den Stapelsatztyp **[!UICONTROL Multiachsen-Rotationsset]** verwenden, um ein „Rezept“ zu erstellen, das die Erstellung von 2D-Rotations-Sets automatisiert. Die Gruppierung von Bildern verwendet reguläre Ausdrücke für Zeilen und Spalten, um Bild-Assets im mehrdimensionalen Array auszurichten. Es gibt keine Mindest- oder Maximalzahl an Reihen und Spalten, die in einem Multiachsen-Rotations-Set vorhanden sein müssen.
 
 Beispiel: Sie möchten ein Multiachsen-Rotations-Set mit dem Namen `spin-2dspin` erstellen. Sie haben einen Satz von Rotations-Set-Bildern, die drei Zeilen mit 12 Bildern pro Zeile enthalten. Die Bilder haben folgende Namen:
 
@@ -571,13 +571,13 @@ Mit diesen Informationen können Sie Ihr Stapelsatztyp-Rezept wie folgt erstelle
 
 Die Gruppierung für den Teil des freigegebenen Asset-Namens des Rotations-Sets wird dem Feld **[!UICONTROL Übereinstimmung]** hinzugefügt (wie hervorgehoben). Der variable Teil des Asset-Namens, der die Zeile und Spalte enthält, wird den Feldern **[!UICONTROL Zeile]** bzw. **[!UICONTROL Spalte]** hinzugefügt.
 
-Wenn das Rotationsset hochgeladen und veröffentlicht wird, aktivieren Sie den Namen des 2D-Rotations-Sets-Rezepts, das unter **[!UICONTROL Batchset-Voreinstellungen]** im Dialogfeld **[!UICONTROL Upload-Auftragsoptionen]** aufgeführt ist.
+Wenn das Rotationsset hochgeladen und veröffentlicht wird, aktivieren Sie den Namen des 2D-Rotationsset-Rezepts, das unter **[!UICONTROL Stapelsatzvorgaben]** im Dialogfeld **[!UICONTROL Upload-Auftragsoptionen]** aufgeführt ist.
 
 **So erstellen Sie eine Stapelsatzvorgabe für die automatische Erstellung eines 2D-Rotations-Sets:**
 
 1. Öffnen Sie das [Dynamic Media Classic-Desktop-Programm](https://experienceleague.adobe.com/docs/dynamic-media-classic/using/getting-started/signing-out.html?lang=de#getting-started) und melden Sie sich bei Ihrem Konto an.
 
-   Ihre Benutzer- und Anmeldedaten haben Sie zum Zeitpunkt der Bereitstellung von Adobe erhalten. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
+   Adobe hat Ihre Anmeldedaten zum Zeitpunkt der Bereitstellung bereitgestellt. Wenn Sie nicht über diese Informationen verfügen, wenden Sie sich an den Support von Adobe.
 
 1. Gehen Sie über die Navigationsleiste im oberen Seitenbereich zu **[!UICONTROL Setup]** > **[!UICONTROL Anwendungseinrichtung]** > **[!UICONTROL Stapelsatzvorgaben]** > **[!UICONTROL Stapelsatzvorgabe]**.
 
@@ -596,7 +596,7 @@ Wenn das Rotationsset hochgeladen und veröffentlicht wird, aktivieren Sie den N
 
 1. Erweitern Sie **[!UICONTROL Zeilen-/Spaltenposition]** und definieren Sie anschließend den Namen des Formats für die Position des Bild-Assets innerhalb des 2D-Rotations-Set-Arrays.
 
-   Verwenden Sie Klammern, um die Zeilen- oder Spaltenposition in den Dateinamen aufzunehmen.
+   Verwenden Sie Klammern, um die Zeilen- oder Spaltenposition im Dateinamen einzuschließen.
 
    Ein regulärer Ausdruck für die Zeile könnte z. B. wie folgt aussehen:
 
@@ -624,25 +624,25 @@ Wenn das Rotationsset hochgeladen und veröffentlicht wird, aktivieren Sie den N
 
    Legen Sie außerdem fest, wo das Rotations-Set in der Dynamic Media Classic-Ordnerstruktur erstellt werden soll.
 
-   Wenn Sie eine große Anzahl von Sätzen definieren, trennen Sie die Sätze von den Ordnern, die die Assets selbst enthalten. Erstellen Sie z. B. einen Ordner „Rotations-Sets“, um die generierten Sätze dort abzulegen.
+   Wenn Sie viele Sets definieren, sollten Sie diese getrennt von den Ordnern aufbewahren, die die eigentlichen Assets enthalten. Erstellen Sie z. B. einen Ordner „Rotations-Sets“, um die generierten Sätze dort abzulegen.
 
 1. Klicken Sie im Bedienfeld „Details“ auf **[!UICONTROL Speichern]**.
 1. Klicken Sie neben dem neuen Vorgabenamen auf **[!UICONTROL Aktiv]**.
 
-   Durch das Aktivieren dieser Vorgabe wird sichergestellt, dass beim Hochladen von Assets in Dynamic Media die Stapelsatzvorgabe zur Erstellung des Satzes angewendet wird.
+   Wenn Sie diese Voreinstellung aktivieren, wird die Batch-Set-Voreinstellung beim Hochladen von Assets in Dynamic Media automatisch angewendet, um das Set zu erstellen.
 
-### (Optional) Steigern der Leistung des Dynamic Media-Scene7-Modus {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
+### (Optional) Optimieren der Leistung des Dynamic Media-Scene7-Modus {#optional-tuning-the-performance-of-dynamic-media-scene-mode}
 
-Für die reibungslose Ausführung von Dynamic Media mit dem Scene7-Modus empfiehlt Adobe die folgenden Maßnahmen zur Optimierung der Synchronisierungsleistung/-skalierbarkeit:
+Für die effiziente Ausführung des Dynamic Media-Scene7-Modus empfiehlt Adobe die folgenden Empfehlungen für die Synchronisierungsleistung/-skalierbarkeit und die Feinabstimmung:
 
 * Aktualisieren der vordefinierten Auftragsparameter zur Verarbeitung verschiedener Dateiformate.
 * Aktualisieren der vordefinierten Warteschlangen-Workerthreads des Granite-Workflows (Video-Assets).
-* Aktualisieren der vordefinierten Warteschlangen-Workerthreads des Granite-Verlaufs-Workflows (Bilder und Nicht-Video-Assets).
+* Aktualisieren der Worker-Threads der Warteschlange für den vordefinierten transienten Granite-Workflow (Bilder und andere Assets als Videos)
 * Aktualisieren der maximalen Upload-Verbindungen mit dem Dynamic Media Classic-Server.
 
 #### Aktualisieren der vordefinierten Auftragsparameter zur Verarbeitung verschiedener Dateiformate
 
-Beim Hochladen von Dateien können Sie die Auftragsparameter für eine schnellere Verarbeitung anpassen. Wenn Sie beispielsweise PSD-Dateien hochladen, diese jedoch nicht als Vorlagen verarbeiten möchten, können Sie die Ebenenextraktion auf „false“ (falsch/aus) setzen. In diesem Fall wird der angepasste Auftragsparameter wie folgt angezeigt: `process=None&createTemplate=false`.
+Beim Hochladen von Dateien können Sie die Auftragsparameter für eine schnellere Verarbeitung anpassen. Wenn Sie beispielsweise PSD-Dateien hochladen, diese jedoch nicht als Vorlagen verarbeiten möchten, können Sie die Ebenenextraktion auf false (aus) setzen. In diesem Fall wird der angepasste Auftragsparameter wie folgt angezeigt: `process=None&createTemplate=false`.
 
 Wenn Sie die Vorlagenerstellung aktivieren möchten, verwenden Sie die folgenden Parameter: `process=MaintainLayers&layerNaming=AppendName&createTemplate=true`.
 
@@ -664,7 +664,7 @@ Adobe empfiehlt die Verwendung der folgenden „angepassten“ Auftragsparameter
 
 Um einen dieser Parameter zu aktualisieren, führen Sie die Schritte unter [Unterstützung von MIME-typbasierten Assets/Dynamic Media Classic-Upload-Auftragsparametern](/help/sites-administering/scene7.md#enabling-mime-type-based-assets-scene-upload-job-parameter-support) aus.
 
-#### Aktualisieren der Übergangs-Workflow-Warteschlange von Granite {#updating-the-granite-transient-workflow-queue}
+#### Aktualisieren der transienten Workflow-Warteschlange von Granite {#updating-the-granite-transient-workflow-queue}
 
 Die Übergangs-Workflow-Warteschlange von Granite wird für den Workflow **[!UICONTROL DAM-Update-Asset]** verwendet. In Dynamic Media wird sie für die Bildaufnahme und -verarbeitung genutzt.
 
@@ -692,7 +692,7 @@ By default, the maximum number of parallel jobs depends on the number of availab
 
 #### Aktualisieren der Granite-Workflow-Warteschlange {#updating-the-granite-workflow-queue}
 
-Die Granite-Workflow-Warteschlange wird für Workflows ohne Übergang verwendet. In Dynamic Media dient sie zum Verarbeiten von Videos mit dem Workflow **[!UICONTROL Dynamic Media-Videokodierung]**.
+Die Granite-Workflow-Warteschlange wird für nicht transiente Workflows verwendet. In Dynamic Media dient sie zum Verarbeiten von Videos mit dem Workflow **[!UICONTROL Dynamic Media-Videokodierung]**.
 
 **So aktualisieren Sie die Granite-Workflow-Warteschlange:**
 
@@ -712,7 +712,7 @@ Die Granite-Workflow-Warteschlange wird für Workflows ohne Übergang verwendet.
 
 #### Aktualisieren der Dynamic Media Classic-Upload-Verbindung {#updating-the-scene-upload-connection}
 
-Die Einstellung der Upload-Verbindung (Scene7) synchronisiert Experience Manager Assets mit Dynamic Media Classic-Servern.
+Die Einstellung der Upload-Verbindung für Scene7 synchronisiert Experience Manager Assets mit Dynamic Media Classic-Servern.
 
 **So aktualisieren Sie die Upload-Verbindung von Dynamic Media Classic:**
 
@@ -721,9 +721,9 @@ Die Einstellung der Upload-Verbindung (Scene7) synchronisiert Experience Manager
 
    Mit der Einstellung **[!UICONTROL Anzahl der Verbindungen]** wird die maximale Anzahl von HTTP-Verbindungen gesteuert, die für den Upload von Experience Manager zu Dynamic Media zulässig ist; in der Regel ist der vordefinierte Wert von zehn Verbindungen ausreichend.
 
-   Die Einstellung **[!UICONTROL Zeitüberschreitung bei aktiven Aufträgen]** legt die Wartezeit für hochgeladene Dynamic Media-Assets bis zur Veröffentlichung auf dem Übermittlungs-Server fest. Dieser Wert beträgt standardmäßig 2.100 Sekunden (35 Minuten).
+   Die Einstellung **[!UICONTROL Zeitüberschreitung bei aktiven Aufträgen]** legt die Wartezeit für hochgeladene Dynamic Media Assets bis zur Veröffentlichung auf einem Versandserver fest. Dieser Wert beträgt standardmäßig 2.100 Sekunden (35 Minuten).
 
-   In den meisten Fällen ist die Einstellung „2100“ausreichend.
+   In den meisten Fällen ist die Einstellung „2100“ ausreichend.
 
    ![chlimage_1-2](assets/chlimage_1-2.jpeg)
 
@@ -733,7 +733,7 @@ Die Einstellung der Upload-Verbindung (Scene7) synchronisiert Experience Manager
 
 Bei anderen als Dynamic Media-Bereitstellungen replizieren Sie *alle* Assets (sowohl Bilder als auch Videos) aus Ihrer Experience Manager-Autorenumgebung zum Experience Manager-Veröffentlichungsknoten. Dieser Workflow ist erforderlich, weil von den Experience Manager-Veröffentlichungs-Servern auch die Assets bereitgestellt werden.
 
-Da Assets in Dynamic Media-Bereitstellungen über die Cloud bereitgestellt werden, ist es nicht erforderlich, dieselben Assets auf Experience Manager-Veröffentlichungsknoten zu replizieren. Bei einem Workflow für die „hybride Veröffentlichung“ dieser Art werden zusätzliche Speicherkosten und längere Verarbeitungsdauern für das Replizieren der Assets vermieden. Andere Inhalte, z. B. Sites-Seiten, werden weiterhin über die Experience Manager-Veröffentlichungsknoten bereitgestellt.
+Da der Cloud Service jedoch in Dynamic Media-Bereitstellungen Assets bereitstellt, ist es nicht erforderlich, dieselben Assets auf Experience Manager-Veröffentlichungsknoten zu replizieren. Ein Workflow für die „hybride Veröffentlichung“ reduziert zusätzliche Speicherkosten und längere Verarbeitungszeiten für die Replikation von Assets. Andere Inhalte, z. B. Site-Seiten, werden weiterhin über die Publish-Knoten von Experience Manager bereitgestellt.
 
 Mit den Filtern können Sie Assets von der Replikation auf dem Experience Manager-Veröffentlichungsknoten *ausschließen*.
 
@@ -769,7 +769,7 @@ Wenn Sie Dynamic Media für die Bild- oder Videobearbeitung oder beides verwende
 
    Damit dieser Filter für alle Bilder gilt, müssen Sie den Wert unabhängig vom Format auf `image/*` festlegen. Hierbei ist `*`* ein regulärer Ausdruck, der auf alle Bilder beliebigen Formats angewendet wird.
 
-   Wenn der Filter nur für Bilder vom Typ JPEG gelten soll, geben Sie den Wert `image/jpeg` ein.
+   Wenn der Filter nur für JPEG-Bilder gelten soll, geben Sie den Wert `image/jpeg` ein.
 
 1. Definieren Sie, welche Ausgabedarstellungen Sie in die Replikation einbeziehen bzw. davon ausschließen möchten.
 
