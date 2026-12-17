@@ -2,6 +2,7 @@
 title: Konfigurieren allgemeiner Einstellungen für Dynamic Media
 description: Erfahren Sie, wie Sie die allgemeinen Einstellungen in Dynamic Media verwalten. Sie können hier den Namen des Veröffentlichungs-Servers und den Namen des Ursprungs-Servers festlegen und eine Option zum Überschreiben von Bildern festlegen. Es gibt auch standardmäßige Upload-Optionen für die Unschärfemaske von Bildern und Upload-Optionen für die Verarbeitung von PostScript-, Adobe Photoshop-, PDF- und Adobe Illustrator-Dateien.
 feature: Image Profiles
+contentOwner: Rick Brough
 role: User, Admin
 mini-toc-levels: 4
 solution: Experience Manager, Experience Manager Assets
@@ -22,7 +23,7 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 9838097ade4eecd06a48f6ab318cc4ad1771c33d
+source-git-commit: fd86c6733840de58b5a69d6aa612bb4dc9f3d0af
 workflow-type: tm+mt
 source-wordcount: '2525'
 ht-degree: 74%
@@ -62,7 +63,7 @@ Informationen zu weiteren optionalen Konfigurationsaufgaben finden Sie unter [Op
    * Registerkarte [Adobe Illustrator](#illustrator-tab)
 
    ![Seite „Allgemeine Dynamic Media-Einstellungen“](/help/assets/assets-dm/dm-general-settings.png)
-   *Seite „Allgemeine Dynamic Media-Einstellungen“, auf der die Registerkarte **[!UICONTROL Bildbearbeitung]**&#x200B;ausgewählt ist.*<br><br>
+   *Seite „Allgemeine Dynamic Media-Einstellungen“, auf der die Registerkarte **[!UICONTROL Bildbearbeitung]**ausgewählt ist.*<br><br>
 
 1. Wenn Sie fertig sind, wählen Sie in der oberen rechten Ecke der Seite **[!UICONTROL Speichern]** aus.
 
