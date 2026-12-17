@@ -28,16 +28,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '2299'
-ht-degree: 100%
+source-wordcount: '2285'
+ht-degree: 84%
 ---
 # Bild-Sets {#image-sets}
 
 Über Bild-Sets erhalten Benutzerinnen und Benutzer ein integriertes Anwenderlebnis, bei dem sie unterschiedliche Ansichten eines Elements durch Auswählen einer Miniatur anzeigen können. Mit Bild-Sets können Sie alternative Ansichten eines Elements darstellen. Dabei enthält der Viewer Zoomtools, mit denen Bilder genauer betrachtet werden können.
 
-Bild-Sets werden durch ein Banner mit dem Wort `IMAGESET` gekennzeichnet. Darüber hinaus wird bei veröffentlichten Bild-Sets das Veröffentlichungsdatum (durch das **[!UICONTROL Welt]**-Symbol gekennzeichnet) zusammen mit dem Datum der letzten Änderung (durch das **[!UICONTROL Bleistift]**-Symbol gekennzeichnet) im Banner angezeigt.
+Ein Banner mit dem Wort `IMAGESET` bezeichnet Bildsets. Bei veröffentlichten Bildsets befindet sich das Veröffentlichungsdatum (durch das Symbol **[!UICONTROL Welt]** gekennzeichnet) zusammen mit dem Datum der letzten Änderung (durch das Symbol **[!UICONTROL Bleistift]** gekennzeichnet) im Banner.
 
 ![Bild-Set](assets/chlimage_1-339.png)
 
@@ -45,7 +45,7 @@ Innerhalb des Bild-Sets können Sie auch Muster erstellen, indem Sie ein Bild-Se
 
 Dies ist nützlich, wenn Sie einen Artikel in einer anderen Farbe, einem anderen Muster oder mit anderer Endverarbeitung darstellen möchten. Um ein Bild-Set mit Farbmustern zu erstellen, benötigen Sie ein Bild für alle Farben, Muster oder Endverarbeitungen, die den Benutzern dargestellt werden sollen. Sie benötigen außerdem ein Farb-, Muster- oder Oberflächenfarbfeld für jede Farbe, jedes Muster oder jede Oberfläche.
 
-Nehmen wir zum Beispiel an, Sie möchten Bilder von Kappen mit verschiedenfarbigen Schirmen präsentieren; die Schirme sind rot, grün und blau. In diesem Fall benötigen Sie drei Aufnahmen derselben Kappe. Sie brauchen eine Aufnahme mit einem roten Schirm, eine mit einem grünen Schirm und eine mit einem blauen Schirm. Außerdem benötigen Sie ein rotes, grünes und blaues Farbfeld. Die Farbmuster dienen als Miniaturen, die Benutzerinnen und Benutzer im Musterset-Viewer auswählen, um die Kappe mit rotem, grünem oder blauem Schirm anzuzeigen.
+Nehmen wir zum Beispiel an, Sie möchten Bilder von Kappen mit verschiedenfarbigen Schirmen präsentieren; die Schirme sind rot, grün und blau. In diesem Fall benötigen Sie drei Aufnahmen derselben Kappe. Man braucht einen Rotschnabel, einen Grünschnabel und einen Blauschnabel. Außerdem benötigen Sie ein rotes, grünes und blaues Farbfeld. Die Farbmuster dienen als Miniaturen, die Benutzerinnen und Benutzer im Musterset-Viewer auswählen, um die Kappe mit rotem, grünem oder blauem Schirm anzuzeigen.
 
 >[!NOTE]
 >
@@ -58,7 +58,7 @@ Beim Erstellen eines Bild-Sets empfiehlt Adobe die folgenden Best Practices und 
 | Anzahl der doppelten Assets pro Satz | Keine Duplikate | 20‡ |
 | Maximale Anzahl an Bildern pro Set | 5–10 Bilder pro Set | 1000 |
 
-‡ Best Practice ist, keine doppelten Assets in einem Satz zu haben. Das Limit beträgt 20 Duplikate für ein einzelnes Asset. Wenn Sie ein weiteres Duplikat für dieses Asset innerhalb dieses Satzes hinzufügen, gibt die Anfrage entweder einen Fehler aus oder ignoriert das Duplikat.
+‡ Best Practice ist, keine doppelten Assets in einem Set zu haben. Das Limit beträgt 20 Duplikate für ein einzelnes Asset. Wenn Sie ein weiteres Duplikat für dieses Asset innerhalb dieses Satzes hinzufügen, gibt die Anfrage entweder einen Fehler aus oder ignoriert das Duplikat.
 
 Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
@@ -68,7 +68,7 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
 1. [Laden Sie die Primärquellen-Bilder für mehrere Ansichten hoch](#uploading-assets-in-image-sets).
 
-   Laden Sie zunächst die Bilder für die Bild-Sets hoch. Beachten Sie bei der Auswahl von Bildern, dass Ihre Kundschaft Bilder im Bild-Set-Viewer einzoomen kann. Achten Sie darauf, dass die längste Seite der Bilder mindestens 2.000 Pixel hat, um optimale Zoom-Details zu erzielen. Mit Dynamic Media können Bilder mit einer Auflösung von jeweils bis zu 25 Megapixel gerendert werden. Sie können beispielsweise ein Bild mit 5000 x 5000 Megapixel oder eine beliebige andere Größenkombination mit bis zu 25 Megapixel verwenden.
+   Laden Sie zunächst die Bilder für die Bild-Sets hoch. Beachten Sie bei der Auswahl von Bildern, dass Ihre Kundschaft Bilder im Bild-Set-Viewer einzoomen kann. Achten Sie darauf, dass die längste Seite der Bilder mindestens 2.000 Pixel hat, um optimale Zoom-Details zu erzielen. Mit Dynamic Media können Bilder mit einer Auflösung von jeweils bis zu 25 Megapixel gerendert werden. Verwenden Sie beispielsweise ein Bild mit 5000 x 5000 Pixel oder eine andere Größenkombination mit bis zu 25 MP.
 
    Siehe [Dynamic Media - Unterstützte Rasterbildformate](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media) für eine Liste der von Bild-Sets unterstützten Formate.
 
@@ -85,7 +85,7 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
    >
    >Stapelsätze werden vom IPS (Image Production System) im Rahmen der Asset-Aufnahme erstellt und sind nur im Scene7-Modus von Dynamic Media verfügbar.
 
-   Siehe [Vorbereiten von Bild-Set-Assets auf das Hochladen und Hochladen von Dateien](#uploading-assets-in-image-sets).
+   Siehe [Vorbereiten des Bildsets Assets auf das Hochladen und Hochladen von Dateien](#uploading-assets-in-image-sets).
 
    Siehe [Arbeiten mit Selektoren](/help/assets/working-with-selectors.md).
 
@@ -95,22 +95,22 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
    Navigieren Sie zu **[!UICONTROL Tools]** > **[!UICONTROL Assets]** > **[!UICONTROL Viewer-Vorgaben]**, wenn Sie Viewer-Vorgaben erstellen oder bearbeiten möchten.
 
-1. (Optional) [Anzeigen von Bild-Sets](/help/assets/image-sets.md#viewing-image-sets), die mit Stapelsatzvorgaben erstellt wurden.
+1. (Optional) [Anzeigen eines Bildsets](/help/assets/image-sets.md#viewing-image-sets), das mit Stapelsatzvorgaben erstellt wurde.
 1. [Zeigen Sie Bild-Sets in einer Vorschau an](/help/assets/previewing-assets.md).
 
    Wählen Sie das Bild-Set aus, um dessen Vorschau anzuzeigen. Wählen Sie die Miniaturansichtssymbole aus, damit Sie das Bild-Set im ausgewählten Viewer untersuchen können. Sie können verschiedene Viewer aus dem Menü **[!UICONTROL Viewer]** wählen, das Sie links in der Leiste über die Dropdown-Liste aufrufen können.
 
 1. [Veröffentlichen eines Bild-Sets](/help/assets/publishing-dynamicmedia-assets.md).
 
-   Beim Veröffentlichen eines Bild-Sets wird die URL und der Einbettungs-Code aktiviert. Darüber hinaus müssen Sie alle [benutzerdefinierten Viewer-Vorgaben veröffentlichen](/help/assets/managing-viewer-presets.md), die Sie erstellt haben. Standardmäßig vorhandene Viewer-Vorgaben sind bereits veröffentlicht.
+   Beim Veröffentlichen eines Bild-Sets wird die URL und der Einbettungs-Code aktiviert. Darüber hinaus müssen Sie alle [benutzerdefinierten Viewer-Vorgaben veröffentlichen](/help/assets/managing-viewer-presets.md), die Sie erstellt haben. Standard-Viewer-Vorgaben sind bereits veröffentlicht.
 
-1. [Verknüpfen Sie URLs mit einer Web-Anwendung](/help/assets/linking-urls-to-yourwebapplication.md) oder [betten Sie den Video- oder Bild-Viewer ein](/help/assets/embed-code.md).
+1. [URLs mit Ihrer Web-Anwendung verknüpfen](/help/assets/linking-urls-to-yourwebapplication.md) oder [Video oder Adobe Image Viewer einbetten](/help/assets/embed-code.md).
 
    Experience Manager Assets erstellt URL-Aufrufe für Bild-Sets und aktiviert diese, nachdem Sie die Bild-Sets veröffentlicht haben. Sie können diese URLs während der Asset-Vorschau kopieren. Alternativ dazu können Sie sie in Ihre Website einbetten.
 
    Wählen Sie das Bild-Set und dann im Dropdown-Menü links die Option **[!UICONTROL Viewer]**.
 
-   Siehe [Verknüpfen von Bild-Sets mit Web-Seiten](/help/assets/linking-urls-to-yourwebapplication.md) und [Einbetten des Video- oder Bild-Viewers](/help/assets/embed-code.md).
+   Siehe [Verknüpfen von Bildsets mit Web-Seiten](/help/assets/linking-urls-to-yourwebapplication.md) und [Einbetten des Videos oder der Adobe Image Viewer](/help/assets/embed-code.md).
 
 Informationen zum Bearbeiten von Bild-Sets finden Sie unter [Bearbeiten von Bild-Sets](#editing-image-sets). Darüber hinaus können Sie [Eigenschaften von Bild-Sets](/help/assets/manage-assets.md#editing-properties) anzeigen und bearbeiten.
 
@@ -120,11 +120,11 @@ Wenn Sie beim Erstellen von Sets Probleme haben, lesen Sie den Abschnitt zu Bild
 
 Laden Sie zunächst die Bilder für die Bild-Sets hoch. Beachten Sie bei der Auswahl von Bildern, dass Ihre Kundschaft Bilder im Bild-Set-Viewer einzoomen kann. Achten Sie darauf, dass die längste Seite der Bilder mindestens 2.000 Pixel hat. Bild-Sets unterstützen zahlreiche Bilddateiformate, empfohlen werden aber verlustfreie TIFF-, PNG- und EPS-Bilder.
 
-Sie laden Bilder für Bild-­Sets genauso wie [alle anderen Assets in Assets](/help/assets/manage-assets.md#uploading-assets) hoch.
+Laden Sie Bilder für Bildsets hoch, während Sie [ein anderes Asset in Assets hochladen](/help/assets/manage-assets.md#uploading-assets).
 
 Siehe [Dynamic Media - Unterstützte Rasterbildformate](/help/assets/assets-formats.md#supported-raster-image-formats-dynamic-media) für eine Liste der von Bild-Sets unterstützten Formate.
 
-### Vorbereiten von Bild-Set-Assets auf das Hochladen {#preparing-image-set-assets-for-upload}
+### Vorbereiten des Bildsets Assets auf den Upload {#preparing-image-set-assets-for-upload}
 
 Bevor Sie Bild-Sets erstellen, achten Sie darauf, dass die Bilder die richtige Größe und das richtige Format aufweisen.
 
@@ -148,22 +148,22 @@ Sie können Bild-Sets über die Benutzeroberfläche oder die API erstellen. In d
 >[!NOTE]
 >
 >Sie können Bild-Sets auch automatisch über [Stapelsatzvorgaben](/help/assets/config-dms7.md#creating-batch-set-presets-to-auto-generate-image-sets-and-spin-sets) erstellen.
->**Wichtig:** Stapelsätze werden vom IPS (Image Production System) im Rahmen der Asset-Aufnahme erstellt und sind nur im Scene7-Modus von Dynamic Media verfügbar.
+>**Wichtig:** Das IPS (Image Production System) erstellt Batch-Sets im Rahmen der Asset-Aufnahme und ist nur im Scene7-Modus von Dynamic Media verfügbar.
 
 Assets, die Sie Ihrem Set hinzufügen, werden automatisch in alphanumerischer Reihenfolge hinzugefügt. Sie können die Anordnung oder Sortierung der Assets manuell ändern, nachdem sie hinzugefügt wurden.
 
 >[!NOTE]
 >
->Bild-Sets werden nicht für Assets unterstützt, deren Dateinamen ein „,“ (Komma) enthält.
+>Bildsets werden nicht unterstützt, wenn Assets in ihren Dateinamen ein Komma (,) enthalten.
 
-Beim Erstellen eines Bild-Sets empfiehlt Adobe die folgenden Best Practices und erzwingt die folgenden Beschränkungen:
+Beim Erstellen eines Bild-Sets empfiehlt Adobe die folgenden Best Practices und setzt die folgenden Limits um:
 
 | Begrenzungstyp | Best Practice | Grenzwert |
 | --- | --- | --- |
 | Anzahl der doppelten Assets pro Satz | Keine Duplikate | 20‡ |
 | Maximale Anzahl an Bildern pro Set | 5–10 Bilder pro Set | 1000 |
 
-‡ Best Practice ist, keine doppelten Assets in einem Satz zu haben. Das Limit beträgt 20 Duplikate für ein einzelnes Asset. Wenn Sie ein weiteres Duplikat für dieses Asset innerhalb dieses Satzes hinzufügen, gibt die Anfrage entweder einen Fehler aus oder ignoriert das Duplikat.
+‡ Best Practice ist, keine doppelten Assets in einem Set zu haben. Das Limit beträgt 20 Duplikate für ein einzelnes Asset. Wenn Sie ein weiteres Duplikat für dieses Asset innerhalb dieses Satzes hinzufügen, gibt die Anfrage entweder einen Fehler aus oder ignoriert das Duplikat.
 
 Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
@@ -187,7 +187,7 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
    Wählen Sie die gewünschten Assets, die Sie in Ihr Bild-Set aufnehmen möchten. Die ausgewählten Assets sind mit einem Häkchen versehen. Wenn Sie fertig sind, wählen Sie in der oberen rechten Ecke der Seite **[!UICONTROL Auswählen]**.
 
-   Mit der Asset-Auswahl können Sie nach Assets suchen, indem Sie ein Keyword eingeben und auf **[!UICONTROL Zurück]** tippen/klicken. Sie können auch Filter anwenden, um Ihre Suchergebnisse genauer abzustimmen. Sie können nach Pfad, Sammlung, Dateityp und Tag filtern. Wählen Sie den Filter und klicken Sie in der Symbolleiste auf das Symbol **[!UICONTROL Filter]**. Ändern Sie die Ansicht, indem Sie das Symbol „Ansicht“ tippen und dann **[!UICONTROL Spaltenansicht]**, **[!UICONTROL Kartenansicht]** oder **[!UICONTROL Listenansicht]** wählen.
+   Mit der Asset-Auswahl können Sie nach Assets suchen, indem Sie ein Keyword eingeben und auf **[!UICONTROL Zurück]** tippen/klicken. Um Ihre Suchergebnisse zu verfeinern, wenden Sie Filter an. Sie können nach Pfad, Sammlung, Dateityp und Tag filtern. Wählen Sie den Filter und klicken Sie in der Symbolleiste auf das Symbol **[!UICONTROL Filter]**. Ändern Sie die Ansicht, indem Sie das Symbol „Ansicht“ tippen und dann **[!UICONTROL Spaltenansicht]**, **[!UICONTROL Kartenansicht]** oder **[!UICONTROL Listenansicht]** wählen.
 
    Siehe [Arbeiten mit Selektoren](/help/assets/working-with-selectors.md).
 
@@ -199,7 +199,7 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
 
    ![6_5_imageset-reorderassets](assets/6_5_imageset-reorderassets.png)
 
-   Wenn Sie Miniaturen oder Muster hinzufügen möchten, klicken Sie auf das **Plussymbol** zum **Hinzufügen von Miniaturen** neben dem Bild und navigieren Sie zur gewünschten Miniatur oder zum gewünschten Muster. Wenn Sie alle Bilder ausgewählt haben, klicken Sie auf **[!UICONTROL Speichern]**.
+   Wenn Sie Miniaturen oder Muster hinzufügen möchten, klicken Sie auf das **Plussymbol** zum **Hinzufügen von Miniaturen** neben dem Bild und navigieren Sie zur gewünschten Miniatur oder zum gewünschten Muster. Wenn Sie alle Bilder ausgewählt haben, wählen Sie **[!UICONTROL Speichern]**.
 
 1. (Optional) Führen Sie einen der folgenden Schritte aus:
 
@@ -211,7 +211,7 @@ Siehe auch [Grenzwerte für Dynamic Media](/help/assets/limitations.md).
    >
    >Beim Erstellen des Bild-Sets können Sie die Miniaturansicht des Bild-Sets ändern oder zulassen, dass Experience Manager die Miniaturansicht anhand der Assets im Bild-Set automatisch auswählt. Wenn Sie eine Miniaturansicht auswählen möchten, wählen Sie **[!UICONTROL Miniatur ändern]** über dem Feld „Titel“ auf der Seite des Bild-Set-Editors aus und dann ein Bild. (Sie können auch zu anderen Ordnern navigieren, um dort Bilder zu suchen.) Wenn Sie eine Miniatur ausgewählt haben und möchten, dass Adobe Experience Manager eine Miniatur aus dem Bild-Set generiert, wählen Sie **[!UICONTROL Zu automatischer Miniatur]****[!UICONTROL wechseln]** aus.
 
-1. Wählen Sie **[!UICONTROL Speichern]** aus. Das neu erstellte Bild-Set wird in dem Ordner angezeigt, in dem es erstellt wurde.
+1. Wählen Sie **[!UICONTROL Speichern]** aus. Das neu erstellte Bildset wird in dem Ordner angezeigt, in dem es erstellt wurde.
 
 ## Anzeigen von Bild-Sets {#viewing-image-sets}
 
@@ -219,11 +219,11 @@ Sie können Bild-Sets entweder in der Benutzeroberfläche oder automatisch über
 
 >[!IMPORTANT]
 >
->Stapelsätze werden vom IPS [(Image Production System)] im Rahmen der Asset-Aufnahme erstellt und sind nur im Scene7-Modus von Dynamic Media verfügbar.
+>Das IPS [Bildproduktionssystem] erstellt Batch-Sets im Rahmen der Asset-Aufnahme und sie sind nur im Scene7-Modus von Dynamic Media verfügbar.
 
-Mit Stapelsatzvorgaben erstellte Sets werden jedoch *nicht* in der Benutzeroberfläche angezeigt. Sie können diese Sets auf drei verschiedene Arten anzeigen. (Diese Methoden sind auch verfügbar, wenn Sie die Bild-Sets in der Benutzeroberfläche erstellt haben.)
+Sets, die mit Stapelsatzvorgaben erstellt wurden, werden jedoch *nicht* in der Benutzeroberfläche angezeigt. Sie können diese Sets auf drei verschiedene Arten anzeigen. (Diese Methoden sind auch verfügbar, wenn Sie die Bild-Sets in der Benutzeroberfläche erstellt haben.)
 
-* Öffnen Sie die Eigenschaften eines einzelnen Assets. Die Eigenschaften zeigen an, auf welche Sets das ausgewählte Asset verweist oder welchen Sets es angehört. Wählen Sie den Namen des Sets aus, wenn Sie den gesamten Set sehen möchten.
+* Öffnen Sie die Eigenschaften eines einzelnen Assets. Die Eigenschaften geben an, auf welche Sets das ausgewählte Asset verweist oder auf welche Sets es verweist. Wählen Sie den Namen des Sets aus, wenn Sie den gesamten Set sehen möchten.
 
   ![6_5_imageset-assetproperties](assets/6_5_imageset-assetproperties2.png)
 
@@ -233,7 +233,7 @@ Mit Stapelsatzvorgaben erstellte Sets werden jedoch *nicht* in der Benutzeroberf
 
 * Über die Suche können Sie **[!UICONTROL Filter]** auswählen, dann **[!UICONTROL Dynamic Media]** erweitern und **[!UICONTROL Sets]** auswählen.
 
-  Die Suche gibt als Ergebnis Sets zurück, die in der Benutzeroberfläche manuell oder mit Stapelsatzvorgaben automatisch erstellt wurden. Im Gegensatz zu Experience Manager-Suchen, die mit dem Suchkriterium „Enthält“ durchgeführt werden, wird die Suchabfrage für automatisierte Sets mithilfe des Suchkriteriums „Beginnt mit“ durchgeführt. Das Festlegen des Filters auf **[!UICONTROL Sets]** ist die einzige Möglichkeit, um automatisierte Sets zu suchen.
+  Die Suche gibt als Ergebnis Sets zurück, die in der Benutzeroberfläche manuell oder mit Stapelsatzvorgaben automatisch erstellt wurden. Bei automatisierten Sets wird die Suchabfrage mit den Suchkriterien „Beginnt mit“ durchgeführt, was sich von der Experience Manager-Suche unterscheidet, die auf der Verwendung der Suchkriterien „Enthält“ basiert. Automatisierte Sets können nur durchsucht werden, wenn der Filter auf **[!UICONTROL Sets]** eingestellt ist.
 
   ![chlimage_1-134](assets/chlimage_1-134.png)
 
@@ -257,7 +257,7 @@ Sie können mehrere Bearbeitungsaufgaben für Bild-Sets ausführen, z. B. die f
 
    * Zeigen Sie mit der Maus auf ein Bild-Set-Asset und klicken Sie auf **[!UICONTROL Bearbeiten]** (Stiftsymbol).
    * Zeigen Sie mit der Maus auf ein Bild-Set-Asset und wählen Sie in der Symbolleiste **[!UICONTROL Auswählen]** (Häkchensymbol) aus und dann **[!UICONTROL Bearbeiten]**.
-   * Wählen Sie ein Bild-Set-Asset aus und dann **[!UICONTROL Bearbeiten]** (Stiftsymbol) in der Symbolleiste.
+   * Select ein Bildset-Asset und wählen Sie dann **[!UICONTROL Bearbeiten]** (Bleistiftsymbol) in der Symbolleiste aus.
 
 1. Führen Sie eine der folgenden Aktionen aus, um die Bilder im Bild-Set zu bearbeiten:
 
@@ -269,7 +269,7 @@ Sie können mehrere Bearbeitungsaufgaben für Bild-Sets ausführen, z. B. die f
      >Wenn Sie das in Experience Manager als Miniatur verwendete Bild löschen und durch ein anderes ersetzen, wird das Original-Asset weiterhin angezeigt.
    * Um ein Asset zu löschen, wählen Sie es aus und wählen Sie **[!UICONTROL Asset löschen]**.
    * Um eine Vorgabe anzuwenden, klicken Sie oben rechts auf der Seite auf **[!UICONTROL Vorgabe]** und wählen Sie eine Viewer-Vorgabe aus.
-   * Um eine Miniatur hinzuzufügen oder zu ändern, wählen Sie die Miniatur rechts neben dem Asset. Gehen Sie zur neuen Miniatur oder zum neuen Farbmuster-Asset, wählen Sie es aus und klicken Sie dann auf **[!UICONTROL Auswählen]**.
+   * Um eine Miniatur hinzuzufügen oder zu ändern, wählen Sie die Miniatur rechts neben dem Asset aus. Gehen Sie zur neuen Miniatur oder zum neuen Farbmuster-Asset, wählen Sie es aus und klicken Sie dann auf **[!UICONTROL Auswählen]**.
    * Um ein ganzes Bild-Set zu löschen, gehen Sie zum Bild-Set, wählen Sie es aus und klicken Sie auf **[!UICONTROL Löschen]**.
 
    >[!NOTE]

@@ -22,17 +22,17 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '206'
-ht-degree: 100%
+source-wordcount: '195'
+ht-degree: 46%
 ---
-# Hotlink-Schutz in Dynamic Media aktivieren {#activating-hotlink-protection-in-dynamic-media}
+# Konfigurieren des Hotlink-Schutzes in Dynamic Media {#activating-hotlink-protection-in-dynamic-media}
 
-Von Hotlinking spricht man, wenn eine Drittanbieter-Website HTML-Code verwendet, um ein Bild von Ihrer Website anzuzeigen. Sie beanspruchen bei jedem Aufruf des Bildes Ihre Bandbreite, da der Browser des Besuchers direkt über Ihren Server darauf zugreift. Der Hotlink-*Schutz* ist eine Methode, um zu verhindern, dass andere Websites direkte Links auf Bilder, CSS oder JavaScript auf Ihren Webseiten erstellen. Dadurch können Sie unnötige Bandbreitennutzung in Ihrem Dynamic Media-Konto reduzieren.
+Beim Hotlinking wird der HTML-Code von einer Drittanbieter-Website verwendet, um ein Bild von Ihrer Website anzuzeigen. Die Bandbreite wird bei jeder Bildanforderung beansprucht, da der Browser des Besuchers direkt von Ihrem Server darauf zugreift. Der Hotlink-*Schutz* ist eine Methode, um zu verhindern, dass andere Websites direkte Links auf Bilder, CSS oder JavaScript auf Ihren Webseiten erstellen. Diese Konfiguration hilft, die unnötige Bandbreitennutzung unter Ihrem Dynamic Media-Konto zu reduzieren.
 
-[Der Experience Manager-Kunden-Support](https://experienceleague.adobe.com/de?support-solution=Experience+Manager&support-tab=home&lang=de#support) kann einen Filter für Verweise auf CDN-Ebene (Content Delivery Network) konfigurieren, sodass Dynamic Media-Inhalte nur für Websites übermittelt werden, die auf der Liste der zulässigen Websites für die Domain stehen.
+[Der Experience Manager-Kunden-Support](https://experienceleague.adobe.com/?support-solution=Experience+Manager&support-tab=home&lang=de#support) kann einen Filter für Verweise auf CDN-Ebene (Content Delivery Network) konfigurieren, sodass Dynamic Media-Inhalte nur für Websites übermittelt werden, die auf der Liste der zulässigen Websites für die Domain stehen.
 
 >[!NOTE]
 >
->Für diese Funktion müssen Sie das im Lieferumfang von Adobe Experience Manager Dynamic Media enthaltene vorkonfigurierte CDN verwenden. Andere benutzerdefinierte CDN werden von dieser Funktion nicht unterstützt. Zum Aktivieren des Hotlink-Schutzes muss eine bzw. ein Admin ein Support-Ticket für den Adobe-Kunden-Support erstellen, um die Konfigurationsänderung an Ihrem Dynamic Media-Konto anzufordern. Mit der Aktivierung des Hotlink-Schutzes sind keine zusätzlichen Kosten verbunden.
+>Für diese Funktion müssen Sie das im Lieferumfang von Adobe Experience Manager Dynamic Media enthaltene Standard-CDN verwenden. Andere benutzerdefinierte CDN werden von dieser Funktion nicht unterstützt. Um den Hotlink-Schutz zu aktivieren, muss ein Administrator ein Adobe-Support-Ticket senden, um die Konfigurationsänderung an Ihrem Dynamic Media-Konto anzufordern. Für die Aktivierung des Hotlink-Schutzes fallen keine zusätzlichen Kosten an.
