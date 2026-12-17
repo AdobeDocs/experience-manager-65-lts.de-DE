@@ -25,16 +25,16 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: c8936f2320ce62838be7138e05a7fb0713e0b69e
 workflow-type: tm+mt
-source-wordcount: '1279'
-ht-degree: 95%
+source-wordcount: '1275'
+ht-degree: 84%
 ---
 # Erstellen eines benutzerdefinierten Popup-Fensters mithilfe einer Schnellansicht {#using-quickviews-to-create-custom-pop-ups}
 
-Die standardmäßige Schnellansicht wird in E-Commerce-Erlebnissen eingesetzt, in denen ein Popup-Fenster mit Produktinformationen angezeigt wird, um eine Kaufentscheidung zu fördern. Sie können jedoch benutzerdefinierte Inhalte auslösen, die in Popup-Fenstern angezeigt werden. Abhängig vom verwendeten Viewer können Benutzer mit dieser Funktion auf einen Hotspot, ein Miniaturbild oder auf eine Imagemap klicken, um Informationen oder zugehörige Inhalte anzuzeigen.
+Die standardmäßige Schnellansicht wird in E-Commerce-Erlebnissen verwendet, in denen ein Popup-Fenster mit Produktinformationen angezeigt wird, um eine Kaufentscheidung zu fördern. Um benutzerdefinierten Inhalt in den Popups anzuzeigen, können Sie einen Trigger erstellen. Je nach Viewer können Benutzer mit dieser Funktion einen Hotspot, ein Miniaturbild oder eine Imagemap auswählen, um Informationen oder zugehörige Inhalte anzuzeigen.
 
-Schnellansichten werden in Dynamic Media von folgenden Viewern unterstützt:
+Die folgenden Viewer in Dynamic Media unterstützen Schnellansichten:
 
 * Interaktive Bilder (klickbare Hotspots)
 * Interaktives Video (klickbare Miniaturbilder während der Videowiedergabe)
@@ -46,7 +46,7 @@ Auch wenn die Funktionalität der Viewer unterschiedlich ist, ist der Prozess zu
 
 1. Erstellen Sie eine Schnellansicht für ein hochgeladenes Asset.
 
-   In der Regel erstellen Sie eine Schnellansicht, wenn Sie ein Asset zur Verwendung mit dem Viewer, den Sie gerade benutzen, bearbeiten.
+   In der Regel erstellen Sie eine Schnellansicht, wenn Sie ein Asset zur Verwendung mit dem Viewer bearbeiten, den Sie verwenden.
 
    <table>
     <tbody>
@@ -69,7 +69,7 @@ Auch wenn die Funktionalität der Viewer unterschiedlich ist, ist der Prozess zu
     </tbody>
    </table>
 
-1. Rufen Sie den Einbettungs-Code für den Viewer ab, um den Viewer in Ihre Website zu integrieren.
+1. Um den Viewer in Ihre Website zu integrieren, rufen Sie den Viewer-Einbettungs-Code ab.
 
    <table>
     <tbody>
@@ -163,7 +163,7 @@ Auch wenn die Funktionalität der Viewer unterschiedlich ist, ist der Prozess zu
 
      * Aktualisieren Sie den Aufruf `loadQuickView(sku,*var1*,*var2*)`, wenn Sie weitere Variablen hinzufügen.
 
-   * Erstellen Sie auf der Seite eine einfache `loadQuickView` ()-Funktion außerhalb des Viewers.
+   * Erstellen Sie auf der Seite eine einfache `loadQuickView`()-Funktion außerhalb des Viewers.
 
      Die folgende Funktion schreibt z. B. den SKU-Wert in die Browser-Konsole:
 
@@ -203,7 +203,7 @@ Auch wenn die Funktionalität der Viewer unterschiedlich ist, ist der Prozess zu
    </div>
    ```
 
-1. Fügen Sie eine Funktion hinzu, um den SKU-Wert im Popup-Fenster zu aktualisieren. Machen Sie das Popup-Fenster sichtbar, indem Sie die in Schritt 5 erstellte einfache Funktion durch Folgendes ersetzen:
+1. Fügen Sie eine Funktion hinzu, damit Sie den SKU-Wert im Popup-Fenster aktualisieren können. Machen Sie das Popup-Fenster sichtbar, indem Sie die in Schritt 5 erstellte einfache Funktion durch Folgendes ersetzen:
 
    ```xml
    <script type="text/javascript">
