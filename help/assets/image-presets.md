@@ -25,14 +25,14 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '346'
-ht-degree: 100%
+source-wordcount: '336'
+ht-degree: 80%
 ---
 # Anwenden von Dynamic Media-Bildvorgaben {#applying-image-presets}
 
-Anhand von Bildvorgaben können Assets Bilder mit unterschiedlichen Größen, Formaten oder Bildeigenschaften dynamisch bereitstellen. Sie können eine Vorgabe auswählen, wenn Sie Bilder exportieren. Die Vorgabe formatiert Bilder entsprechend den von Administratorseite festgelegten Spezifikationen.
+Bildvorgaben ermöglichen es Assets, Bilder in unterschiedlichen Größen, Formaten oder mit anderen dynamisch generierten Bildeigenschaften dynamisch bereitzustellen. Sie können eine Vorgabe auswählen, wenn Sie Bilder exportieren. Die Vorgabe formatiert Bilder entsprechend den Spezifikationen, die Ihr Administrator festgelegt hat.
 
 Darüber hinaus können Sie eine responsive Bildvorgabe auswählen (nach der Auswahl durch die Schaltfläche **[!UICONTROL RESS]** gekennzeichnet).
 
@@ -40,7 +40,7 @@ In diesem Abschnitt wird beschrieben, wie Sie Bildvorgaben verwenden. [Admins k�
 
 >[!NOTE]
 >
->Die intelligente Bildbearbeitung arbeitet mit bestehenden Bildvorgaben und reduziert im letzten Moment abhängig vom Browser oder der Geschwindigkeit der Netzverbindung die Größe der Bilddatei intelligent noch weiter. Weitere Informationen finden Sie unter [Intelligente Bildbearbeitung](imaging-faq.md).
+>Die intelligente Bildbearbeitung funktioniert mit vorhandenen Bildvorgaben und verwendet während der Bereitstellung Intelligenz, um die Größe der Bilddateien je nach Browser oder Geschwindigkeit der Netzwerkverbindung weiter zu reduzieren. Weitere Informationen finden Sie unter [Intelligente Bildbearbeitung](imaging-faq.md).
 
 Sie können jederzeit bei der Vorschau eines Bildes eine Bildvorgabe darauf anwenden.
 
@@ -62,7 +62,7 @@ Sie können jederzeit bei der Vorschau eines Bildes eine Bildvorgabe darauf anwe
 
 1. Führen Sie einen der folgenden Schritte aus:
 
-   * Wählen Sie eine dynamische Ausgabedarstellung aus, damit Sie eine Vorschau der Bildvorgabe anzeigen können.
+   * Select bietet eine dynamische Ausgabedarstellung, um die Bildvorgabe in der Vorschau anzuzeigen.
    * Um das Popupfenster anzuzeigen, wählen Sie **[!UICONTROL URL]**, **[!UICONTROL Einbetten]** oder **[!UICONTROL RESS]** aus.
 
    >[!NOTE]

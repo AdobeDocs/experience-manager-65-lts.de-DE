@@ -27,10 +27,10 @@ role_v2:
     internal-label: User
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 2e690827bfa8f3d8227860de4efb802758ae0095
+source-git-commit: d74a0ca06e91959f1df22afe233214d51dd18eb0
 workflow-type: tm+mt
-source-wordcount: '429'
-ht-degree: 100%
+source-wordcount: '422'
+ht-degree: 78%
 ---
 # Arbeiten mit Dynamic Media {#working-with-dynamic-media}
 
@@ -46,7 +46,7 @@ Die Software ermöglicht interaktive Anzeigeerlebnisse wie Zoom, Drehen um 360 G
 
 ## Einsatzmöglichkeiten der Software {#what-you-can-do-with-dynamic-media}
 
-Mit der Software können Sie Assets vor ihrer Veröffentlichung verwalten. Eine ausführliche Beschreibung der allgemeinen Arbeit mit digitalen Assets finden Sie in [Arbeiten mit digitalen Assets](manage-assets.md). Die allgemeinen Themen umfassen das Hochladen, Herunterladen, Bearbeiten und Veröffentlichen von Assets, das Anzeigen und Bearbeiten von Eigenschaften und die Suche nach Assets.
+Mit der Software können Sie Assets vor ihrer Veröffentlichung verwalten. [Arbeiten mit digitalen Assets](manage-assets.md) beschreibt, wie Assets im Allgemeinen verwendet werden. Zu den allgemeinen Themen gehören das Hochladen, Herunterladen, Bearbeiten und Veröffentlichen von Assets, das Anzeigen und Bearbeiten von Eigenschaften und die Suche nach Assets.
 
 Funktionen, die nur für Dynamic Media vorgesehen sind:
 
@@ -69,9 +69,9 @@ Siehe auch [Einrichten von Dynamic Media](administering-dynamic-media.md).
 >
 >Informationen zu den Unterschieden zwischen der Verwendung von Dynamic Media und der Integration von Dynamic Media Classic in Adobe Experience Manager finden Sie unter [Dynamic Media Classic-Integration versus Dynamic Media](/help/sites-administering/scene7.md#aem-scene-integration-versus-dynamic-media).
 
-## Aktivierte und deaktivierte Dynamic Media-Funktion im Vergleich {#dynamic-media-on-versus-dynamic-media-off}
+## Vergleich von aktiviertem und deaktiviertem Dynamic Media {#dynamic-media-on-versus-dynamic-media-off}
 
-Anhand der folgenden Merkmale können Sie erkennen, ob die Software aktiviert ist:
+Folgende Merkmale geben an, ob die Software aktiviert ist:
 
 * Dynamische Ausgabedarstellungen sind beim Herunterladen oder Anzeigen von Assets in der Vorschau verfügbar.
 * Bild-Sets, Rotations-Sets und Sets für gemischte Medien sind verfügbar.
@@ -85,7 +85,7 @@ Dynamische Ausgabedarstellungen wie Bild- und Viewer-Vorgaben (unter **[!UICONTR
 
 ![chlimage_1-358](assets/chlimage_1-358.png)
 
-### Bild-Sets, Rotationssets und Sets für gemischte Medien {#image-sets-spins-sets-mixed-media-sets}
+### Bildsets, Rotationssets und Sets für gemischte Medien {#image-sets-spins-sets-mixed-media-sets}
 
 Bild-, Rotations- und gemischte Mediensets sind verfügbar, wenn die Software aktiviert ist.
 
@@ -93,13 +93,13 @@ Bild-, Rotations- und gemischte Mediensets sind verfügbar, wenn die Software ak
 
 ### PTIFF-Ausgabedarstellungen {#ptiff-renditions}
 
-Für Dynamic Media aktivierte Assets enthalten `pyramid.tiffs`.
+Der für Dynamic Media aktivierte Assets umfasst `pyramid.tiff`.
 
 ![chlimage_1-360](assets/chlimage_1-360.png)
 
 ### Änderung der Asset-Ansichten {#asset-views-change}
 
-Wenn die Software aktiviert ist, können Sie durch Klicken auf die Schaltflächen `+` und `-` ein- bzw. auszoomen. Sie können auch durch Klicken in einen bestimmten Bereich einzoomen. Durch „Wiederherstellen“ können Sie zur Originalansicht zurückkehren und durch Klicken auf die diagonalen Pfeile das Bild im Vollbildmodus anzeigen. Wenn die Software aktiviert ist, ist die Ansicht wie folgt:
+Wenn die Software aktiviert ist, können Sie durch Klicken auf die Schaltflächen `+` und `-` ein- bzw. auszoomen. Sie können auch auf einen bestimmten Bereich klicken, um ihn zu vergrößern. Wiederherstellen stellt die Originalversion wieder her und Sie können das Bild im Vollbildmodus anzeigen, indem Sie auf die diagonalen Pfeile klicken. Bei aktivierter Software sieht die Benutzeroberfläche wie folgt aus:
 
 ![chlimage_1-361](assets/chlimage_1-361.png)
 
